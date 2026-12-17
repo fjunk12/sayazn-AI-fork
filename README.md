@@ -1,1 +1,74 @@
-# sayazn-AI-fork
+# Sayazn 3.0 — Personal Bugfix Fork
+
+Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (by Jacobhinds).
+
+- `original` branch: untouched backup of the original `Sayazn.rar` text/config archive.
+- `main` branch: unpacked text/config files in `mod/` plus Warband disassembler, validator, and reproducible patch scripts in `tools/`.
+
+## How to Install
+
+1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
+2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
+3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
+4. All Phase 1 fixes preserve every existing symbol ID (scripts, troops, items, parties, menus, variables) for maximum save-game compatibility, though a new campaign is still recommended if an existing save already has billion-sized migrating tribes or broken settlement populations.
+
+## Optional: 2.0-Style Lite Mode Toggle
+
+By default, `mod/` ships with the **fixed** Sayazn 3.0 Population, Migrating Tribes, and Ferry Rent systems enabled. If you ever want a 2.0-style fallback with those systems disabled:
+
+```bash
+python3 tools/toggle_lite_mode.py --status
+python3 tools/toggle_lite_mode.py --disable   # Disable Population, Migrating Tribes & Ferry Rent
+python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (default)
+```
+
+## Tooling (`tools/`)
+
+- `tools/warband.py` — Compiled Warband `.txt` parser, disassembler, cross-file `grep`, serializer, and structural validator (`python3 tools/warband.py validate`).
+- `tools/apply_phase1.py` — Reproducible, idempotent Phase 1 bugfix patcher.
+- `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
+- `tools/header_operations.py` — Canonical Warband opcode definitions.
+
+## Phase 1 Changelog (Crashes, Softlocks & Red Script/Mesh Errors)
+
+### Tier 1 — Crashes & Softlocks
+1. **Viking Conquest CD-Key Prompt (`mod/module.ini`)**: Commented out `operation_set_version = 1166` (Sayazn 3.0 uses 0 VC-only opcodes).
+2. **Battle Corner Teleport On Foot (`mod/mission_templates.txt`)**: Removed the player-teleport + disabled `script_cf_player_attempt_formation` block in `mst_lead_charge` (#70), `mst_village_raid` (#67), and `mst_quick_battle_battle` (#69) so players on foot are never stranded in the corner, messages stay enabled, and formation globals reset properly.
+3. **Town Street 64-Clone Explosion, Debug Spam & Sandals Bug (`mod/scripts.txt`, `mod/menus.txt`)**:
+   - Fixed `script_init_town_walkers` calling `set_visitors` with `$num_town_walkers` inside the 8-walker loop (64 clones stacked on 8 spawn points) -> `set_visitor`.
+   - Removed leftover `"moving to entry point number {reg1}"` debug spam in `script_set_town_walker_destination`.
+   - Fixed `script_item_swap_sandal` typo (`val_add :l7, 23` -> `3`) that swapped sandals into `itm_banner_yari` or past `itm_items_end`.
+   - Enabled direct Guild Master (`menu_town`) and Village Elder (`menu_village`) meetings without requiring a prior scene visit.
+4. **Kasthind Election Unclosable Ballot Softlock (`mod/presentations.txt`, `mod/scripts.txt`)**:
+   - Fixed swapped `troop_set_slot` arguments in `prsnt_player_ballot`, fixed button layout/spacing, cleared stale overlay slots, and added a persistent `Cancel` (abstain) button outside the scroll container.
+   - Fixed `script_call_election` wiping `trp_player` slot 156 before reading the player's vote, removed debug spam (including uninitialized `reg1`), and guarded invalid `-1` troop IDs.
+5. **"Find and Execute Potential Dissidents" Infinite Loop (`mod/menus.txt`, `mod/simple_triggers.txt`)**:
+   - Moved `$harsh_threaten_required_hours` / `$harsh_threaten_remaining_hours` resets outside the `else_try` branch in `menu_executions_complete`.
+   - Cleared `$auto_enter_town` and `$g_town_visit_after_rest` in both `simple_trigger #114` and `menu_executions_complete`.
+6. **1.8 Billion Migrating Tribes & City Population Collapse (`mod/triggers.txt`, `mod/scripts.txt`, `mod/simple_triggers.txt`)**:
+   - Fixed `trigger #2`: initialized `:l21`/`:l22`, moved `party_add_members` inside the `(eq, :l20, 2)` block, capped tribe growth (`< 250`), and fixed `:l1` -> `:l5` on line 137.
+   - Fixed `script_game_event_simulate_battle` dividing `$g_encountered_party` population by 10 on every AI siege -> `:l22` (the captured center) with a minimum floor of `10`.
+   - Wrapped `script_cf_population_party_add_members` and `script_cf_population_add_party_template` population deductions in `try_begin`/`try_end` with floor `0` so callers (including the Recruiter Kit) never abort.
+   - Stopped `simple_trigger #137` from double-deducting population on recruiter garrison delivery.
+   - Fixed `script_cf_migrate_to_most_prosperous_friendly_town_in_trade_route` overwriting initial prosperity before subtracting.
+   - Fixed 3-argument `eq` and duplicate `eq :l12, 28` in `script_center_process_population`.
+7. **Settlement Improvement Overflow & Display Bugs (`mod/scripts.txt`, `mod/simple_triggers.txt`, `mod/menus.txt`, `mod/conversation.txt`)**:
+   - Fixed `script_calculate_hero_weekly_net_income_and_add_to_wealth` adding maxed improvements to `trp_upgrades` every week (`THIS IS A BUG, PLEASE REPORT :---)`), missing `:l22 = 1` in `else_try`, and reading `:l20` (`p_salt_mine`) instead of `:l21`.
+   - Clamped completed improvement levels in `simple_trigger #85` to `[1..3]` / `[1..1]`.
+   - Fixed `menu_town` and `menu_village` reading `s30` instead of `s0` for currently-building improvement names.
+   - Fixed Chamberlain building dialogs (`#795`, `#817`) passing improvement slot ID `:l4` as a party ID and using `$current_town` instead of `$diplomacy_var`.
+8. **Tournament Infinite Loop (`mod/scripts.txt`)**: Fixed `script_jacobhinds_end_tournament_fight` pulling arena spectator town walkers back into `trp_jacobhinds_tournament_array` so 1v1 tournaments cleanly progress to victory (`64 -> 32 -> 16 -> 8 -> 4 -> 2 -> 1`).
+9. **Ferry Rent Loop & Airship Exploits (`mod/menus.txt`, `mod/triggers.txt`)**:
+   - Clicking `Leave.` on `menu_airship_buy` now relocates the player onto the nearest land tile to prevent re-triggering the water popup.
+   - Fixed `mno_boat_travel_repay` to check `gold >= loan + fare`, display the loan in `{reg0}`, and reset `$ship_loan` to `0` after repayment; aligned `mno_boat_travel_pay` fare calculation with its condition.
+   - Set `trigger #1` rearm interval from `0.0` to `0.5`.
+   - Fixed `menu_castle_besiege` airship bombard slot 74 check (`10` -> `20`).
+   - Restricted `menu_simple_encounter:mno_force_surrender` ("Force the enemy ship to surrender") to sea terrain (`7`) with a ship/airship (`slot 74 >= 1`).
+
+### Tier 2 — Red Script & Mesh Errors
+10. **`game_event_simulate_battle`**: Added `(party_is_active, :l0)` guard before `(party_slot_eq, :l0, 0, 33)`.
+11. **`assign_lords_to_empty_centers`**: Added `(ge, :l7, 0)` guard before `(troop_slot_eq, :l7, 46, 0)`.
+12. **`decide_faction_ai`**: Added `(ge, :l3, 0)` guard before `(troop_get_slot, :l60, :l3, 10)`.
+13. **Battle Cheer Trigger (`Invalid Agent ID: -1111413008`)**: Added missing `(try_for_agents, :l3) ... (try_end)` loop and fixed swapped `snd_man_victory` / `snd_woman_victory` across all 10 battle mission templates.
+14. **Guild Master "Track Down Bandits" (`conversation.txt` #3192–#3193)**: Guarded dead bandit parties with `(gt, :l0, 0)` and `(party_is_active, :l0)`.
+15. **Missing Meshes (`item_kinds1.txt`, `meshes.txt`)**: Fixed `itm_sayazn_banner` (`banner_yari` -> `banner_1`), `itm_sayazn_ishtar_boots_black` (`sayazn_ishtar_new_armour_black` -> `sayazn_ishtar_new_armour_brown`), and `mesh_banner_kingdom_3b` (`banner_kingdom_3b` -> `banner_kingdom_3a`).

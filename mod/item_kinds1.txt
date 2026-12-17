@@ -3940,7 +3940,7 @@ itemsfile version 3
  25
 0
 
- itm_sayazn_banner Banner Banner 1  banner_yari 0  409272324 201326848 125 8202 3.000000 100 0 0 0 0 0 61 0 300 0 527 528
+ itm_sayazn_banner Banner Banner 1  banner_1 0  409272324 201326848 125 8202 3.000000 100 0 0 0 0 0 61 0 300 0 527 528
  0
 0
 
@@ -4644,7 +4644,7 @@ itemsfile version 3
  30
 0
 
- itm_sayazn_ishtar_boots_black Ishtari_Boots Ishtari_Boots 1  sayazn_ishtar_new_armour_black 0  69390 0 1231 704643238 2.500000 100 0 0 15 0 0 0 0 0 0 0 0
+ itm_sayazn_ishtar_boots_black Ishtari_Boots Ishtari_Boots 1  sayazn_ishtar_new_armour_brown 0  69390 0 1231 704643238 2.500000 100 0 0 15 0 0 0 0 0 0 0 0
  1
  30
 0
