@@ -45,17 +45,20 @@ def patch_module_ini(mod_dir: Path) -> str:
 
     # 1c. Remove duplicate load_mod_resource = sayazn_new_dome_helmet (keep first occurrence)
     dup_line = b"load_mod_resource = sayazn_new_dome_helmet"
-    if raw_bytes.count(dup_line) == 2:
+    dup_commented = b"#load_mod_resource = sayazn_new_dome_helmet # duplicate removed"
+    if dup_commented in raw_bytes:
+        changes.append("duplicate sayazn_new_dome_helmet (already applied)")
+    elif raw_bytes.count(dup_line) == 2:
         first_idx = raw_bytes.index(dup_line)
         second_idx = raw_bytes.index(dup_line, first_idx + len(dup_line))
         raw_bytes = (
             raw_bytes[:second_idx]
-            + b"#load_mod_resource = sayazn_new_dome_helmet # duplicate removed"
+            + dup_commented
             + raw_bytes[second_idx + len(dup_line) :]
         )
         changes.append("commented out duplicate sayazn_new_dome_helmet")
     else:
-        assert raw_bytes.count(dup_line) == 1 or b"#load_mod_resource = sayazn_new_dome_helmet # duplicate removed" in raw_bytes
+        assert raw_bytes.count(dup_line) == 1
         changes.append("duplicate sayazn_new_dome_helmet (already applied)")
 
     path.write_bytes(raw_bytes)

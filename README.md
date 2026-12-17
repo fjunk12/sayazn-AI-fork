@@ -25,7 +25,9 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 ## Tooling (`tools/`)
 
 - `tools/warband.py` — Compiled Warband `.txt` parser, disassembler, cross-file `grep`, serializer, and structural validator (`python3 tools/warband.py validate`).
-- `tools/apply_phase1.py` — Reproducible, idempotent Phase 1 bugfix patcher.
+- `tools/apply_phase1.py` — Reproducible, idempotent Phase 1 patcher (crashes, softlocks, red script/mesh errors).
+- `tools/apply_phase2.py` — Reproducible, idempotent Phase 2 patcher (gameplay, quests, morale, banners, arena, custom battles).
+- `tools/apply_phase3.py` — Reproducible, idempotent Phase 3 patcher (custom regiments, zero-stat/proficiency troops, bullets, Native leftover strings).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -75,3 +77,29 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 13. **Battle Cheer Trigger (`Invalid Agent ID: -1111413008`)**: Added missing `(try_for_agents, :l3) ... (try_end)` loop and fixed swapped `snd_man_victory` / `snd_woman_victory` across all 10 battle mission templates.
 14. **Guild Master "Track Down Bandits" (`conversation.txt` #3192–#3193)**: Guarded dead bandit parties with `(gt, :l0, 0)` and `(party_is_active, :l0)`.
 15. **Missing Meshes (`item_kinds1.txt`, `meshes.txt`)**: Fixed `itm_sayazn_banner` (`banner_yari` -> `banner_1`), `itm_sayazn_ishtar_boots_black` (`sayazn_ishtar_new_armour_black` -> `sayazn_ishtar_new_armour_brown`), and `mesh_banner_kingdom_3b` (`banner_kingdom_3b` -> `banner_kingdom_3a`).
+
+## Phase 2 Changelog (Gameplay, Quests, Battle Morale, Banners & Custom Battles)
+
+1. **Khaldim Village Recruits (`mod/scripts.txt`)**: Fixed `game_start` lines 178–182 where `fac_culture_7` (Khaldim) was copy-pasted with Gathan (`trp_khergit_*`) troops instead of `trp_khaldim_recruit`..`trp_khaldim_guard`.
+2. **Musketeer Instant-Routing & Morale Tuning (`mod/mission_templates.txt`, `mod/scripts.txt`)**:
+   - Across all 10 battle mission templates, added missing `(set_fixed_point_multiplier, 100)` before the close-quarters enemy check (previously `try_for_agents` radius `1000` acted as `1,000 meters` whenever fixed-point was `1`, routing entire musket armies at battle start!).
+   - Tightened melee-proximity radius to `7.0m` (`700`), tuned drain from `-3000/s` to `-1000/s` (keeping Sayazn's square-formation mechanic meaningful without instant 3-second routs), and exempted bayonet-armed elite `trp_khaldim_guard` (Gvardiya).
+   - Raised `script_decide_run_away_or_not` initial battle grace period from `4s` to `15s`.
+3. **Banner Selection & Display Mismatch (`mod/presentations.txt`, `mod/scripts.txt`)**:
+   - Fixed `prsnt_banner_selection` multiplying page number by `17` instead of `16`, removed leftover `"PLAYER BANNER NUMBER"` debug spam, and mapped clicked `mesh_banner_*` indices 1-to-1 onto `spr_banner_*`.
+   - Added exact piecewise `spr_banner_*` -> `mesh_arms_*` mapping in `script_agent_troop_get_banner_mesh` so all 208 overlapping banners match 1-for-1 across selection, shields/armor, and world-map heraldic flags (zero ID shifts).
+4. **Arena Periodic FPS Stutter (`mod/mission_templates.txt`)**: Capped the `mst_arena_melee_fight` trigger `#10` spawn-point search from `10,000` iterations (which ran every 0.2s on compact custom arenas) to `24` iterations with a `6m` min distance.
+5. **Freelancer Join/Leave Relation Exploit (`mod/scripts.txt`)**: Required at least `14` days of service in `script_event_player_discharge` before awarding the `+5` faction/lord relation bonus.
+6. **Starting Merchant Lingering After 31-Assassins Quest (`mod/menus.txt`, `mod/conversation.txt`)**: Guarded tavern merchant spawning with `(neg|check_quest_finished, qst_defeat_assassins)`, set `$g_merchant_has_joined = 1` upon completing `dlg #330`, and blocked startup merchants from falling through to `"Any orders, sir?"` (`dlg #2994`).
+7. **Custom Battles Cleanup (`mod/scripts.txt`, `mod/presentations.txt`)**: Initialized `:l7 = 0` in `script_spawn_quick_battle_army` and added `(reset_visitors)` after all 4 `(modify_visitors_at_site, :l17)` calls in `prsnt_game_custom_battle_designer`.
+
+## Phase 3 Changelog (Troops, Items, Balance & Polish)
+
+1. **Custom Regiments Complete Repair (`mod/troops.txt`)**:
+   - Increased `skl_inventory_management` from `2` to `10` on all 7 `trp_custom_troop_*_selection` troops so all 50–64 items (including boots, gloves, cartridges, arrows, and horses) appear in the in-game equipment screen.
+   - Populated proper Level-20 attributes, weapon proficiencies, and role-appropriate combat skills on all 7 base `trp_custom_troop_*` troops.
+2. **Zero-STR & Zero-Melee-Proficiency Combat Troops (`mod/troops.txt`)**:
+   - Assigned tier-scaled attributes to all 18 combat troops that had `STR = 0` (including Provincial musketeers, Zeldansir warriors, and Kasthind Lancers).
+   - Assigned tier-scaled melee proficiencies (`1H`/`2H`/`Polearm`) to all 27 mid/high-tier combat troops that had `0/0/0` melee proficiency (including Sayaznid Special Regiments, Khaldim Musketeers, and Sengahid Warrior Nuns / Bhikkhuni / Abbatissa).
+3. **Non-Retrievable Musket Bullets (`mod/item_kinds1.txt`)**: Added `itp_no_pick_up_from_ground` (`0x2000000000`) to `itm_cartridges`, `itm_cartridge_scattershot`, `itm_dummy_bullet`, `itm_cartridges_large`, `itm_sayazn_fire_bullets`, and `itm_lee_enfield_cartridge`.
+4. **Native Warband Leftover Strings (`mod/quick_strings.txt`, `mod/strings.txt`, `mod/conversation.txt`)**: Replaced leftover Native faction labels (`Swadians` -> `Sayaznids`, `Vaegirs` -> `Provincials`, `Khergits` -> `Gathans`, `Nords` -> `Ishtaris`, `Rhodoks` -> `Gashajini`, `Sarranids` -> `Kasthindi`) and `Calradia`/`Calradian` references with `Kharisir`/`Kharisiri`.
