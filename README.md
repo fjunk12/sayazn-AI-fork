@@ -32,7 +32,10 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 ## Phase 1 Changelog (Crashes, Softlocks & Red Script/Mesh Errors)
 
 ### Tier 1 — Crashes & Softlocks
-1. **Viking Conquest CD-Key Prompt (`mod/module.ini`)**: Commented out `operation_set_version = 1166` (Sayazn 3.0 uses 0 VC-only opcodes).
+1. **Viking Conquest CD-Key Prompt & Corrupted `module.ini` Resource Loads (`mod/module.ini`)**:
+   - Commented out `operation_set_version = 1166` (Sayazn 3.0 uses 0 VC-only opcodes).
+   - Removed hidden `0x1F` control byte from `load_mod_resource = sayazn_ishtar_desert_light` so Kethem desert light armours actually load.
+   - Commented out the duplicate `load_mod_resource = sayazn_new_dome_helmet` line.
 2. **Battle Corner Teleport On Foot (`mod/mission_templates.txt`)**: Removed the player-teleport + disabled `script_cf_player_attempt_formation` block in `mst_lead_charge` (#70), `mst_village_raid` (#67), and `mst_quick_battle_battle` (#69) so players on foot are never stranded in the corner, messages stay enabled, and formation globals reset properly.
 3. **Town Street 64-Clone Explosion, Debug Spam & Sandals Bug (`mod/scripts.txt`, `mod/menus.txt`)**:
    - Fixed `script_init_town_walkers` calling `set_visitors` with `$num_town_walkers` inside the 8-walker loop (64 clones stacked on 8 spawn points) -> `set_visitor`.

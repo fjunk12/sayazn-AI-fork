@@ -18,17 +18,48 @@ from warband import Statement, WarbandModule  # noqa: E402
 
 
 def patch_module_ini(mod_dir: Path) -> str:
-    """Fix 1: Comment out operation_set_version = 1166 (removes Viking Conquest CD-key prompt)."""
+    """Fix 1: Clean up module.ini (VC serial prompt, corrupted 0x1F byte in BRF name, duplicate BRF load)."""
     path = mod_dir / "module.ini"
-    raw = path.read_bytes().decode("utf-8", errors="replace")
-    target = "operation_set_version = 1166"
-    replacement = "#operation_set_version = 1166 # Disabled: Sayazn 3.0 uses zero VC-only opcodes"
-    if replacement in raw:
-        return "already applied"
-    assert target in raw, "operation_set_version = 1166 not found in module.ini"
-    raw = raw.replace(target, replacement, 1)
-    path.write_bytes(raw.encode("utf-8"))
-    return "commented out operation_set_version = 1166"
+    raw_bytes = path.read_bytes()
+    changes = []
+
+    # 1a. Comment out operation_set_version = 1166 (removes VC CD-key prompt)
+    old_vc = b"operation_set_version = 1166"
+    new_vc = b"#operation_set_version = 1166 # Disabled: Sayazn 3.0 uses zero VC-only opcodes"
+    if new_vc in raw_bytes:
+        changes.append("operation_set_version (already applied)")
+    else:
+        assert old_vc in raw_bytes, "operation_set_version = 1166 not found in module.ini"
+        raw_bytes = raw_bytes.replace(old_vc, new_vc, 1)
+        changes.append("commented out operation_set_version = 1166")
+
+    # 1b. Fix hidden 0x1F control character in load_mod_resource = sayazn_ishtar\x1f_desert_light
+    bad_brf = b"load_mod_resource = sayazn_ishtar\x1f_desert_light"
+    good_brf = b"load_mod_resource = sayazn_ishtar_desert_light"
+    if bad_brf in raw_bytes:
+        raw_bytes = raw_bytes.replace(bad_brf, good_brf, 1)
+        changes.append("fixed hidden 0x1F byte in sayazn_ishtar_desert_light")
+    else:
+        assert good_brf in raw_bytes, "sayazn_ishtar_desert_light not found in module.ini"
+        changes.append("sayazn_ishtar_desert_light (already applied)")
+
+    # 1c. Remove duplicate load_mod_resource = sayazn_new_dome_helmet (keep first occurrence)
+    dup_line = b"load_mod_resource = sayazn_new_dome_helmet"
+    if raw_bytes.count(dup_line) == 2:
+        first_idx = raw_bytes.index(dup_line)
+        second_idx = raw_bytes.index(dup_line, first_idx + len(dup_line))
+        raw_bytes = (
+            raw_bytes[:second_idx]
+            + b"#load_mod_resource = sayazn_new_dome_helmet # duplicate removed"
+            + raw_bytes[second_idx + len(dup_line) :]
+        )
+        changes.append("commented out duplicate sayazn_new_dome_helmet")
+    else:
+        assert raw_bytes.count(dup_line) == 1 or b"#load_mod_resource = sayazn_new_dome_helmet # duplicate removed" in raw_bytes
+        changes.append("duplicate sayazn_new_dome_helmet (already applied)")
+
+    path.write_bytes(raw_bytes)
+    return "; ".join(changes)
 
 
 def patch_missing_meshes(mod_dir: Path) -> str:
