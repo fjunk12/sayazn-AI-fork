@@ -66,17 +66,17 @@ pt_kingdom_3a_reinforcements_a {!}kingdom_3a_reinforcements_a 0 0 1 0 132 6 15 0
 pt_kingdom_3a_reinforcements_b {!}kingdom_3a_reinforcements_b 0 0 1 0 142 7 17 0 143 4 8 0 -1 -1 -1 -1 
 pt_kingdom_3a_reinforcements_c {!}kingdom_3a_reinforcements_c 0 0 1 0 135 5 7 0 143 2 3 0 -1 -1 -1 -1 
 pt_kingdom_3a_bodyguard {!}kingdom_3a_bodyguard 0 0 1 0 58 14 30 0 -1 -1 -1 -1 -1 
-pt_kingdom_3b_reinforcements_a {!}kingdom_3b_reinforcements_a 0 0 1 0 132 6 15 0 139 4 9 0 -1 -1 -1 -1 
-pt_kingdom_3b_reinforcements_b {!}kingdom_3b_reinforcements_b 0 0 1 0 142 7 17 0 143 4 8 0 -1 -1 -1 -1 
-pt_kingdom_3b_reinforcements_c {!}kingdom_3b_reinforcements_c 0 0 1 0 135 5 7 0 143 2 3 0 -1 -1 -1 -1 
+pt_kingdom_3b_reinforcements_a {!}kingdom_3b_reinforcements_a 0 0 1 0 145 6 15 0 146 4 9 0 150 3 6 0 -1 -1 -1 
+pt_kingdom_3b_reinforcements_b {!}kingdom_3b_reinforcements_b 0 0 1 0 147 6 12 0 151 5 10 0 155 4 8 0 -1 -1 -1 
+pt_kingdom_3b_reinforcements_c {!}kingdom_3b_reinforcements_c 0 0 1 0 148 4 7 0 154 4 8 0 157 2 5 0 -1 -1 -1 
 pt_kingdom_3b_bodyguard {!}kingdom_3b_bodyguard 0 0 1 0 58 14 30 0 -1 -1 -1 -1 -1 
-pt_kingdom_4_reinforcements_a {!}kingdom_4_reinforcements_a 0 0 1 0 159 2 3 0 371 2 1 0 -1 -1 -1 -1 
+pt_kingdom_4_reinforcements_a {!}kingdom_4_reinforcements_a 0 0 1 0 159 2 3 0 371 1 2 0 -1 -1 -1 -1 
 pt_kingdom_4_reinforcements_b {!}kingdom_4_reinforcements_b 0 0 1 0 176 3 5 0 180 3 5 0 160 1 2 0 165 2 4 0 -1 -1 
 pt_kingdom_4_reinforcements_c {!}kingdom_4_reinforcements_c 0 0 1 0 165 3 6 0 181 6 10 0 175 3 7 0 -1 -1 -1 
 pt_kingdom_4_bodyguard {!}kingdom_4_bodyguard 0 0 1 0 58 14 30 0 -1 -1 -1 -1 -1 
 pt_kingdom_4a_reinforcements_a {!}kingdom_4a_reinforcements_a 0 0 1 0 187 3 6 0 195 6 10 0 188 3 7 0 -1 -1 -1 
 pt_kingdom_4a_reinforcements_b {!}kingdom_4a_reinforcements_b 0 0 1 0 192 1 2 0 196 6 10 0 201 3 7 0 -1 -1 -1 
-pt_kingdom_4a_reinforcements_c {!}kingdom_4a_reinforcements_c 0 0 1 0 190 3 6 0 194 6 10 0 190 3 7 0 -1 -1 -1 
+pt_kingdom_4a_reinforcements_c {!}kingdom_4a_reinforcements_c 0 0 1 0 190 3 6 0 194 6 10 0 193 3 7 0 -1 -1 -1 
 pt_kingdom_4a_bodyguard {!}kingdom_4a_bodyguard 0 0 1 0 58 14 30 0 -1 -1 -1 -1 -1 
 pt_kingdom_4b_reinforcements_a {!}kingdom_4b_reinforcements_a 0 0 1 0 206 3 6 0 216 6 10 0 209 3 7 0 217 3 6 0 -1 -1 
 pt_kingdom_4b_reinforcements_b {!}kingdom_4b_reinforcements_b 0 0 1 0 215 0 1 0 228 6 10 0 206 12 14 0 -1 -1 -1 
@@ -113,11 +113,11 @@ pt_kingdom_10a_reinforcements_c {!}kingdom_10_reinforcements_c 0 0 1 0 342 3 5 0
 pt_kingdom_10a_bodyguard {!}kingdom_10_bodyguard 0 0 1 0 58 14 30 0 -1 -1 -1 -1 -1 
 pt_kingdom_10_reinforcements_a {!}kingdom_10_reinforcements_a 0 0 1 0 330 10 20 0 335 5 10 0 -1 -1 -1 -1 
 pt_kingdom_10_reinforcements_b {!}kingdom_10_reinforcements_b 0 0 1 0 334 10 20 0 335 10 20 0 -1 -1 -1 -1 
-pt_kingdom_10_reinforcements_c {!}kingdom_10_reinforcements_c 0 0 1 0 334 10 20 0 334 10 20 0 -1 -1 -1 -1 
+pt_kingdom_10_reinforcements_c {!}kingdom_10_reinforcements_c 0 0 1 0 334 10 20 0 336 2 4 0 -1 -1 -1 -1 
 pt_kingdom_10_bodyguard {!}kingdom_10_bodyguard 0 0 1 0 58 14 30 0 -1 -1 -1 -1 -1 
 pt_kingdom_11_reinforcements {!}kingdom_11_reinforcements 0 0 1 0 218 2 5 0 203 2 5 0 221 2 5 0 369 2 5 0 222 2 5 0 212 2 5 0 
 pt_kingdom_11_reinforcements_b {!}kingdom_11_reinforcements_b 0 0 1 0 334 10 20 0 335 10 20 0 -1 -1 -1 -1 
-pt_kingdom_11_reinforcements_c {!}kingdom_11_reinforcements_c 0 0 1 0 334 10 20 0 334 10 20 0 -1 -1 -1 -1 
+pt_kingdom_11_reinforcements_c {!}kingdom_11_reinforcements_c 0 0 1 0 346 8 14 0 348 8 14 0 -1 -1 -1 -1 
 pt_kingdom_modern_1_reinforcements {!}kingdom_modern_1_reinforcements 0 0 1 0 92 5 7 0 96 1 2 0 -1 -1 -1 -1 
 pt_kingdom_modern_4_reinforcements {!}kingdom_modern_4_reinforcements 0 0 1 0 234 2 5 0 237 2 5 0 239 1 2 0 -1 -1 -1 
 pt_kingdom_modern_5_reinforcements {!}kingdom_modern_5_reinforcements 0 0 1 0 271 2 5 0 272 2 5 0 275 1 2 0 -1 -1 -1 

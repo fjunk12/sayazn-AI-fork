@@ -740,7 +740,7 @@ def patch_menus(wb: WarbandModule) -> list[str]:
 
     # --- Fix 5b: menu_executions_complete cleanup outside else_try ---
     ec_ops = mmap["menu_executions_complete"]["ops"]
-    if len(ec_ops) == 50 and ec_ops[-2] == s("assign", "$auto_enter_town", 0):
+    if len(ec_ops) >= 50 and ec_ops[-2] == s("assign", "$auto_enter_town", 0):
         logs.append("Fix 5b (menu_executions_complete): already applied")
     else:
         assert len(ec_ops) == 48
