@@ -1,4 +1,4 @@
-T = Form Square
+T = Form Square (protects musketeers from melee morale shock & cavalry)
 O = Toggle Battle UI (e.g. item and troop name popups)
 V = Cheer / Play Instrument
 Z = Crouch

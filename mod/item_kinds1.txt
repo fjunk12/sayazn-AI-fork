@@ -2473,11 +2473,11 @@ itemsfile version 3
  0
 0
 
- itm_hatchet Hatchet Hatchet 1  hatchet 0  80019458 16493211287565 13 262164 2.000000 100 0 0 0 0 0 97 0 60 0 522 23
+ itm_hatchet Hatchet Hatchet 1 hatchet 0 80019458 16493211287566 13 262164 2.000000 100 0 0 0 0 0 97 0 60 0 522 23 
  0
 0
 
- itm_hand_axe Hand_Axe Hand_Axe 1  hatchet 0  80019458 16493211287565 24 262164 2.000000 100 0 0 0 0 0 95 0 75 0 522 27
+ itm_hand_axe Hand_Axe Hand_Axe 1 hatchet 0 80019458 16493211287566 24 262164 2.000000 100 0 0 0 0 0 95 0 75 0 522 27 
  0
 0
 
@@ -2581,27 +2581,27 @@ itemsfile version 3
  0
 0
 
- itm_long_axe Long_Guisarme Long_Guisarme 1  luc_bill_guisarme_long 0  140836868 844431104147968 390 262164 3.750000 100 0 0 0 0 0 93 0 270 0 277 276
+ itm_long_axe Long_Guisarme Long_Guisarme 1 luc_bill_guisarme_long 0 140836868 844431104151296 390 262164 3.750000 100 0 0 0 0 0 93 0 270 0 277 30 
  0
 0
 
- itm_long_axe_alt Halberd Halberd 1  luc_flemish_halberd 0  274989060 844431104147968 390 262164 4.750000 100 0 0 0 10 0 90 0 261 0 277 277
+ itm_long_axe_alt Halberd Halberd 1 luc_flemish_halberd 0 274989060 844431104151296 390 262164 4.750000 100 0 0 0 10 0 90 0 261 0 277 32 
  0
 0
 
- itm_long_axe_b Halberd Halberd 1  luc_swiss_halberd 0  275054596 844431104147968 510 262164 4.000000 100 0 0 0 0 0 92 0 248 0 277 277
+ itm_long_axe_b Halberd Halberd 1 luc_swiss_halberd 0 275054596 844431104151296 510 262164 4.000000 100 0 0 0 0 0 92 0 248 0 277 32 
  0
 0
 
- itm_long_axe_b_alt Halberd Halberd 1  luc_halberd_w 0  274989060 844431104147968 510 262164 4.000000 100 0 0 0 0 0 87 0 265 0 279 279
+ itm_long_axe_b_alt Halberd Halberd 1 luc_halberd_w 0 274989060 844431104151296 510 262164 4.000000 100 0 0 0 0 0 87 0 265 0 279 34 
  0
 0
 
- itm_long_axe_c Poleaxe Poleaxe 1  luc_swiss_poleaxe_b 0  275054596 844431104147968 660 262164 4.500000 100 0 0 0 0 0 91 0 257 0 279 279
+ itm_long_axe_c Poleaxe Poleaxe 1 luc_swiss_poleaxe_b 0 275054596 844431104151296 660 262164 4.500000 100 0 0 0 0 0 91 0 257 0 279 34 
  0
 0
 
- itm_long_axe_c_alt Glaive Glaive 1  luc_german_great_glaive 0  274989060 844431104147968 660 262164 4.500000 100 0 0 0 0 0 91 0 257 0 279 279
+ itm_long_axe_c_alt Glaive Glaive 1 luc_german_great_glaive 0 274989060 844431104151296 660 262164 4.500000 100 0 0 0 0 0 91 0 257 0 279 34 
  0
 0
 
@@ -2617,11 +2617,11 @@ itemsfile version 3
  0
 0
 
- itm_long_bardiche Poleaxe Poleaxe 1  luc_poleaxe_m 0  275054596 844424930132480 390 262164 4.750000 100 0 0 0 9 0 89 0 274 0 290 38
+ itm_long_bardiche Poleaxe Poleaxe 1 luc_poleaxe_m 0 275054596 844424930135808 390 262164 4.750000 100 0 0 0 9 0 89 0 274 0 290 38 
  0
 0
 
- itm_great_long_bardiche Linstock Linstock 1  luc_ranseur 0  275054596 844431104147968 660 262164 3.000000 100 0 0 0 0 0 90 0 252 0 279 279
+ itm_great_long_bardiche Linstock Linstock 1 luc_ranseur 0 275054596 844431104151296 660 262164 3.000000 100 0 0 0 0 0 90 0 252 0 279 32 
  0
 0
 
@@ -2912,7 +2912,7 @@ itemsfile version 3
  0
 0
 
- itm_bec_de_corbin_a War_Hammer War_Hammer 1  bec_de_corbin_a 0  409272324 4222131026002688 125 8202 3.000000 100 0 0 0 0 0 81 0 120 0 294 550
+ itm_bec_de_corbin_a War_Hammer War_Hammer 1 bec_de_corbin_a 0 409272324 4222131026005760 125 8202 3.000000 100 0 0 0 0 0 81 0 120 0 294 550 
  0
 0
 
@@ -4266,11 +4266,11 @@ itemsfile version 3
  0
 0
 
- itm_sayazn_dagger_axe Halberd Halberd 1  sayazn_dagger_axe 0  129807421463370690713262408639774724 844431104148224 315 8202 3.000000 100 0 0 0 0 0 81 0 248 0 280 280
+ itm_sayazn_dagger_axe Halberd Halberd 1 sayazn_dagger_axe 0 129807421463370690713262408639774724 844431104151296 315 8202 3.000000 100 0 0 0 0 0 81 0 248 0 280 33 
  0
 0
 
- itm_sayazn_dagger_axe_cross Halberd Halberd 1  sayazn_dagger_axe_cross 0  129807421463370690713262408639774724 844431104148224 315 8202 3.000000 100 0 0 0 0 0 81 0 248 0 280 280
+ itm_sayazn_dagger_axe_cross Halberd Halberd 1 sayazn_dagger_axe_cross 0 129807421463370690713262408639774724 844431104151296 315 8202 3.000000 100 0 0 0 0 0 81 0 248 0 280 34 
  0
 0
 

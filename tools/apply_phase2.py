@@ -386,12 +386,13 @@ def patch_menus_and_dialogs(wb: WarbandModule) -> list[str]:
     tav = next(o for o in mmap["menu_town"]["options"] if o["id"] == "mno_town_tavern")
     con = tav["conseqs"]
     guard_stmt = s("neg|check_quest_finished", "qst_defeat_assassins")
-    if con[210] == guard_stmt:
+    if guard_stmt in con:
         logs.append("Fix 2.6a (menu_town:mno_town_tavern merchant spawn): already applied")
     else:
-        assert con[209] == s("neq", "$g_merchant_has_joined", 1)
-        assert con[210] == s("this_or_next|neg|check_quest_finished", "qst_collect_men")
-        tav["conseqs"] = con[:210] + [guard_stmt] + con[210:]
+        anchor = s("neq", "$g_merchant_has_joined", 1)
+        idx = con.index(anchor)
+        assert con[idx + 1] == s("this_or_next|neg|check_quest_finished", "qst_collect_men")
+        tav["conseqs"] = con[:idx + 1] + [guard_stmt] + con[idx + 1:]
         wb.write_menus(menus)
         logs.append("Fix 2.6a (menu_town:mno_town_tavern): stopped spawning merchant after qst_defeat_assassins completes")
 

@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All Phase 1 fixes preserve every existing symbol ID (scripts, troops, items, parties, menus, variables) for maximum save-game compatibility, though a new campaign is still recommended if an existing save already has billion-sized migrating tribes or broken settlement populations.
+4. All fixes across Phases 1–6 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions) for maximum save-game compatibility, though a new campaign is strongly recommended to get the fixed aristocracy/family tree initialization, clean starting settlements, and fixed campaign mechanics.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -29,6 +29,8 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase2.py` — Reproducible, idempotent Phase 2 patcher (gameplay, quests, morale, banners, arena, custom battles).
 - `tools/apply_phase3.py` — Reproducible, idempotent Phase 3 patcher (custom regiments, zero-stat/proficiency troops, bullets, Native leftover strings).
 - `tools/apply_phase4_balance.py` — Reproducible, idempotent Phase 4 modernization & firearm balance patcher.
+- `tools/apply_phase5_deep_audit.py` — Reproducible, idempotent Phase 5 deep-audit patcher (86 troops, 7 party templates, 51 items/shops, scripts, triggers, menus, dialogs, presentations, mission templates, strings).
+- `tools/apply_phase6_polish.py` — Reproducible, idempotent Phase 6 deep-audit & polish patcher (animations, weapon swings, town walkers, aristocracy/family trees, Shastavi/Kasthind campaigns, Banditry, arenas, prisons, logic-bug sweep, lore & in-game guides).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -119,3 +121,54 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 6. **Modern Troop Upgrade Paths & Recruitment Slots (`mod/troops.txt`, `mod/scripts.txt`)**:
    - Connected missing upgrade paths: `trp_modern_desert_infantry_1 -> infantry_2`, `trp_modern_ishtar_infantry_1 -> infantry_2`, `trp_rhodok_modern_infantry -> trp_rhodok_modern_light_infantry`, and `trp_sarranid_modern_cavalry -> trp_sarranid_modern_carbine`.
    - Fixed Kasthind modern cavalry recruitment slot (`49`) to `trp_sarranid_modern_cavalry` and preserved Revolutionaries' dedicated `trp_new_model_*` recruitment slots on modernization.
+
+## Phase 5 Changelog (Full Codebase Deep Audit — Troops, Shops, Scripts, Triggers, Menus & UI)
+
+1. **Troop Roster Audit (`mod/troops.txt`, `mod/party_templates.txt`)**:
+   - Fixed 86 troops with missing firearm ammo, missing melee sidearms, missing boots/armor/horse guarantees, `tf_mounted` on foot soldiers, or zero weapon/combat skills (including Gathan/Qara-Shajan musketeers, Khaldim/Sayazn/Ishtar/Revolutionary specialists, and modern regiments).
+   - Fixed 7 broken reinforcement/garrison party templates (including `pt_kingdom_10_reinforcements_*` New Model troops and `script_faction_set_modern` for Revolutionaries).
+2. **Item, Weapon & Shop Economy Audit (`mod/item_kinds1.txt`, `mod/scripts.txt`)**:
+   - Patched 51 items (restored missing `itp_merchandise` and faction availability flags for faction officer uniforms/weapons, cleaned up Native Calradian clutter, fixed broken firearm/bayonet/melee stats).
+   - Fixed `script_refresh_center_weaponsmiths` so weapon shops stock their faction's firearms, bayonets, and officer gear reliably.
+3. **Scripts, Triggers, Menus, Dialogs, Presentations & Mission Templates (`mod/simple_triggers.txt`, `mod/menus.txt`, `mod/conversation.txt`, `mod/presentations.txt`, `mod/mission_templates.txt`, `mod/strings.txt`, `mod/quick_strings.txt`)**:
+   - Audited and fixed script/trigger/menu/dialog/presentation/mission-template bugs across settlements, recruitment, diplomacy, quests, custom battles, and UI strings.
+
+## Phase 6 Changelog (Animations, Aristocracy, Campaigns, Arenas, Prisons, Logic Bugs & Polish)
+
+1. **Animations, Weapons, Town Walkers & `module.ini` (`mod/actions.txt`, `mod/item_kinds1.txt`, `mod/troops.txt`, `mod/module.ini`)**:
+   - Fixed `crouch_ready_pistol` backwards frame typo (`22500..22210` -> `22500..22515`) so crouching with pistols no longer plays rifle/crossbow animations.
+   - Restored smooth Native gallop on `ride_4` (replacing the frozen upright 2-second gallop).
+   - Enabled `display_wp_firearms = 1` in `module.ini` and removed duplicate `load_resource = ani_man_walk`.
+   - Fixed `itm_hatchet` and `itm_hand_axe` to use overhead chop (`itcf_overswing_onehanded`) instead of stab (`itcf_thrust_onehanded`).
+   - Added full polearm swings + proper cut swing damage (`30–34c`) to 11 thrust-only halberds, poleaxes, and glaives.
+   - Added `tf_guarantee_boots | tf_guarantee_armor` to all 28 `trp_town_walker_*` and musician troops (plus `tf_female` on the 13 female entries) so town walkers never spawn naked, barefoot, or with male bodies.
+2. **Aristocracy, Family Trees & Female-Skin Detection (`mod/scripts.txt`)**:
+   - Fixed catastrophic 57-troop lady-pointer overflow in `script_initialize_aristocracy` (previously walked past `trp_heroes_end` into 30 castle seneschals and desynced noble families across kingdoms starting at Imaz Ishtar). Explicitly bounds each kingdom's lady slice, skips 0-lady factions, and fixes female elder lords' daughter parent links (`trp_knight_4a_3`, `trp_knight_4b_8`, `trp_knight_7_2`).
+   - Fixed `script_dplmc_store_is_female_troop_1_troop_2` (`reg0` typo -> `:l2`/`:l3`) and `script_dplmc_store_troop_is_female_reg` so `fallback_woman` (40 ladies + 4 female knights) and `shastavi_woman` normalize to `1` across courtship, weddings, and family checks.
+   - Fixed 2 swapped `(faction_get_slot, :l16, 11, $g_talk_troop_faction)` calls in `script_npc_decision_checklist_marry_female_pc`.
+3. **Queen Shastavi, Kasthind Elections & Campaign Fixes (`mod/scripts.txt`, `mod/simple_triggers.txt`, `mod/menus.txt`, `mod/factions.txt`)**:
+   - Fixed `script_set_player_kingdom_7` reverting `fac_culture_7` to Gathan troops and transferring only 1 of 10 Khaldim ladies (which made throne-room ladies treat Queen Shastavi like a foreign conqueror).
+   - Fixed Shastavi menus (`shastavi_4` ambition, `story_part_2`/`3` uninitialized strings/registers) and extended the Gathan quest window from 7 days (`168h`) to 10 days (`240h`) to match the letter text (`simple_trigger #152` & `menu_town:mno_town_tavern`).
+   - Fixed Kasthind re-election loss (`script_election_depose_player` + `script_call_election` + `set_player_kingdom_6` slot `52 -> 49`) to reactivate `fac_kingdom_6`, restore `$players_kingdom`, and assign the new elected leader.
+   - Fixed `menu_castle_taken` division-by-zero (`100/0`, `500/0`) in all 4 sacking/exterminate options; fixed `menu_requested_castle_granted_to_player_husband` softlock (missing `change_screen_return`); fixed `menu_rebellion_in_cur_town` applying relation hit to `$g_talk_troop` instead of the town lord; fixed `menu_choose_skill` gender tautology and `fallback_man`/`fallback_woman` character-creation paths.
+   - Fixed `simple_trigger #86` (`party_set_slot` -> `call_script` for prosperity), guarded `#87` against empty reinforcement templates, fixed `#90` Ishtari shrine condition, and fixed `script_give_center_to_faction_aux:31` (`:l2` faction -> `:l5` lord).
+   - Capitalized `fac_kingdom_4a` (`Zanj_ishtar` -> `Zanj_Ishtar`) and guarded `$campaign_speed <= 0` in `script_game_get_party_speed_multiplier`.
+4. **Banditry & Regiment Recruitment (`mod/menus.txt`, `mod/strings.txt`)**:
+   - Exempted hired mercenaries (`$players_kingdom > 0`) from accumulating Banditry across 4 menus; removed village relation lockout from `mno_recruit_bandits` and capped bandit recruitment to `min(25, free_capacity)`; added visible `Banditry: {reg13}` to `menu_character_report` (and fixed `{reg63?Queen:King}` inversion).
+   - Fixed 16 missing `this_or_next|` flags before `disable_menu_option` across `menu_recruit_regiment_menu` and `menu_recruit_kasthind_mercenary_menu` (eliminating the free-regiment exploit and party-cap overflow), unlocked `mno_recruit_veterans` for Ishtar towns, and added capacity check to `menu_recruit_ishtar_veterans`.
+5. **Arenas, Prisons, Scenes & Global Logic-Bug Sweep (`mod/conversation.txt`, `mod/mission_templates.txt`, `mod/scripts.txt`, `mod/scenes.txt`)**:
+   - Fixed **Arena Ceiling Instant-Loss** (`dlg#3440`): now launches `mst_arena_melee_fight` in the town's real arena scene with player spawned on `32..39`, practice weapons/tunics assigned, and `mst_arena_melee_fight`/`menu_town` return sparring entries fixed (`35/36` & `43/44` -> `56/57`). Fixed tournament forfeit (`mst_jacobhinds_tournament` T03) and `mst_jacobhinds_arena_melee_fight` script calls.
+   - Restricted all 8 random prison pools in `script_game_start` to working Native prison scenes (`scn_town_1_prison..scn_town_23_prison`), fixed merchant faction local typo (`:l19 -> :l20`) and generic town walls; updated `mst_castle_visit` T01 to recognize every Sayazn faction's prison guard (`slot 51`) for dungeon keys.
+   - Fixed `script_setup_random_scene` so forest battles no longer fall back to treeless steppe and `scn_random_scene_plain_3` is reachable; fixed 2 corrupted 49-char hex terrain codes in `scenes.txt` (`scn_random_scene_steppe_forest`, `scn_multi_scene_4`).
+   - Eliminated all remaining singleplayer contradictory `eq` / tautological `this_or_next|neq` logic bugs across `select_battle_tactic_aux`, `set_class_speed`, `child_hair_init`, `calculate_center_assailability_score` / `_dk2`, and `dlg#3622`.
+6. **Lore, Rumors, Pretenders & In-Game Guides (`mod/conversation.txt`, `mod/scripts.txt`, `mod/strings.txt`, `mod/quick_strings.txt`, `mod/info_pages.txt`, `mod/Mod-Specific Key Bindings.txt`)**:
+   - Fixed `script_get_rumor_to_s61:76` gibberish rumors (`str_store_string` -> `str_store_troop_name`) and guarded `dlg#3191` against dead bounty parties (fixing stale `"Tools"` dialogue).
+   - Fixed pretender story (`dlg#1242/1247-1249`) and monarch response (`dlg#1891-1892`) string offsets (fixing High King Pittash calling himself Hammarand and Empress Jutam mentioning Rhodoks), rewrote remaining Native pretender/monarch/companion (`npc5`/`npc6`)/custom-battle lore strings, aligned `str_kingdom_*_adjective` entries, and fixed `"They agrees"` -> `"They agree"`.
+   - Added concise Sayazn guides to in-game **Notes -> Concepts** (`info_pages.txt`: Battle Hotkeys & Square Formation, Modernization, Banditry, and Order of Sengahid recruitment) and clarified `T = Form Square` in `Mod-Specific Key Bindings.txt`.
+
+## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
+
+These live inside compiled binary `.brf` meshes, `.sco` scene geometry, or the Warband engine itself and cannot be fixed purely in `.txt` module files:
+- **Custom Female Body & Beard `.brf` Geometry**: `Resource/body_meshes.brf` and `Resource/beards.brf` (skinny/angled female posture, floating facial hair, and cross-culture armor clipping).
+- **Scene `.sco` Geometry**: Physical entry-point coordinates inside custom `.sco` files (e.g., village elder placement — mitigated in Phase 1 by direct Guild Master & Village Elder menu access; star fort prison doors & city defense stall spawn geometry).
+- **Sitting NPC Camera Angle & Hardcoded Reload Animations**: Engine-level Warband behaviors.

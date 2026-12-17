@@ -140,7 +140,7 @@ scn_random_scene_desert_5 random_scene_desert_5 1280 none none 0.000000 0.000000
   0 
   0 
  outer_terrain_desert 
-scn_random_scene_steppe_forest random_scene_steppe_forest 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x00000001aa40007f0008561800004a760000126b00006c477 
+scn_random_scene_steppe_forest random_scene_steppe_forest 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x00000001aa40007f0008561800004a760000126b00006c47 
   0 
   0 
  outer_terrain_plain 
@@ -2648,7 +2648,7 @@ scn_multi_scene_3 multi_scene_3 256 none none 0.000000 0.000000 100.000000 100.0
   0 
   0 
  outer_terrain_plain 
-scn_multi_scene_4 multi_scene_4 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000132e982ba000edbbb00003ff30000ce180000d0ec9 
+scn_multi_scene_4 multi_scene_4 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000132e982ba000edbbb00003ff30000ce180000d0ec 
   0 
   0 
  outer_terrain_plain 

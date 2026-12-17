@@ -1101,7 +1101,7 @@ qstr_{s0}^{s1}_villages_wit {s0}^{s1}_villages_with_prosperity_40-59:_{reg0}
 qstr_{s0}^{s1}_villages_with {s0}^{s1}_villages_with_prosperity_20-39:_{reg0}
 qstr_{s0}^{s1}_villages_with_ {s0}^{s1}_villages_with_prosperity_0-19:_{reg0}
 qstr_The_veteran_is_from_ The_veteran_is_from_a_dishonoured_kinship,_forcing_you_to_forge_a_document_to_attest_otherwise.
-qstr_The_veteran_is_merel The_veteran_is_merely_impoverished._They_agrees_to_join_you,_but_asks_for_a_greater_sum_of_money.
+qstr_The_veteran_is_merel The_veteran_is_merely_impoverished._They_agree_to_join_you,_but_asks_for_a_greater_sum_of_money.
 qstr_That_ll_show__em. That'll_show_'em.
 qstr_That_s_what_I_get_fo That's_what_I_get_for_trying_to_prove_the_innocent_guilty.
 qstr_A_successful_evening A_successful_evening.
