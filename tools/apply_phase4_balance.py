@@ -112,18 +112,33 @@ def patch_modernization_scripts(wb: WarbandModule) -> list[str]:
         st[75] = noop_stmt
         logs.append("Fix 4.2 (Khaldim modernization unlock): removed hardcoded fac_kingdom_7 slot 101=1 lockout")
 
-    # --- Fix 4.3: Modern Ishtar unreachable dead code in faction_set_modern ---
+    # --- Fix 4.3 & 4.7: Modern Ishtar roster + Kasthind modern cav slot 49 + Revolutionaries New Model Army ---
     st = get_st("faction_set_modern")
-    if st[17] == s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_ishtar_reinforcements"):
-        logs.append("Fix 4.3 (Modern Ishtar roster): already applied")
+    if (
+        st[17] == s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_ishtar_reinforcements")
+        and s("faction_set_slot", ":l0", 49, "trp_sarranid_modern_cavalry") in st
+        and s("eq", ":l0", "fac_kingdom_10") in st
+    ):
+        logs.append("Fix 4.3/4.7 (faction_set_modern rosters): already applied")
     else:
-        assert len(st) == 79
-        assert st[17] == s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_4_reinforcements")
-        assert st[55] == s("else_try")
-        assert st[59] == s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_ishtar_reinforcements")
-        assert st[68] == s("else_try")
-        modern_ishtar_branch = [
+        assert st[0] == s("store_script_param_1", ":l0")
+        assert st[1] == s("faction_set_slot", ":l0", 101, 1)
+        new_st = [
+            s("store_script_param_1", ":l0"),
+            s("faction_set_slot", ":l0", 101, 1),
+            s("try_begin"),
+            # Sayazn & Sayaznid Provinces -> dedicated Sayaznid modern roster
+            s("this_or_next|eq", ":l0", "fac_kingdom_1"),
+            s("eq", ":l0", "fac_kingdom_2"),
+            s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_1_reinforcements"),
+            s("faction_set_slot", ":l0", 78, "pt_kingdom_modern_1_reinforcements"),
+            s("faction_set_slot", ":l0", 79, "pt_kingdom_modern_1_reinforcements"),
+            s("assign", ":l1", "trp_swadian_new_infantry"),
+            s("faction_set_slot", ":l0", 50, ":l1"),
+            s("faction_set_slot", ":l0", 51, ":l1"),
+            s("faction_set_slot", ":l0", 52, ":l1"),
             s("else_try"),
+            # Imaz Ishtar, Zanj Ishtar, Ishtar, Ishtari Rebels -> dedicated Modern Ishtar roster
             s("this_or_next|eq", ":l0", "fac_kingdom_4"),
             s("this_or_next|eq", ":l0", "fac_kingdom_4a"),
             s("this_or_next|eq", ":l0", "fac_kingdom_11"),
@@ -137,11 +152,68 @@ def patch_modernization_scripts(wb: WarbandModule) -> list[str]:
             s("faction_set_slot", ":l0", 52, ":l1"),
             s("faction_set_slot", ":l0", 48, "trp_modern_ishtar_infantry_1"),
             s("faction_set_slot", ":l0", 49, "trp_modern_ishtar_cavalry"),
+            s("else_try"),
+            # Gashajin -> dedicated Gashajin modern roster
+            s("eq", ":l0", "fac_kingdom_5"),
+            s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_5_reinforcements"),
+            s("faction_set_slot", ":l0", 78, "pt_kingdom_modern_5_reinforcements"),
+            s("faction_set_slot", ":l0", 79, "pt_kingdom_modern_5_reinforcements"),
+            s("assign", ":l1", "trp_rhodok_modern_infantry"),
+            s("faction_set_slot", ":l0", 50, ":l1"),
+            s("faction_set_slot", ":l0", 51, ":l1"),
+            s("faction_set_slot", ":l0", 52, ":l1"),
+            s("else_try"),
+            # Kasthind -> dedicated Kasthind modern roster (also fix modern cavalry slot 49)
+            s("eq", ":l0", "fac_kingdom_6"),
+            s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_6_reinforcements"),
+            s("faction_set_slot", ":l0", 78, "pt_kingdom_modern_6_reinforcements"),
+            s("faction_set_slot", ":l0", 79, "pt_kingdom_modern_6_reinforcements"),
+            s("assign", ":l1", "trp_sarranid_modern_infantry"),
+            s("faction_set_slot", ":l0", 50, ":l1"),
+            s("faction_set_slot", ":l0", 51, ":l1"),
+            s("faction_set_slot", ":l0", 52, ":l1"),
+            s("faction_set_slot", ":l0", 49, "trp_sarranid_modern_cavalry"),
+            s("else_try"),
+            # Revolutionaries -> preserve dedicated New Model Army recruitment slots 48/49
+            s("eq", ":l0", "fac_kingdom_10"),
+            s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_generic_reinforcements"),
+            s("faction_set_slot", ":l0", 78, "pt_kingdom_modern_generic_reinforcements"),
+            s("faction_set_slot", ":l0", 79, "pt_kingdom_modern_generic_reinforcements"),
+            s("assign", ":l1", "trp_new_model_infantry"),
+            s("faction_set_slot", ":l0", 50, ":l1"),
+            s("faction_set_slot", ":l0", 51, ":l1"),
+            s("faction_set_slot", ":l0", 52, ":l1"),
+            s("faction_set_slot", ":l0", 48, "trp_new_model_militia"),
+            s("faction_set_slot", ":l0", 49, "trp_new_model_cavalry"),
+            s("else_try"),
+            # Desert Kingdoms (Qara-Shajan, Qara-Kuttan, Qara-Kethem) -> Modern Desert roster
+            s("this_or_next|eq", ":l0", "fac_kingdom_3a"),
+            s("this_or_next|eq", ":l0", "fac_kingdom_3b"),
+            s("eq", ":l0", "fac_kingdom_4c"),
+            s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_desert_reinforcements"),
+            s("faction_set_slot", ":l0", 78, "pt_kingdom_modern_desert_reinforcements"),
+            s("faction_set_slot", ":l0", 79, "pt_kingdom_modern_desert_reinforcements"),
+            s("assign", ":l1", "trp_modern_desert_infantry_2"),
+            s("faction_set_slot", ":l0", 50, ":l1"),
+            s("faction_set_slot", ":l0", 51, ":l1"),
+            s("faction_set_slot", ":l0", 52, ":l1"),
+            s("faction_set_slot", ":l0", 48, "trp_modern_desert_infantry_1"),
+            s("faction_set_slot", ":l0", 49, "trp_modern_desert_cavalry"),
+            s("else_try"),
+            # Gathan, Khaldim, Order of Sengahid, Player Kingdom -> Modern Generic roster
+            s("faction_set_slot", ":l0", 77, "pt_kingdom_modern_generic_reinforcements"),
+            s("faction_set_slot", ":l0", 78, "pt_kingdom_modern_generic_reinforcements"),
+            s("faction_set_slot", ":l0", 79, "pt_kingdom_modern_generic_reinforcements"),
+            s("assign", ":l1", "trp_modern_generic_infantry_2"),
+            s("faction_set_slot", ":l0", 50, ":l1"),
+            s("faction_set_slot", ":l0", 51, ":l1"),
+            s("faction_set_slot", ":l0", 52, ":l1"),
+            s("faction_set_slot", ":l0", 48, "trp_modern_generic_infantry_1"),
+            s("faction_set_slot", ":l0", 49, "trp_modern_generic_cavalry"),
+            s("try_end"),
         ]
-        # Replace old mercenary branch [12:24] with modern Ishtar branch, and drop dead-code duplicate [55:68]
-        new_st = st[:12] + modern_ishtar_branch + st[24:55] + st[68:]
         set_st("faction_set_modern", new_st)
-        logs.append("Fix 4.3 (faction_set_modern): routed Ishtar factions (4, 4a, 4b, 11) to pt_kingdom_modern_ishtar_reinforcements")
+        logs.append("Fix 4.3/4.7 (faction_set_modern): activated Modern Ishtar, fixed Kasthind modern cav slot 49, preserved Revolutionaries New Model Army")
 
     # --- Fix 4.4: Freelancer desertion wiping faction slot 101 ---
     st = get_st("event_player_deserts")
@@ -187,6 +259,57 @@ def patch_modernization_scripts(wb: WarbandModule) -> list[str]:
     return logs
 
 
+def patch_modern_troop_upgrades(mod_dir: Path, wb: WarbandModule) -> list[str]:
+    """
+    Fix 4.6: Repair missing upgrade links in modern troop trees (mod/troops.txt):
+      - trp_modern_desert_infantry_1  -> trp_modern_desert_infantry_2
+      - trp_modern_ishtar_infantry_1  -> trp_modern_ishtar_infantry_2
+      - trp_rhodok_modern_infantry    -> (trp_rhodok_modern_grenadiers, trp_rhodok_modern_light_infantry)
+      - trp_sarranid_modern_cavalry   -> trp_sarranid_modern_carbine
+    """
+    trp_syms = wb.symbols[5]  # TAG_TROOP
+    tid_to_idx = {name: i for i, name in enumerate(trp_syms)}
+
+    specs = {
+        "trp_modern_desert_infantry_1": (tid_to_idx["trp_modern_desert_infantry_2"], 0),
+        "trp_modern_ishtar_infantry_1": (tid_to_idx["trp_modern_ishtar_infantry_2"], 0),
+        "trp_rhodok_modern_infantry": (
+            tid_to_idx["trp_rhodok_modern_grenadiers"],
+            tid_to_idx["trp_rhodok_modern_light_infantry"],
+        ),
+        "trp_sarranid_modern_cavalry": (tid_to_idx["trp_sarranid_modern_carbine"], 0),
+    }
+
+    path = mod_dir / "troops.txt"
+    lines = path.read_bytes().decode("utf-8", errors="replace").splitlines()
+    patched = 0
+    logs = []
+
+    i = 2
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s.startswith("trp_"):
+            i += 1
+            continue
+        toks = s.split()
+        tid = toks[0]
+        if tid in specs:
+            u1, u2 = specs[tid]
+            cur = (int(toks[8]), int(toks[9]))
+            if cur == (u1, u2):
+                logs.append(f"Fix 4.6 ({tid} upgrade): already applied")
+            else:
+                toks[8], toks[9] = str(u1), str(u2)
+                lines[i] = " ".join(toks)
+                patched += 1
+                logs.append(f"Fix 4.6 ({tid}): upgrade {cur} -> ({trp_syms[u1]}, {trp_syms[u2] if u2 else '-'})")
+        i += 6
+
+    if patched:
+        path.write_bytes(("\r\n".join(lines) + "\r\n").encode("utf-8"))
+    return logs
+
+
 def main() -> None:
     mod_dir = REPO_ROOT / "mod"
     header_ops = REPO_ROOT / "tools" / "header_operations.py"
@@ -196,6 +319,8 @@ def main() -> None:
     for line in patch_modern_rifles(mod_dir):
         print(line)
     for line in patch_modernization_scripts(wb):
+        print(line)
+    for line in patch_modern_troop_upgrades(mod_dir, wb):
         print(line)
 
     print("\n=== Running Full Structural Validation ===")

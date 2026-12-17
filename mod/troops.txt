@@ -238,7 +238,7 @@ trp_modern_generic_cavalry Modern_Cavalry Modern_Cavalry 0 24118272 0 0 1 0 0
 274 131072 0 5 0 0 
   0 0 1835008 0 55817827083 7905747460180148223 2031614 0 
 
-trp_modern_desert_infantry_1 Modern_Recruit Modern_Recruits 0 74448896 0 0 1 0 0
+trp_modern_desert_infantry_1 Modern_Recruit Modern_Recruits 0 74448896 0 0 1 35 0
   1076 0 152 0 1195 0 904 0 321 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 
   7 5 4 4 10
  100 100 100 100 100 100 0
@@ -259,7 +259,7 @@ trp_modern_desert_cavalry Modern_Cavalry Modern_Cavalry 0 24118272 0 0 1 0 0
 274 131072 0 5 0 0 
   1057015238 3952873730080618203 1947355 0 58644 5103785241767699627 1992030 0 
 
-trp_modern_ishtar_infantry_1 Modern_Recruit Modern_Recruits 0 74448898 0 0 1 0 0
+trp_modern_ishtar_infantry_1 Modern_Recruit Modern_Recruits 0 74448898 0 0 1 38 0
   1076 0 152 0 1195 0 849 0 321 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 
   7 5 4 4 10
  150 150 150 150 150 150 0
@@ -1904,7 +1904,7 @@ trp_rhodok_modern_recruit Gashajin_Rifle_Militia Gashajin_Rifle_Militia 0 744488
 0 0 0 0 0 0 
   1057015238 3952873730080618203 1947355 0 58644 5103785241767699627 1992030 0 
 
-trp_rhodok_modern_infantry Gashajin_Line_Infantry Gashajin_Line_Infantry 0 74448896 0 0 34 273 0
+trp_rhodok_modern_infantry Gashajin_Line_Infantry Gashajin_Line_Infantry 0 74448896 0 0 34 273 274
   1195 0 1076 0 152 0 904 0 273 0 274 0 275 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 
   7 5 4 4 8
  100 100 100 100 100 100 0
@@ -2072,7 +2072,7 @@ trp_sarranid_modern_light_infantry Kasthind_Block_Infantry Kasthind_Block_Infant
 0 0 0 112 348160 0 
   1057015238 3952873730080618203 1947355 0 58644 5103785241767699627 1992030 0 
 
-trp_sarranid_modern_cavalry Kasthind_Cavalry Kasthind_Cavalry 0 24118272 0 0 34 0 0
+trp_sarranid_modern_cavalry Kasthind_Cavalry Kasthind_Cavalry 0 24118272 0 0 34 297 0
   1076 0 134 0 994 0 555 0 1136 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 -1 0 
   7 5 4 4 21
  200 200 200 200 200 200 0
