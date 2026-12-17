@@ -28,6 +28,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase1.py` — Reproducible, idempotent Phase 1 patcher (crashes, softlocks, red script/mesh errors).
 - `tools/apply_phase2.py` — Reproducible, idempotent Phase 2 patcher (gameplay, quests, morale, banners, arena, custom battles).
 - `tools/apply_phase3.py` — Reproducible, idempotent Phase 3 patcher (custom regiments, zero-stat/proficiency troops, bullets, Native leftover strings).
+- `tools/apply_phase4_balance.py` — Reproducible, idempotent Phase 4 modernization & firearm balance patcher.
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -103,3 +104,15 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Assigned tier-scaled melee proficiencies (`1H`/`2H`/`Polearm`) to all 27 mid/high-tier combat troops that had `0/0/0` melee proficiency (including Sayaznid Special Regiments, Khaldim Musketeers, and Sengahid Warrior Nuns / Bhikkhuni / Abbatissa).
 3. **Non-Retrievable Musket Bullets (`mod/item_kinds1.txt`)**: Added `itp_no_pick_up_from_ground` (`0x2000000000`) to `itm_cartridges`, `itm_cartridge_scattershot`, `itm_dummy_bullet`, `itm_cartridges_large`, `itm_sayazn_fire_bullets`, and `itm_lee_enfield_cartridge`.
 4. **Native Warband Leftover Strings (`mod/quick_strings.txt`, `mod/strings.txt`, `mod/conversation.txt`)**: Replaced leftover Native faction labels (`Swadians` -> `Sayaznids`, `Vaegirs` -> `Provincials`, `Khergits` -> `Gathans`, `Nords` -> `Ishtaris`, `Rhodoks` -> `Gashajini`, `Sarranids` -> `Kasthindi`) and `Calradia`/`Calradian` references with `Kharisir`/`Kharisiri`.
+
+## Phase 4 Changelog (Modernization & Firearm Rebalance)
+
+1. **Modern Rifle Rebalance (`mod/item_kinds1.txt`)**: Replaced 10-round 100-damage semi-auto stats with historically grounded breech-loader / 3-round repeater stats so modernized nations retain a meaningful advantage (~1.5x faster reload, higher accuracy & punch) without wiping out smoothbore armies 6:1:
+   - `itm_martini_henry_rifle_bayonet` (line infantry): mag `10 -> 1`, reload `58 -> 55`, pierce dmg `100 -> 80`, accuracy `94 -> 92`.
+   - `itm_martini_henry_rifle` (elite guard): mag `10 -> 3`, reload `78 -> 56`, pierce dmg `100 -> 82`, accuracy `94`.
+   - `itm_krag_carbine` (cavalry): mag `10 -> 3`, reload `45`, pierce dmg `100 -> 76`, accuracy `78 -> 80`.
+   - `itm_krag_carbine_accurate` (sharpshooter): mag `10 -> 3`, reload `35 -> 38`, pierce dmg `100 -> 84`, accuracy `100 -> 96`.
+2. **Khaldim Modernization Unlock (`mod/scripts.txt`)**: Removed the hardcoded `(faction_set_slot, fac_kingdom_7, 101, 1)` lockout in `game_start:75` so Khaldim can actually modernize instead of staying pre-modern forever.
+3. **Modern Ishtar Roster Activated (`mod/scripts.txt`)**: Fixed unreachable dead code in `script_faction_set_modern` so Imaz Ishtar, Zanj Ishtar, Ishtar, and Ishtari Rebels all receive their dedicated `pt_kingdom_modern_ishtar_reinforcements` instead of smoothbore mercenaries.
+4. **Freelancer Desertion Fix (`mod/scripts.txt`)**: Removed stray `(faction_set_slot, :l0, 101, 0)` from `script_event_player_deserts` so deserting never wipes a faction's modernization flag.
+5. **Small & Tall Nations Can Modernize (`mod/scripts.txt`)**: Updated `script_cf_faction_process_modernisation` so factions modernize at either `total >= 200` (large empires) OR `average >= 12.0` improvement points per owned settlement (allowing smaller well-developed nations like Khaldim, Gathan, Gashajin, Kasthind, Qara-Kuttan, Ishtar, and Sengahid to modernize too).

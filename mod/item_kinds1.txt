@@ -5226,22 +5226,22 @@ itemsfile version 3
  0
 0
 
- itm_martini_henry_rifle New_Model_Guard_Rifle New_Model_Guard_Rifle 1  lee_enfield_mle 0  275775497 555930353664 3000 131072 1.500000 100 0 0 94 0 0 78 160 0 10 356 0
+ itm_martini_henry_rifle New_Model_Guard_Rifle New_Model_Guard_Rifle 1  lee_enfield_mle 0  275775497 555930353664 3000 131072 1.500000 100 0 0 94 0 0 56 160 0 3 338 0
  0
 1
 -51.000000  2 2071 1 1224979098644774912 1 2 936748722493063903 1224979098644774912 
 
- itm_krag_carbine New_Model_Carbine New_Model_Carbine 1  krag_carbine 0  6291465 555930353664 4000 131072 1.500000 100 0 0 78 0 0 45 160 0 10 356 0
+ itm_krag_carbine New_Model_Carbine New_Model_Carbine 1  krag_carbine 0  6291465 555930353664 4000 131072 1.500000 100 0 0 80 0 0 45 160 0 3 332 0
  0
 1
 -51.000000  2 2071 1 1224979098644774912 1 2 936748722493063903 1224979098644774912 
 
- itm_krag_carbine_accurate New_Model_Light_Infantry_Rifle New_Model_Light_Infantry_Rifle 1  remington_rolling_block 0  6291465 555930353664 8000 131072 1.500000 100 0 0 100 0 0 35 160 0 10 356 0
+ itm_krag_carbine_accurate New_Model_Light_Infantry_Rifle New_Model_Light_Infantry_Rifle 1  remington_rolling_block 0  6291465 555930353664 8000 131072 1.500000 100 0 0 96 0 0 38 160 0 3 340 0
  0
 1
 -51.000000  2 2071 1 1224979098644774912 1 2 936748722493063903 1224979098644774912 
 
- itm_martini_henry_rifle_bayonet New_Model_Bayonetted_Rifle New_Model_Bayonetted_Rifle 1  martini_henry_rifle_bayonet 0  812646409 555930353664 3000 131072 1.500000 100 0 0 94 0 0 58 160 0 10 356 0
+ itm_martini_henry_rifle_bayonet New_Model_Bayonetted_Rifle New_Model_Bayonetted_Rifle 1  martini_henry_rifle_bayonet 0  812646409 555930353664 3000 131072 1.500000 100 0 0 92 0 0 55 160 0 1 336 0
  0
 1
 -51.000000  2 2071 1 1224979098644774912 1 2 936748722493063903 1224979098644774912 
