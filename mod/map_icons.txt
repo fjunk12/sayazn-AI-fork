@@ -1,0 +1,336 @@
+map_icons_file version 1
+110
+player 0 player 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+player_horseman 0 player_horseman 0.250000 141 0.150000 0.173000 0.000000 0
+
+
+gray_knight 0 knight_a 0.250000 141 0.150000 0.173000 0.000000 0
+
+
+vaegir_knight 0 knight_b 0.250000 141 0.150000 0.173000 0.000000 0
+
+
+flagbearer_a 0 flagbearer_a 0.250000 141 0.150000 0.173000 0.000000 0
+
+
+flagbearer_b 0 flagbearer_b 0.250000 141 0.150000 0.173000 0.000000 0
+
+
+peasant 0 peasant_a 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+khergit 0 khergit_horseman 0.250000 141 0.150000 0.173000 0.000000 0
+
+
+khergit_horseman_b 0 khergit_horseman_b 0.250000 141 0.150000 0.173000 0.000000 0
+
+
+axeman 0 bandit_a 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+woman 0 woman_a 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+woman_b 0 woman_b 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+shastavi 0 sayazn_shastavi_icon 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_generic_man 0 sayazn_map_icon_generic_man 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ishtar_man 0 sayazn_map_icon_ishtar_man 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_generic_woman 0 sayazn_map_icon_generic_woman 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ishtar_woman 0 sayazn_map_icon_ishtar_woman 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ishtar_settlers 0 sayazn_map_icon_ishtar_settlers 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_desert_bandit 0 sayazn_map_icon_desert_bandit 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_mountain_man 0 sayazn_map_icon_mountain_man 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_1 0 sayazn_map_icon_1 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_2 0 sayazn_map_icon_2 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_3 0 sayazn_map_icon_3 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_5 0 sayazn_map_icon_5 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_6 0 sayazn_map_icon_6 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_nun 0 sayazn_map_icon_nun 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_rebel 0 sayazn_map_icon_rebel 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_desert_3a 0 sayazn_map_icon_desert_3a 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_desert_4c 0 sayazn_map_icon_desert_4c 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ishtar_4 0 sayazn_map_icon_ishtar_4 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ishtar_4a 0 sayazn_map_icon_ishtar_4a 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ishtar_4b 0 sayazn_map_icon_ishtar_4b 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ishtar_rebel 0 sayazn_map_icon_ishtar_rebel 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ship_airship 0 sayazn_map_icon_ship_airship 0.250000 197 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ship_sail 0 sayazn_map_icon_ship_sail 0.250000 221 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ship_steam 0 sayazn_map_icon_ship_steam 0.250000 221 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ship_ishtar 0 sayazn_map_icon_ship_ishtar 0.250000 221 0.150000 0.173000 0.000000 0
+
+
+sayazn_map_icon_ship_rowing 0 sayazn_map_icon_ship_rowing 0.250000 221 0.150000 0.173000 0.000000 0
+
+
+sayazn_castle_town 1 sayazn_icon_castle_town 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_castle_town_desert 1 sayazn_icon_castle_town_desert 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_castle_town_gashajin 1 sayazn_icon_castle_town_gashajin 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_castle_town_mountain 1 sayazn_icon_castle_town_mountain 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_qormat 1 sayazn_icon_qormat 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_qormat_desert 1 sayazn_icon_qormat_desert 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_qormat_gashajin 1 sayazn_icon_qormat_gashajin 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_qormat_ishtar 1 sayazn_icon_qormat_ishtar 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_qormat_mountain 1 sayazn_icon_qormat_mountain 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_qormat_desert_destroyed 1 sayazn_icon_qormat_desert_destroyed 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_city 1 sayazn_icon_city 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_city_desert 1 sayazn_icon_city_desert 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_city_gashajin 1 sayazn_icon_city_gashajin 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_city_mountain 1 sayazn_icon_city_mountain 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_city_gashajin_destroyed 1 sayazn_icon_city_gashajin_destroyed 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_village 1 sayazn_icon_village 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_village_desert 1 sayazn_icon_village_desert 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_village_gashajin 1 sayazn_icon_village_gashajin 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_village_ishtar 1 sayazn_icon_village_ishtar 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_village_mountain 1 sayazn_icon_village_mountain 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_town 1 sayazn_icon_town 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_town_desert 1 sayazn_icon_town_desert 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_town_gashajin 1 sayazn_icon_town_gashajin 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_town_ishtar 1 sayazn_icon_town_ishtar 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_town_mountain 1 sayazn_icon_town_mountain 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_large_town 1 sayazn_icon_large_town 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_large_town_desert 1 sayazn_icon_large_town_desert 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_large_town_gashajin 1 sayazn_icon_large_town_gashajin 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_large_town_mountain 1 sayazn_icon_large_town_mountain 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_ishtar_castle 1 sayazn_icon_ishtar_castle 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_ishtar_citadel 1 sayazn_icon_ishtar_citadel 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+fenced_camp 1 sayazn_icon_fenced_camp 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+camp 1 sayazn_icon_camp 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+ship 1 boat_sail_on 0.230000 23 0.000000 0.050000 0.000000 0
+
+
+airship 1 sayazn_icon_airship 0.230000 197 0.000000 0.050000 0.000000 0
+
+
+ship_on_land 1 boat_sail_off 0.230000 0 0.000000 0.000000 0.000000 0
+
+
+castle_a 1 map_castle_a 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+castle_b 1 map_castle_b 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+castle_c 1 map_castle_c 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+castle_d 1 map_castle_d 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+town_snow 1 map_town_snow_a 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+castle_snow_a 1 map_castle_snow_a 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+castle_snow_b 1 map_castle_snow_b 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+mule 0 icon_mule 0.200000 23 0.150000 0.173000 0.000000 0
+
+
+cattle 0 icon_cow 0.200000 23 0.150000 0.173000 0.000000 0
+
+
+training_ground 1 training 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+bridge_a 1 map_river_bridge_a 1.270000 0 0.000000 0.000000 0.000000 0
+
+
+bridge_b 1 map_river_bridge_b 0.700000 0 0.000000 0.000000 0.000000 0
+
+
+bridge_snow_a 1 map_river_bridge_snow_a 1.270000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_map_city 1 sayazn_map_city 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_map_town 1 sayazn_map_town 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+sayazn_map_star_fort 1 sayazn_map_star_fort 0.350000 0 0.000000 0.000000 0.000000 0
+
+
+custom_banner_01 0 custom_map_banner_03 0.300000 0 0.000000 0.000000 0.000000 1
+-70.000000  6 2071 1 1224979098644774912 521 3 1224979098644774913 1224979098644774912 7 4 0 30 2 1224979098644774913 0 1983 2 1729382256910270514 1224979098644774913 3 0 
+
+
+custom_banner_02 0 custom_map_banner_03 0.300000 0 0.000000 0.000000 0.000000 1
+-70.000000  6 2071 1 1224979098644774912 521 3 1224979098644774913 1224979098644774912 7 4 0 30 2 1224979098644774913 0 1983 2 1729382256910270514 1224979098644774913 3 0 
+
+
+custom_banner_03 0 custom_map_banner_03 0.300000 0 0.000000 0.000000 0.000000 1
+-70.000000  6 2071 1 1224979098644774912 521 3 1224979098644774913 1224979098644774912 7 4 0 30 2 1224979098644774913 0 1983 2 1729382256910270514 1224979098644774913 3 0 
+
+
+map_flag_kingdom_1 0 map_flag_kingdom_1 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_2 0 map_flag_kingdom_2 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_3 0 map_flag_kingdom_3 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_3a 0 map_flag_kingdom_3a 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_4 0 map_flag_kingdom_4 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_4a 0 map_flag_kingdom_4a 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_4b 0 map_flag_kingdom_4b 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_5 0 map_flag_kingdom_5 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_6 0 map_flag_kingdom_6 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_7 0 map_flag_kingdom_7 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_8 0 map_flag_kingdom_8 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+map_flag_kingdom_10 0 map_flag_kingdom_10 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+heraldic_banner_03 0 heraldic_map_flag_03 0.300000 0 0.000000 0.000000 0.000000 1
+-70.000000  3 2071 1 1224979098644774912 1 2 936748722493063856 1224979098644774912 1983 2 1729382256910270467 72057594037927936 
+
+
+banner_10_12 0 map_flag_10_12 0.300000 0 0.000000 0.000000 0.000000 0
+
+
+bandit_lair 1 map_bandit_lair 0.450000 0 0.000000 0.000000 0.000000 0
+
+
+player_with_party 0 player 0.250000 23 0.150000 0.173000 0.000000 0
+
+
+castle_besieged 1 castle_a_spike_siege_combined 0.650000 0 0.000000 0.000000 0.000000 0
+
+

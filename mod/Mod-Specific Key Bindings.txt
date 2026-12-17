@@ -1,0 +1,4 @@
+T = Form Square
+O = Toggle Battle UI (e.g. item and troop name popups)
+V = Cheer / Play Instrument
+Z = Crouch
