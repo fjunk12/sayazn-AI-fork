@@ -621,6 +621,28 @@ def patch_scripts(mod: wb.WarbandModule) -> list[str]:
         set_ops("npc_decision_checklist_marry_female_pc", new_marry_ops)
         log.append(f"scripts.txt: fixed {marry_fixed} swapped faction_get_slot calls in npc_decision_checklist_marry_female_pc")
 
+    # script_cf_object_set_damage: fix off-by-one loop ($g_flammable_object_slot+1 -> $g_flammable_object_slot) & (gt :l3, 0 -> ge :l3, 0) so ship slot #0 takes hull damage
+    ops = list(smap["cf_object_set_damage"][2])
+    osd_changed = False
+    if "(store_add, :l4, $g_flammable_object_slot, 1)" in mod.format_block([ops[5]]):
+        ops[5] = st("assign", ":l4", "$g_flammable_object_slot")
+        osd_changed = True
+    if "(gt, :l3, 0)" in mod.format_block([ops[12]]):
+        ops[12] = st("ge", ":l3", 0)
+        osd_changed = True
+    if osd_changed:
+        set_ops("cf_object_set_damage", ops)
+        log.append("scripts.txt: fixed cf_object_set_damage off-by-one (ship slot #0 now takes hull damage)")
+    else:
+        log.append("scripts.txt: cf_object_set_damage already fixed")
+
+    # script_multiplayer_find_spawn_point:14 add missing this_or_next| (Deathmatch OR Duel)
+    ops = list(smap["multiplayer_find_spawn_point"][2])
+    if "(eq, $g_multiplayer_game_type, 0)" in mod.format_block([ops[14]]) and not (ops[14].raw_op & THIS_OR_NEXT):
+        ops[14] = wb.Statement(ops[14].raw_op | THIS_OR_NEXT, list(ops[14].args))
+        set_ops("multiplayer_find_spawn_point", ops)
+        log.append("scripts.txt: fixed multiplayer_find_spawn_point:14 missing this_or_next|")
+
     if dirty:
         mod.write_scripts(scripts)
     return log
@@ -1266,10 +1288,154 @@ def patch_mission_templates(mod: wb.WarbandModule) -> list[str]:
         dirty = True
         log.append("mission_templates.txt: mst_castle_visit T01 now recognizes all Sayazn factions' prison guards (slot 51)")
 
+    # 11e. mst_ship_battle T0 & mst_quick_battle_sea T4 (-19.0): reset $g_flammable_object_slot = 0
+    sea_reset = 0
+    for mt_id, ti in (("mst_ship_battle", 0), ("mst_quick_battle_sea", 4)):
+        q = mtmap[mt_id]["triggers"][ti][4]
+        if not any("$g_flammable_object_slot" in mod.format_block([x]) for x in q):
+            q.insert(0, st("assign", "$g_flammable_object_slot", 0))
+            sea_reset += 1
+            dirty = True
+    if sea_reset:
+        log.append(f"mission_templates.txt: reset $g_flammable_object_slot = 0 at mission start in {sea_reset} naval battle MTs")
+
     if dirty:
         mod.write_mission_templates(mts)
     elif not log:
         log.append("mission_templates.txt: Phase 6 fixes already applied")
+    return log
+
+
+# ---------------------------------------------------------------------------
+# 11b. scene_props.txt: spr_sayazn_airship_new & spr_klabautermann_ship1
+# ---------------------------------------------------------------------------
+def _fmt_prop_trigger(interval: float, ops: list[wb.Statement]) -> str:
+    toks = [str(len(ops))]
+    for s in ops:
+        toks.append(str(s.raw_op))
+        toks.append(str(len(s.args)))
+        toks.extend(str(a) for a in s.args)
+    return f"{interval:.6f}  " + " ".join(toks) + " "
+
+
+def patch_scene_props(mod: wb.WarbandModule) -> list[str]:
+    p = mod.mod_dir / "scene_props.txt"
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+    log: list[str] = []
+    dirty = False
+
+    def st(op_name: str, *args) -> wb.Statement:
+        return mod.stmt(op_name, *args)
+
+    # 1) spr_sayazn_airship_new T0 (-40.0): init :l2 = -1, fix duplicate fac_kingdom_10 -> 7/8/11, guard prop_instance_set_material
+    air_idx = next(i for i, l in enumerate(lines) if l.startswith("spr_sayazn_airship_new "))
+    air_ops = [
+        st("store_trigger_param_1", ":l0"),
+        st("set_position_delta", 1700, 110, 800),
+        st("particle_system_add_new", "psys_sayazn_chimney_smoke"),
+        st("set_position_delta", 1700, -110, 800),
+        st("particle_system_add_new", "psys_sayazn_chimney_smoke"),
+        st("scene_prop_get_slot", ":l1", ":l0", 20),
+        st("assign", ":l2", -1),
+        st("try_begin"),
+        st("eq", ":l1", "fac_kingdom_1"),
+        st("assign", ":l2", "qstr_std_banners_a"),
+        st("else_try"),
+        st("eq", ":l1", "fac_kingdom_2"),
+        st("assign", ":l2", "qstr_std_banners_b"),
+        st("else_try"),
+        st("eq", ":l1", "fac_kingdom_3"),
+        st("assign", ":l2", "qstr_std_banners_f"),
+        st("else_try"),
+        st("this_or_next|eq", ":l1", "fac_kingdom_4c"),
+        st("this_or_next|eq", ":l1", "fac_kingdom_3b"),
+        st("eq", ":l1", "fac_kingdom_3a"),
+        st("assign", ":l2", "qstr_std_banners_d"),
+        st("else_try"),
+        st("this_or_next|eq", ":l1", "fac_kingdom_4"),
+        st("this_or_next|eq", ":l1", "fac_kingdom_4a"),
+        st("eq", ":l1", "fac_kingdom_4b"),
+        st("assign", ":l2", "qstr_std_banners_c"),
+        st("else_try"),
+        st("eq", ":l1", "fac_kingdom_5"),
+        st("assign", ":l2", "qstr_std_banners_e"),
+        st("else_try"),
+        st("eq", ":l1", "fac_kingdom_6"),
+        st("assign", ":l2", "qstr_std_banners_g"),
+        st("else_try"),
+        st("eq", ":l1", "fac_kingdom_10"),
+        st("assign", ":l2", "qstr_std_banners_h"),
+        st("else_try"),
+        st("this_or_next|eq", ":l1", "fac_kingdom_7"),
+        st("this_or_next|eq", ":l1", "fac_kingdom_8"),
+        st("eq", ":l1", "fac_kingdom_11"),
+        st("assign", ":l2", "qstr_std_banners_i"),
+        st("try_end"),
+        st("try_begin"),
+        st("neq", ":l2", -1),
+        st("prop_instance_set_material", ":l0", 30, ":l2"),
+        st("try_end"),
+    ]
+    air_line = _fmt_prop_trigger(-40.0, air_ops)
+    if lines[air_idx + 1] != air_line:
+        assert lines[air_idx + 1].startswith("-40.000000 ")
+        lines[air_idx + 1] = air_line
+        dirty = True
+        log.append("scene_props.txt: fixed spr_sayazn_airship_new uninitialized material & duplicate fac_kingdom_10 branch")
+    else:
+        log.append("scene_props.txt: spr_sayazn_airship_new already fixed")
+
+    # 2) spr_klabautermann_ship1 T1 (-42.0 hit) & T2 (-43.0 destroy): resolve prop instance ID -> ship slot index
+    ship_idx = next(i for i, l in enumerate(lines) if l.startswith("spr_klabautermann_ship1 "))
+    ship_t1_ops = [
+        st("assign", ":l0", 2),
+        st("store_trigger_param_1", ":l1"),
+        st("store_trigger_param_2", ":l2"),
+        st("assign", ":l3", -1),
+        st("try_for_range", ":l4", 0, "$g_flammable_object_slot"),
+        st("troop_slot_eq", "trp_object_instance_no", ":l4", ":l1"),
+        st("assign", ":l3", ":l4"),
+        st("try_end"),
+        st("try_begin"),
+        st("ge", ":l3", 0),
+        st("troop_slot_ge", "trp_ship_colisions", ":l3", 0),
+        st("val_div", ":l2", 2),
+        st("try_end"),
+        st("call_script", "script_cf_object_set_damage", ":l1", ":l2", ":l0"),
+    ]
+    ship_t2_ops = [
+        st("store_trigger_param_1", ":l0"),
+        st("assign", "reg0", ":l0"),
+        st("display_message", "qstr_Ship_{reg0}__was_des"),
+        st("assign", ":l1", -1),
+        st("try_for_range", ":l2", 0, "$g_flammable_object_slot"),
+        st("troop_slot_eq", "trp_object_instance_no", ":l2", ":l0"),
+        st("assign", ":l1", ":l2"),
+        st("try_end"),
+        st("try_begin"),
+        st("ge", ":l1", 0),
+        st("troop_set_slot", "trp_object_durability", ":l1", 0),
+        st("try_end"),
+    ]
+    ship_t1_line = _fmt_prop_trigger(-42.0, ship_t1_ops)
+    ship_t2_line = _fmt_prop_trigger(-43.0, ship_t2_ops)
+    ship_fixed = 0
+    if lines[ship_idx + 2] != ship_t1_line:
+        assert lines[ship_idx + 2].startswith("-42.000000 ")
+        lines[ship_idx + 2] = ship_t1_line
+        ship_fixed += 1
+    if lines[ship_idx + 3] != ship_t2_line:
+        assert lines[ship_idx + 3].startswith("-43.000000 ")
+        lines[ship_idx + 3] = ship_t2_line
+        ship_fixed += 1
+    if ship_fixed:
+        dirty = True
+        log.append(f"scene_props.txt: fixed spr_klabautermann_ship1 instance-ID vs ship-slot mismatch ({ship_fixed} triggers)")
+    else:
+        log.append("scene_props.txt: spr_klabautermann_ship1 already fixed")
+
+    if dirty:
+        _ensure_crlf_preserve(p, "\n".join(lines) + "\n")
     return log
 
 
@@ -1425,7 +1591,7 @@ def main() -> None:
             print(" ", msg)
 
     mod = wb.WarbandModule(MOD_DIR, HEADER_OPS)
-    for fn in (patch_scripts, patch_simple_triggers, patch_menus, patch_dialogs, patch_mission_templates):
+    for fn in (patch_scripts, patch_simple_triggers, patch_menus, patch_dialogs, patch_mission_templates, patch_scene_props):
         for msg in fn(mod):
             print(" ", msg)
     print("=== Phase 6 Complete ===")
