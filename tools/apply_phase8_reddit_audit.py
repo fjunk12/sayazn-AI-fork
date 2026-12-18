@@ -879,9 +879,9 @@ TROOP_PROF_FIXES: dict[str, tuple[int, int]] = {
 
 def patch_troops() -> list[str]:
     path = MOD_DIR / "troops.txt"
-    raw = path.read_text(encoding="utf-8", errors="replace")
-    crlf = "\r\n" if "\r\n" in raw else "\n"
-    lines = raw.splitlines()
+    raw_bytes = path.read_bytes()
+    crlf = "\r\n" if b"\r\n" in raw_bytes else "\n"
+    lines = raw_bytes.decode("utf-8", errors="replace").splitlines()
     log: list[str] = []
     fixed = 0
 
@@ -914,9 +914,9 @@ def patch_troops() -> list[str]:
 
 def patch_skins() -> list[str]:
     path = MOD_DIR / "skins.txt"
-    raw = path.read_text(encoding="utf-8", errors="replace")
-    crlf = "\r\n" if "\r\n" in raw else "\n"
-    lines = raw.splitlines()
+    raw_bytes = path.read_bytes()
+    crlf = "\r\n" if b"\r\n" in raw_bytes else "\n"
+    lines = raw_bytes.decode("utf-8", errors="replace").splitlines()
     log: list[str] = []
     dirty = False
 
