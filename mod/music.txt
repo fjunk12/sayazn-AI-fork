@@ -28,7 +28,7 @@ deployment_mountain_1.mp3 2097215 2097215
 deployment_mountain_2.mp3 2097215 2097215
 deployment_mountain_3.mp3 2097215 2097215
 victory_desert_1.mp3 8388866 8388927
-victory_ishtar_1.mp3 8388872 8388927
+victory_desert_1.mp3 8388872 8388927
 victory_generic_1.mp3 8388927 8388927
 victory_generic_2.mp3 8388865 8388927
 defeat_generic_1.mp3 33087 33087

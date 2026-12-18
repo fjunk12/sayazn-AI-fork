@@ -23,6 +23,17 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 from warband import WarbandModule  # noqa: E402
 
 
+def _find_tribes_try_idx(wb: WarbandModule, q2: list) -> int:
+    s = wb.stmt
+    marker = s("eq", 1, 0)
+    tfp = s("try_for_parties", ":l5")
+    idx_tfp = q2.index(tfp)
+    if idx_tfp >= 2 and q2[idx_tfp - 1] == marker and q2[idx_tfp - 2] == s("try_begin"):
+        return idx_tfp - 2
+    assert idx_tfp >= 1 and q2[idx_tfp - 1] == s("try_begin"), "Unexpected trigger #2 structure before try_for_parties :l5"
+    return idx_tfp - 1
+
+
 def get_status(wb: WarbandModule) -> dict[str, bool]:
     """Return True for each system that is currently ENABLED (False = disabled / Lite Mode)."""
     s = wb.stmt
@@ -31,10 +42,10 @@ def get_status(wb: WarbandModule) -> dict[str, bool]:
     trigs = wb.parse_triggers()
     ferry_enabled = not (trigs[1][3] and trigs[1][3][0] == marker)
 
-    # Trigger #2 line 79 is the top-level (try_begin) wrapping all Migrating Tribes logic
+    # Top-level (try_begin) wrapping all Migrating Tribes logic
     t2_conseqs = trigs[2][4]
-    assert t2_conseqs[79] == s("try_begin"), "Unexpected trigger #2 structure at line 79"
-    tribes_enabled = not (len(t2_conseqs) > 80 and t2_conseqs[80] == marker)
+    t2_idx = _find_tribes_try_idx(wb, t2_conseqs)
+    tribes_enabled = not (len(t2_conseqs) > t2_idx + 1 and t2_conseqs[t2_idx + 1] == marker)
 
     sts = wb.parse_simple_triggers()
     pop_triggers_enabled = all(
@@ -71,13 +82,13 @@ def set_systems_enabled(wb: WarbandModule, enable: bool) -> None:
     trigs[1] = (ci1, di1, ri1, c1, q1)
 
     ci2, di2, ri2, c2, q2 = trigs[2]
-    assert q2[79] == s("try_begin"), "Unexpected trigger #2 structure at line 79"
+    t2_idx = _find_tribes_try_idx(wb, q2)
     if enable:
-        if len(q2) > 80 and q2[80] == marker:
-            q2 = q2[:80] + q2[81:]
+        if len(q2) > t2_idx + 1 and q2[t2_idx + 1] == marker:
+            q2 = q2[: t2_idx + 1] + q2[t2_idx + 2 :]
     else:
-        if not (len(q2) > 80 and q2[80] == marker):
-            q2 = q2[:80] + [marker] + q2[80:]
+        if not (len(q2) > t2_idx + 1 and q2[t2_idx + 1] == marker):
+            q2 = q2[: t2_idx + 1] + [marker] + q2[t2_idx + 1 :]
     trigs[2] = (ci2, di2, ri2, c2, q2)
     wb.write_triggers(trigs)
 

@@ -1458,8 +1458,8 @@ def patch_strings_and_docs(mod_dir: Path) -> list[str]:
         "str_kingdom_4_adjective": "Imazid",
         "str_kingdom_4a_adjective": "Zanjid",
         "str_kingdom_4b_adjective": "Ishtari",
-        "str_kingdom_9_adjective": "Revolutionary",
-        "str_kingdom_10_adjective": "Ishtari_Rebel",
+        "str_kingdom_10_adjective": "Revolutionary",
+        "str_kingdom_11_adjective": "Ishtari_Rebel",
         # Pretender stories & monarch responses (replace Native Rhodok/Sarranid/Nord leftovers)
         "str_rhodok_rebellion_pretender_story_1":
             "The_people_of_Gashajin_were_never_meant_to_bow_to_a_usurper_chieftain._The_Shahdom_of_Gasha_belongs_by_blood_and_tradition_to_the_High_Kings_who_raised_its_walls_from_the_ashes_of_the_old_wars._Our_ancestral_councils_in_Gasha,_Alaq,_and_Ilem_were_sworn_to_uphold_that_sacred_line,_until_Ortom_seized_power_by_force.",

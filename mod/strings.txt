@@ -1710,8 +1710,8 @@ str_kingdom_6_adjective Kasthindi
 str_kingdom_7_adjective Khaldan
 str_kingdom_8_adjective Monastic
 str_kingdom_9_adjective Revolutionary
-str_kingdom_10_adjective Ishtari_Rebel
-str_kingdom_11_adjective Rebel
+str_kingdom_10_adjective Revolutionary
+str_kingdom_11_adjective Ishtari_Rebel
 str_credits_1 Mount&Blade:_Warband_Copyright_2008-2010_Taleworlds_Entertainment
 str_credits_2 Game_design:^Armagan_Yavuz^Steve_Negus^Cem_Cimenbicer
 str_credits_3 Programming:^Armagan_Yavuz^Cem_Cimenbicer^Serdar_Kocdemir^Ozan_Gumus

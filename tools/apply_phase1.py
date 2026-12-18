@@ -588,7 +588,7 @@ def patch_triggers(wb: WarbandModule) -> list[str]:
 
     # --- Fix 6a: Trigger #2 migrating tribes ---
     ci, di, ri, c2, q2 = trigs[2]
-    if q2[137] == s("neg|party_slot_eq", ":l5", 73, 0) and q2[152] == s("assign", ":l21", 0):
+    if s("neg|party_slot_eq", ":l5", 73, 0) in q2 and s("assign", ":l21", 0) in q2:
         logs.append("Fix 6a (trigger #2 migrating tribes): already applied")
     else:
         assert len(q2) == 214, f"Unexpected trigger #2 len {len(q2)}"

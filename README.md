@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–6 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions) for maximum save-game compatibility, though a new campaign is strongly recommended to get the fixed aristocracy/family tree initialization, clean starting settlements, and fixed campaign mechanics.
+4. All fixes across Phases 1–7 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -30,7 +30,8 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase3.py` — Reproducible, idempotent Phase 3 patcher (custom regiments, zero-stat/proficiency troops, bullets, Native leftover strings).
 - `tools/apply_phase4_balance.py` — Reproducible, idempotent Phase 4 modernization & firearm balance patcher.
 - `tools/apply_phase5_deep_audit.py` — Reproducible, idempotent Phase 5 deep-audit patcher (86 troops, 7 party templates, 51 items/shops, scripts, triggers, menus, dialogs, presentations, mission templates, strings).
-- `tools/apply_phase6_polish.py` — Reproducible, idempotent Phase 6 deep-audit & polish patcher (animations, weapon swings, town walkers, aristocracy/family trees, Shastavi/Kasthind campaigns, Banditry, arenas, prisons, logic-bug sweep, lore & in-game guides).
+- `tools/apply_phase6_polish.py` — Reproducible, idempotent Phase 6 deep-audit & polish patcher (animations, weapon swings, town walkers, aristocracy/family trees, Shastavi/Kasthind campaigns, Banditry, arenas, prisons, naval props, logic-bug sweep, lore & in-game guides).
+- `tools/apply_phase7_playtest.py` — Reproducible, idempotent Phase 7 playtest bugfix & performance patcher (microstutters, `simulate_battle:534`, Faction Notes white box, Queen Shastavi/monarch/lord banners, Freelancer Banditry, missing music & anim warnings).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -166,6 +167,26 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Fixed `script_get_rumor_to_s61:76` gibberish rumors (`str_store_string` -> `str_store_troop_name`) and guarded `dlg#3191` against dead bounty parties (fixing stale `"Tools"` dialogue).
    - Fixed pretender story (`dlg#1242/1247-1249`) and monarch response (`dlg#1891-1892`) string offsets (fixing High King Pittash calling himself Hammarand and Empress Jutam mentioning Rhodoks), rewrote remaining Native pretender/monarch/companion (`npc5`/`npc6`)/custom-battle lore strings, aligned `str_kingdom_*_adjective` entries, and fixed `"They agrees"` -> `"They agree"`.
    - Added concise Sayazn guides to in-game **Notes -> Concepts** (`info_pages.txt`: Battle Hotkeys & Square Formation, Modernization, Banditry, and Order of Sengahid recruitment) and clarified `T = Form Square` in `Mod-Specific Key Bindings.txt`.
+
+## Phase 7 Changelog (Playtest Diagnostics, Banners, Faction Notes & Microstutter Fixes)
+
+1. **`script_game_event_simulate_battle:534` (`OPCODE 2204: Invalid Party ID: -1`, `mod/scripts.txt`)**:
+   - Replaced `troop_get_slot :l79, :l32, 10` + `store_faction_of_party :l49, :l79` (which errored whenever a conquering AI lord had no active party at siege conclusion) with `(ge, :l32, 0)` + `(store_troop_faction, :l49, :l32)`, fixed the Sengahid proximity check `(party_slot_eq, :l75, 61, fac_kingdom_8)`, and clamped the divisor `>= 1`.
+2. **Faction Notes White Box & Troop Tree Missing Textures (`mod/tableau_materials.txt`, `mod/scripts.txt`)**:
+   - Replaced non-existent `pic_arms_1` sample material, `0xFFFFFFFF` white fill, and broken `mesh_pic_arms_*` references in `tab_faction_note_mesh` and `tab_faction_note_mesh_for_menu` with `tableau_with_transparency` (`1024x1024`, `200x200`) rendering each faction's real `slot 15` kingdom banner cleanly on parchment (eliminating the white rectangle and both `Unable to find material pic_arms_1` warnings).
+   - Updated `script_prsnt_culture_troop_tree` to also display real faction banners instead of `mesh_pic_arms_1`.
+3. **Queen Shastavi, Monarch & World-Map Lord Banners (`mod/scripts.txt`, `mod/tableau_materials.txt`)**:
+   - Extended `script_agent_troop_get_banner_mesh` and `tab_faction_note_mesh_banner` from `spr_banner_10_20 + 1` to `spr_banner_kingdom_10 + 1` so all 13 monarchs (including Queen Shastavi) display their royal banners in battle and Notes instead of falling back.
+   - Fixed `script_get_banner_mesh_for_party` returning raw `slot 13` scene-prop IDs (`spr_banner_*`) as mesh IDs into `tab_heraldic_banner_03` -> exact 211-banner piecewise `spr_banner_*` -> `mesh_banner_*` mapping for all lords & monarchs on the world map.
+   - Set Queen Shastavi's royal banner & map flag icon in `script_set_player_kingdom_7`, added missing `fac_kingdom_4c` (Qara-Kethem) & `fac_kingdom_11` banner slots in `script_game_start`, populated missing `trp_banner_background_color_array` slots `133..219` (with exact faction ARGB colors for all 13 monarch banners), and added `fac_kingdom_7` / `trp_kingdom_7_lord` (`icon_shastavi`) to `script_cf_init_party_icons`.
+4. **World-Map & Battle Microstutter Elimination (`mod/simple_triggers.txt`, `mod/triggers.txt`, `mod/scripts.txt`)**:
+   - Throttled `ST#52` (`script_recalculate_ais`) from `0.0h` -> `2.13h` so AI skirmishes across 14 kingdoms no longer force full 422-hero strategic AI recalculation every few frames.
+   - Throttled `T#2` (`1.0h -> 4.0h`, guarded `party_is_active`, delegated land icons to `script_cf_init_party_icons`), removed the dead 121-iteration loop in `ST#123` (`1.0h -> 24.37h`), throttled over-frequent `try_for_parties` scans (`ST#61`, `ST#75`, `ST#137`, `ST#139`, `ST#145`), and staggered 76 colliding `1h`/`24h`/`168h` simple triggers to prevent midnight/weekly frame spikes.
+   - Silenced 9 leftover battle AI debug `display_message` spam calls (`"enemy infantry: X%"`, `"charging"`, `"retreating archers"`, etc.) in `script_team_field_ranged_tactics` and `script_team_field_melee_tactics` behind `$cheat_mode == 1`, eliminating 1,000+ synchronous `rgl_log.txt` disk flushes and combat-feed wipes per battle.
+5. **Additional `rgl_log.txt` Playtest Fixes (`mod/menus.txt`, `mod/conversation.txt`, `mod/music.txt`, `mod/actions.txt`, `mod/strings.txt`)**:
+   - Exempted Freelancer enlisted soldiers (`$freelancer_state == 0`) from gaining Banditry in battles across 3 menus and `dlg#2578`.
+   - Replaced missing `victory_ishtar_1.mp3` in `music.txt` with `victory_desert_1.mp3`.
+   - Fixed 10 missing skeleton-animation references on 7 unused actions in `actions.txt` and aligned `str_kingdom_10/11_adjective` with `game_start`.
 
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 
