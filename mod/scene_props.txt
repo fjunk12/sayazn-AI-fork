@@ -1542,7 +1542,7 @@ spr_banner_kingdom_4a 0 0 banner_kingdom_4a 0 0
 spr_banner_kingdom_4b 0 0 banner_kingdom_4b 0 0
 
 
-spr_banner_kingdom_4c 0 0 banner_kingdom_4c 0 0
+spr_banner_kingdom_4c 0 0 banner_kingdom_4a 0 0
 
 
 spr_banner_kingdom_5 0 0 banner_kingdom_5 0 0
@@ -2178,7 +2178,7 @@ spr_arms_kingdom_4a 0 0 banner_kingdom_4a 0 0
 spr_arms_kingdom_4b 0 0 banner_kingdom_4b 0 0
 
 
-spr_arms_kingdom_4c 0 0 banner_kingdom_4c 0 0
+spr_arms_kingdom_4c 0 0 banner_kingdom_4a 0 0
 
 
 spr_arms_kingdom_5 0 0 banner_kingdom_5 0 0

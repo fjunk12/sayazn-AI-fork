@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–8 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
+4. All fixes across Phases 1–9 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -33,6 +33,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase6_polish.py` — Reproducible, idempotent Phase 6 deep-audit & polish patcher (animations, weapon swings, town walkers, aristocracy/family trees, Shastavi/Kasthind campaigns, Banditry, arenas, prisons, naval props, logic-bug sweep, lore & in-game guides).
 - `tools/apply_phase7_playtest.py` — Reproducible, idempotent Phase 7 playtest bugfix & performance patcher (microstutters, `simulate_battle:534`, Faction Notes white box, Queen Shastavi/monarch/lord banners, Freelancer Banditry, missing music & anim warnings).
 - `tools/apply_phase8_reddit_audit.py` — Reproducible, idempotent Phase 8 Reddit deep-audit patcher (garrison caps, inverted revolution trigger, Kasthind elections, tournament menus, sitting NPC dialogue camera, vassal/sea map icon, shotgun effects, troop proficiencies, skins).
+- `tools/apply_phase9_playtest2.py` — Reproducible, idempotent Phase 9 Playtest Round 2 patcher (`banner_kingdom_4c`, troop tree layout/overflow, 400+ battle script warnings, lost-battle-as-win casualty doubling, Freelancer leave quest, siege wave balance, battle/map microstutters, female proportions/clipping/riding animations, scavengeable cartridges).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -211,9 +212,36 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Populated missing Throwing proficiencies on 5 combat troops (`trp_mercenary_kutt_cavalry`, `trp_swadian_special_gren_2`, `trp_khergit_skirmisher`, `trp_nun_recruit`, `trp_nun_musketeer`) and Firearms proficiencies on 3 pistol-armed troops (`trp_swadian_messenger`, `trp_sarranid_officer`, `trp_ishtar_bandit_female`).
    - Set `shastavi_woman 1` in `skins.txt` (`skf_use_morph_key_10`, fixing Queen Shastavi's feminine armor morphs) and fixed 39 36-bit overflowed hair color entries (`68451502092` -> `4278650892` black hair).
 
+## Phase 9 Changelog (Playtest Round 2 — Troop Tree, Battle Logic, Female Models, Microstutters & Sieges)
+
+1. **Missing `banner_kingdom_4c` Mesh & Giant Bottom Banner Bar (`mod/meshes.txt`, `mod/scene_props.txt`, `mod/scripts.txt`)**:
+   - Repointed `mesh_banner_kingdom_4c`, `mesh_arms_kingdom_4c`, `spr_banner_kingdom_4c`, and `spr_arms_kingdom_4c` from non-existent `banner_kingdom_4c` to existing Ishtari `banner_kingdom_4a` (eliminates `get_object failed for mesh: banner_kingdom_4c`).
+   - Replaced the two broken raw rotated banner slabs at the bottom of `script_prsnt_culture_troop_tree` with a single clean `tab_faction_note_mesh` emblem in the top-left corner `(40, 580)`.
+2. **Troop Tree Overflow & Overlapping Labels (`mod/scripts.txt`)**:
+   - Rebuilt `script_prsnt_culture_troop_tree` layout with collision-free per-column vertical spacing fitted cleanly inside `Y=[35..475]` and dynamic centered horizontal spacing inside `X=[90..890]` across all 15 cultures (including 6-column, 5-row Ishtar and Gashajin).
+3. **400+ Battle Script Warning Spam (`mod/scripts.txt`)**:
+   - Restored the missing `(else_try)` around line 68 of `script_team_field_melee_tactics` so infantry (`:l24 == 0`) and archers (`:l24 == 1`) both execute enemy-proximity tracking (previously lines 69–93 were dead code, leaving `:l29 == 0` forever and spamming `OPCODE 1770/1702: Invalid Agent ID: 0`), initialized `:l27`/`:l29 = -1`, guarded line 321 with `(ge, :l29, 0)` + `agent_is_active` + `agent_is_alive`, and guarded `script_classify_agent` with `reg0 = -1` and `agent_is_active` before `agent_is_alive`.
+4. **Lost Battles Treated As Victories (`mod/scripts.txt`, `mod/mission_templates.txt`)**:
+   - Fixed `script_count_mission_casualties_from_agents` removing the corrupted duplicate Native casualty loop (lines 74–153) left inside the same `try_for_agents` block after `(neg|agent_is_alive, :l0)`, which doubled every dead enemy in `p_enemy_casualties` (wiping enemy parties to 0 and jumping to `menu_total_victory` even after defeat!) and added dead player troops to `p_ally_casualties`; also fixed missing `agent_get_troop_id` (`:l2`) in loop 2 while preserving the 60% wound-survival roll in a single pass.
+   - Across all 9 battle mission templates (`mst_lead_charge`, `mst_village_attack_bandits`, `mst_besiege_inner_battle_castle`, `mst_besiege_inner_battle_town_center`, `mst_castle_attack_walls_belfry`, `mst_castle_attack_walls_ladder`, `mst_ship_battle`, `mst_naval_battle`, `mst_select_naval`): restored missing `(neg|main_hero_fallen)` between `(this_or_next|eq, $g_dplmc_battle_continuation, 0)` and `(set_mission_result, 1)`, reset `$g_battle_result = 0` & `$pin_player_fallen = 0` at battle start, and set `$g_battle_result` / `set_mission_result(-1)` on Tab-retreat confirmation.
+5. **Freelancer On-Leave Quest & Caravan Banditry (`mod/scripts.txt`, `mod/menus.txt`)**:
+   - Fixed `script_event_player_returns_vacation` to restore `$freelancer_state = 1` and call `script_finish_quest` on `qst_freelancer_vacation` (`100`), preventing the leave quest from expiring and failing after rejoining your commander.
+   - Exempted enlisted Freelancers (`$freelancer_state == 0`) from caravan-battle Banditry in `menu_battle_debrief`.
+6. **Siege Chokepoint Balance (`mod/mission_templates.txt`)**:
+   - Rebalanced `mst_castle_attack_walls_ladder` and `mst_castle_attack_walls_belfry`: reduced defender reinforcement waves (`7 -> 5`, size `7 -> 6`) and initial ladder wall spawns (`40..46`: `3 -> 2` gunners each, entry `11`: `21 -> 16`), and raised attacker waves (`5 -> 7`, size `8 -> 10`, threshold `6 -> 8`) to counter single-bridge gunfire chokepoints.
+7. **Battle & World-Map Microstutters (`mod/mission_templates.txt`, `mod/simple_triggers.txt`, `mod/scripts.txt`)**:
+   - Throttled the `0.25s` nested `O(N^2)` morale-proximity trigger to `1.0s` across all 10 battle MTs (fixes 4x/sec duplicate runs on integer `store_mission_timer_a` and cuts battle CPU load by 75%).
+   - Throttled 10 remaining hot world-map triggers with coprime offsets (`ST#47/61/69/75/76/137/139/140/144/145`), fixed the stray `this_or_next|` on `fac_kingdom_4c` in `script_spawn_bandits` (line 112), and halved migrating-tribe caps (`pt_sea_raiders` & `pt_steppe_bandits`: `<= 30` -> `< 15`).
+8. **Female Proportions, Armor Clipping & Horse Riding Animations (`mod/module.ini`, `mod/skins.txt`, `mod/actions.txt`)**:
+   - Loaded Native `CommonRes/body_meshes` before mod `body_meshes` and `sayazn_body_meshes_colour` in `module.ini` (restores clean Native `woman_body`/`woman_calf_l`/`f_handL` while keeping Sayazn fallback body meshes) and moved `sayazn_ani_human_mounted` after Native `ani_stand_onhorse`.
+   - Disabled broken skinny OpenBRF feminine armor morphs (`skf_use_morph_key_10 -> 0`) on `woman`, `fallback_woman`, and `shastavi_woman` in `skins.txt` (eliminates stick-figure arms and waistcoat/hose clipping while preserving female heads, hair, faces, voices, Native `woman_body`, and all `troop_get_type` gender checks).
+   - Restored smooth Native `anim_human` riding animations on `ride_1` (`10600..10631`), `ride_2` (`10650..10669`), `ride_3` (`10700..10716`), and `unused_human_anim_44`.
+9. **Scavengeable Gun Cartridges (`mod/item_kinds1.txt`)**:
+   - Cleared `itp_no_pick_up_from_ground` on all 6 real cartridge items (`itm_cartridges`, `itm_cartridge_scattershot`, `itm_cartridges_large`, `itm_sayazn_fire_bullets`, `itm_lee_enfield_cartridge`, `itm_pistol_cartridges`), keeping it only on internal `itm_dummy_bullet`, so dropped guns and fallen gunners drop pickable ammo again.
+
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 
 These live inside compiled binary `.brf` meshes, `.sco` scene geometry, or the Warband engine itself and cannot be fixed purely in `.txt` module files:
-- **Custom Female Body, Beard & Missing BRF Material/Texture Geometry**: `Resource/body_meshes.brf`, `Resource/beards.brf`, and compiled `.brf` archives (skinny/angled female posture, floating facial hair, cross-culture armor clipping, and missing BRF-internal material/texture entries).
-- **Scene `.sco` Geometry**: Physical entry-point coordinates inside custom `.sco` files (e.g., village elder placement — mitigated in Phase 1 by direct Guild Master & Village Elder menu access; star fort prison doors & city defense stall spawn geometry).
+- **Compiled `.brf` Geometry & Materials**: Floating facial hair (`Resource/beards.brf`), cross-culture armor clipping, and missing BRF-internal material/texture entries (note: lanky female body geometry and skinny feminine armor morph clipping are mitigated in Phase 9 via Native `CommonRes/body_meshes` load order + `skins.txt`).
+- **Scene `.sco` Geometry**: Physical bridge/wall chokepoints and entry-point coordinates inside custom `.sco` files (mitigated by Phase 1 direct Guild Master & Village Elder menu access and Phase 9 siege reinforcement/wall-spawn rebalancing; star fort prison doors & city defense stall spawn geometry remain in `.sco`).
 - **Hardcoded Reload Animations**: Engine-level Warband behaviors.

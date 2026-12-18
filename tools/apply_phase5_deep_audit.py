@@ -534,9 +534,7 @@ def patch_items(mod_dir: Path, wb: WarbandModule) -> list[str]:
         elif tid == "itm_sayazn_barred_pike_cav" and (caps & ITC_OVERSWING_POLEARM):
             caps &= ~ITC_OVERSWING_POLEARM
             mod_item = True
-        elif tid == "itm_pistol_cartridges" and not (flags & ITP_NO_PICK_UP):
-            flags |= ITP_NO_PICK_UP
-            mod_item = True
+        # Note: itm_pistol_cartridges remains scavengeable (itp_no_pick_up_from_ground cleared in Phase 9).
         elif tid == "itm_sayazn_hussar_hat" and head_a == 0 and body_a == 16:
             head_a, body_a = 16, 0
             mod_item = True

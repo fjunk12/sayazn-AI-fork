@@ -539,7 +539,7 @@ def patch_simple_triggers(mod: wb.WarbandModule) -> list[str]:
     throttled = 0
     for idx, new_iv in throttle_map.items():
         iv, ops = sts[idx]
-        if abs(iv - new_iv) > 1e-4:
+        if iv < new_iv - 1e-4:
             sts[idx] = (new_iv, ops)
             throttled += 1
             dirty = True

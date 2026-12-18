@@ -254,16 +254,11 @@ def patch_troops(mod_dir: Path) -> list[str]:
 
 
 def patch_bullets(mod_dir: Path) -> str:
-    """Fix 3.3: Add itp_no_pick_up_from_ground to musket/cannon/rocket cartridges in item_kinds1.txt."""
+    """Fix 3.3: Keep itp_no_pick_up_from_ground on internal dummy bullet only (real cartridges remain scavengeable per Phase 9)."""
     path = mod_dir / "item_kinds1.txt"
     lines = path.read_bytes().decode("utf-8", errors="replace").splitlines()
     target_items = {
-        "itm_cartridges",
-        "itm_cartridge_scattershot",
         "itm_dummy_bullet",
-        "itm_cartridges_large",
-        "itm_sayazn_fire_bullets",
-        "itm_lee_enfield_cartridge",
     }
     patched = 0
     found = 0
@@ -285,10 +280,10 @@ def patch_bullets(mod_dir: Path) -> str:
             assert old_str in line, f"Flag token {old_flag} not uniquely spaced in {toks[0]}"
             lines[idx] = line.replace(old_str, new_str, 1)
             patched += 1
-    assert found == len(target_items), f"Expected {len(target_items)} bullet items, found {found}"
+    assert found == len(target_items), f"Expected {len(target_items)} dummy bullet item, found {found}"
     if patched:
         path.write_bytes(("\r\n".join(lines) + "\r\n").encode("utf-8"))
-    return f"patched {patched}/{len(target_items)} cartridge items with itp_no_pick_up_from_ground"
+    return f"patched {patched}/{len(target_items)} dummy bullet item with itp_no_pick_up_from_ground"
 
 
 def patch_native_strings(mod_dir: Path) -> list[str]:

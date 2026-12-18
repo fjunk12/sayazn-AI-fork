@@ -923,10 +923,7 @@ def patch_skins() -> list[str]:
     morph_fixed = False
     color_fixes = 0
     for idx, line in enumerate(lines):
-        if line.strip() == "shastavi_woman 0":
-            lines[idx] = line.replace("shastavi_woman 0", "shastavi_woman 1")
-            morph_fixed = True
-            dirty = True
+        # Note: skf_use_morph_key_10 on female skins is disabled in Phase 9 to fix stick-figure armor clipping.
         if "68451502092" in lines[idx]:
             cnt = lines[idx].count("68451502092")
             lines[idx] = lines[idx].replace("68451502092", "4278650892")
