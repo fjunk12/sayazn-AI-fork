@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–10 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
+4. All fixes across Phases 1–11 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -34,7 +34,8 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase7_playtest.py` — Reproducible, idempotent Phase 7 playtest bugfix & performance patcher (microstutters, `simulate_battle:534`, Faction Notes white box, Queen Shastavi/monarch/lord banners, Freelancer Banditry, missing music & anim warnings).
 - `tools/apply_phase8_reddit_audit.py` — Reproducible, idempotent Phase 8 Reddit deep-audit patcher (garrison caps, inverted revolution trigger, Kasthind elections, tournament menus, sitting NPC dialogue camera, vassal/sea map icon, shotgun effects, troop proficiencies, skins).
 - `tools/apply_phase9_playtest2.py` — Reproducible, idempotent Phase 9 Playtest Round 2 patcher (`banner_kingdom_4c`, troop tree layout/overflow, 400+ battle script warnings, lost-battle-as-win casualty doubling, Freelancer leave quest, siege wave balance, battle/map microstutters, female proportions/clipping/riding animations, scavengeable cartridges).
-- `tools/apply_phase10_playtest3.py` — Reproducible, idempotent Phase 10 Playtest Round 3 patcher (battle audio mix & distant musket fire, melee swings/clashes/vocals, female melee grunts, `snd_mp_arrow_hit_target` warning, endless Freelancer routing pursuit loop, captivity `rest_for_hours` speed fix).
+- `tools/apply_phase10_playtest3.py` — Reproducible, idempotent Phase 10 Playtest Round 3 patcher (battle audio mix & distant musket fire, 40 missing/misnamed sound repairs incl. weapon swings & gun reloads, melee swings/clashes/vocals, female melee grunts, `snd_mp_arrow_hit_target` warning, endless Freelancer routing pursuit loop, captivity `rest_for_hours` speed fix).
+- `tools/apply_phase11_polearms_and_log.py` — Reproducible, idempotent Phase 11 patcher (49 upgraded pikemen/spearmen 1H sidearms, close-quarters polearm-to-sidearm switching AI across 15 battle/siege/naval MTs, dual-deathcam conflict & fixed-point leak fix, Native texture/material fallbacks, 12 scene prop collision bodies & falling-leaf particle mesh fix).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -255,6 +256,22 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - **World-Map Routed Remnants (`script_add_routed_party`)**: Blocked defeated `pt_routed_warriors` parties (checked on both `$g_encountered_party_template` and `$g_enemy_party` for direct and Freelancer/joined battles) from recursively spawning new routed bands, counted actual non-hero troop headcount requiring `>= 5` survivors, and increased scatter spawn radius from `2` to `5` so survivors disperse clear of an enlisted Freelancer commander's immediate aggro bubble.
 3. **Wilderness & Dungeon Captivity Fast-Forward Bug (`mod/scripts.txt`)**:
    - Fixed `script_stay_captive_for_hours` passing `time_speed = 0` to `(rest_for_hours, :l0, 0, 0)` -> `(rest_for_hours, :l0, 5, 0)` (matching Native Warband and every other active `rest_for_hours` call in the mod) so looter/wilderness captivity properly fast-forwards 18–30 hours before escape.
+
+## Phase 11 Changelog (Polearm Close-Quarters Sidearms/AI & `rgl_log.txt` Cleanup)
+
+1. **Upgraded Pikemen & Spearmen Close-Quarters Sidearms (`mod/troops.txt`)**:
+   - Equipped all 49 upgraded/regular polearm-only infantry troops across every faction (Sayazn, Provinces, Qara-Shajan, Imaz/North/Great Ishtar, Qara-Kethem, Gashajin, Kasthind, Khaldim, Order of Sengahid, Kharisir, Mercenaries & Revolutionaries) with culturally matched 1H sidearms (`itm_arabian_sword_a/b/d`, `itm_scimitar`, `itm_sayazn_tulwar`, `itm_strange_short_sword`, `itm_sashud`, `itm_sayazn_kopis`, `itm_sayazn_long_dagger`, `itm_falchion`, `itm_butchering_knife`).
+2. **Close-Quarters Polearm-to-Sidearm Switching AI (`mod/mission_templates.txt`)**:
+   - Appended a lightweight `1.0s` spatial-grid trigger (`try_for_agents` radius query, O(1) per qualifying agent) across all 15 land, siege, and naval battle mission templates.
+   - Unmounted, non-player, non-routing infantry carrying both a polearm (excluding banners/oars) and a melee sidearm automatically draw their 1H/2H sidearm (plus shield if carried) when a foot enemy closes within `2.6m` and no enemy cavalry is within `6.5m`, and switch back to their pike/spear when enemy cavalry rides within `6.5m` or no foot enemy remains within `4.2m` (never interrupts firearm/bow aiming).
+3. **Dual-Deathcam Conflict, Bogus `"You were defeated."` Message & Fixed-Point Leak (`mod/mission_templates.txt`)**:
+   - Removed the misleading red `"You were defeated."` message from the `$deathcam_on` activation trigger across all 27 MTs (previously fired 1s after knockout even while the player's troops were still fighting and winning).
+   - Appended `(set_fixed_point_multiplier, 100)` to all 81 `$deathcam_on` triggers so `set_fixed_point_multiplier, 10000` never leaks into other battle triggers.
+   - Guarded Diplomacy's overlapping `$g_dplmc_cam_activated` per-frame camera trigger with `(eq, $deathcam_on, 0)` across all 10 dual-deathcam MTs and cleaned 9 duplicate camera-control hints so the two deathcams no longer fight over `mission_cam_set_position`.
+4. **Startup `rgl_log.txt` Material, Particle & Collision Body Warnings (`mod/module.ini`, `mod/particle_systems.txt`, `mod/scene_props.txt`)**:
+   - Added `load_resource = textures` right after `load_mod_resource = sayazn_textures` and `load_resource = materials` right after `load_mod_resource = sayazn_materials` in `mod/module.ini` so Sayazn retains 100% of its custom overrides (first-loaded wins) while restoring missing Native armor/particle fallback textures and materials (`mail_and_plate`, `light_mail_and_plate`, `mail_shirt_a`, `mail_long_surcoat`, `ground_rocks_a`, `prt_text`, `outer_terrain_tree`, `gray`).
+   - Fixed `psys_fall_leafs_a` in `mod/particle_systems.txt` (`prt_mesh_yellow_leaf_a` -> `prt_mesh_leaf`).
+   - Repaired all 12 missing collision bodies reported in `rgl_log.txt` (`spr_blossom_11_b` -> `bo_blossom_11_a`, `spr_blossom_5_a..d` -> `bo_blossom_10_c`, `spr_arena_block_j_a` -> `bo_arena_block_j`, `spr_tree_a01` -> `bo_new_tree_a`, `spr_pr_colour_corner_house` -> `bo_pr_house_block_a`, and `0` for `spr_arena_underway_a` / `spr_arena_circle_a` / `spr_rope_bridge_15m` / `spr_tree_shelter_a`).
 
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 

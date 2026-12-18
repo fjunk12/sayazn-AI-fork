@@ -235,7 +235,7 @@ spr_blossom_11_c 0 0 blossom_11_c bo_blossom_11_c 1
 -40.000000  3 2147485921 0 1955 3 0 0 1000 1965 1 1008806316530991173 
 
 
-spr_blossom_11_b 0 0 blossom_11_b bo_blossom_11_b 1
+spr_blossom_11_b 0 0 blossom_11_b bo_blossom_11_a 1
 -40.000000  3 2147485921 0 1955 3 0 0 1000 1965 1 1008806316530991173 
 
 
@@ -247,19 +247,19 @@ spr_blossom_10_c 0 0 blossom_10_c bo_blossom_10_c 1
 -40.000000  3 2147485921 0 1955 3 0 0 2000 1965 1 1008806316530991173 
 
 
-spr_blossom_5_b 0 0 blossom_5_b bo_blossom_5_b 1
+spr_blossom_5_b 0 0 blossom_5_b bo_blossom_10_c 1
 -40.000000  3 2147485921 0 1955 3 0 0 1500 1965 1 1008806316530991173 
 
 
-spr_blossom_5_a 0 0 blossom_5_a bo_blossom_5_a 1
+spr_blossom_5_a 0 0 blossom_5_a bo_blossom_10_c 1
 -40.000000  3 2147485921 0 1955 3 0 0 2000 1965 1 1008806316530991173 
 
 
-spr_blossom_5_d 0 0 blossom_5_d bo_blossom_5_d 1
+spr_blossom_5_d 0 0 blossom_5_d bo_blossom_10_c 1
 -40.000000  3 2147485921 0 1955 3 0 0 1500 1965 1 1008806316530991173 
 
 
-spr_blossom_5_c 0 0 blossom_5_c bo_blossom_5_c 1
+spr_blossom_5_c 0 0 blossom_5_c bo_blossom_10_c 1
 -40.000000  3 2147485921 0 1955 3 0 0 2000 1965 1 1008806316530991173 
 
 
@@ -2532,7 +2532,7 @@ spr_pr_colour_interior_a 0 0 pr_colour_interior_a bo_pr_interior_a 0
 spr_pr_colour_it_house_l 0 0 pr_colour_it_house_l bo_pr_it_house_l 0
 
 
-spr_pr_colour_corner_house 0 0 pr_colour_corner_house bo_pr_corner_house 0
+spr_pr_colour_corner_house 0 0 pr_colour_corner_house bo_pr_house_block_a 0
 
 
 spr_pr_colour_blue 0 0 pr_colour_blue bo_pr_house_block_a 0
@@ -3888,7 +3888,7 @@ spr_arabian_village_hut 0 0 arabian_village_hut bo_arabian_village_hut 0
 spr_arabian_village_stairs 11 0 arabian_village_stairs bo_arabian_village_stairs 0
 
 
-spr_tree_a01 0 0 tree_a01 bo_tree_a01 0
+spr_tree_a01 0 0 tree_a01 bo_new_tree_a 0
 
 
 spr_stairs_a 11 0 stairs_a bo_stairs_a 0
@@ -4265,16 +4265,16 @@ spr_city_swad_passage_01 0 0 city_swad_passage_01 bo_city_swad_passage_01 0
 spr_city_swad_05 0 0 city_swad_05 bo_city_swad_05 0
 
 
-spr_arena_block_j_a 0 0 arena_block_j_a bo_arena_block_j_a 0
+spr_arena_block_j_a 0 0 arena_block_j_a bo_arena_block_j 0
 
 
-spr_arena_underway_a 0 0 arena_underway_a bo_arena_underway_a 0
+spr_arena_underway_a 0 0 arena_underway_a 0 0
 
 
-spr_arena_circle_a 0 0 arena_circle_a bo_arena_circle_a 0
+spr_arena_circle_a 0 0 arena_circle_a 0 0
 
 
-spr_rope_bridge_15m 0 0 rope_bridge_15m bo_rope_bridge_15m 0
+spr_rope_bridge_15m 0 0 rope_bridge_15m 0 0
 
 
 spr_tree_house_a 0 0 tree_house_a bo_tree_house_a 0
@@ -4286,7 +4286,7 @@ spr_tree_house_guard_a 0 0 tree_house_guard_a bo_tree_house_guard_a 0
 spr_tree_house_guard_b 0 0 tree_house_guard_b bo_tree_house_guard_b 0
 
 
-spr_tree_shelter_a 0 0 tree_shelter_a bo_tree_shelter_a 0
+spr_tree_shelter_a 0 0 tree_shelter_a 0 0
 
 
 spr_yellow_fall_leafs_a 0 0 0 0 1
