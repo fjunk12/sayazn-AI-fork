@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–9 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
+4. All fixes across Phases 1–10 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -34,6 +34,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase7_playtest.py` — Reproducible, idempotent Phase 7 playtest bugfix & performance patcher (microstutters, `simulate_battle:534`, Faction Notes white box, Queen Shastavi/monarch/lord banners, Freelancer Banditry, missing music & anim warnings).
 - `tools/apply_phase8_reddit_audit.py` — Reproducible, idempotent Phase 8 Reddit deep-audit patcher (garrison caps, inverted revolution trigger, Kasthind elections, tournament menus, sitting NPC dialogue camera, vassal/sea map icon, shotgun effects, troop proficiencies, skins).
 - `tools/apply_phase9_playtest2.py` — Reproducible, idempotent Phase 9 Playtest Round 2 patcher (`banner_kingdom_4c`, troop tree layout/overflow, 400+ battle script warnings, lost-battle-as-win casualty doubling, Freelancer leave quest, siege wave balance, battle/map microstutters, female proportions/clipping/riding animations, scavengeable cartridges).
+- `tools/apply_phase10_playtest3.py` — Reproducible, idempotent Phase 10 Playtest Round 3 patcher (battle audio mix & distant musket fire, melee swings/clashes/vocals, female melee grunts, `snd_mp_arrow_hit_target` warning, endless Freelancer routing pursuit loop, captivity `rest_for_hours` speed fix).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -238,6 +239,20 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Restored smooth Native `anim_human` riding animations on `ride_1` (`10600..10631`), `ride_2` (`10650..10669`), `ride_3` (`10700..10716`), and `unused_human_anim_44`.
 9. **Scavengeable Gun Cartridges (`mod/item_kinds1.txt`)**:
    - Cleared `itp_no_pick_up_from_ground` on all 6 real cartridge items (`itm_cartridges`, `itm_cartridge_scattershot`, `itm_cartridges_large`, `itm_sayazn_fire_bullets`, `itm_lee_enfield_cartridge`, `itm_pistol_cartridges`), keeping it only on internal `itm_dummy_bullet`, so dropped guns and fallen gunners drop pickable ammo again.
+
+## Phase 10 Changelog (Playtest Round 3 — Battle Audio Mix, Freelancer Routing & Captivity)
+
+1. **Battle Audio Mix, Distant Gunfire & Silent Melee SFX (`mod/sounds.txt`, `mod/skins.txt`, `mod/scripts.txt`)**:
+   - **Footstep & Horse Priority/Volume Rebalance (`mod/sounds.txt`)**: Lowered overpowering footsteps (`snd_footstep_grass/wood/water`), all 11 `snd_footstep_horse*` sounds (previously `0x000030` = 100% volume!), and `snd_horse_walk/trot/canter/gallop/breath` (previously `pri=10–11`, higher than gunshots and melee!) down to `pri=1–2` and balanced volume `1–5` so they no longer drown out combat or starve FMOD channels.
+   - **Firearms & Battlefield Volley Crackle (`mod/sounds.txt`, `mod/scripts.txt`)**: Raised all firearm/rocket/bomb shots (`snd_arquebus`, `snd_pistol_shot`, `snd_pistol_shot_1`, `snd_release_rifle`, `snd_release_crossbow_medium`, `snd_rocket`, `snd_rocket_boom`, `snd_incoming/outgoing_bomb_hit_ground`) to `0x000ff0` (`pri=15, vol=15`). Raised 2D distant gunfire crackle (`snd_release_crossbow_far`, `far1..11.wav`) from `0x000111` (`pri=1, vol=1` = 6% volume!) to `0x0006b1` (`sf_2d | pri=11 | vol=6`), decoupled it in `script_effects_musket` so all long guns trigger it 1-in-3 shots (`effects_musket/arquebus/rifle/shotgun/nun_gun/bomb`), and added a 1-in-5 crackle to `script_effects_pistol`.
+   - **Melee Swings, Clashes & Combat Vocals (`mod/sounds.txt`, `mod/skins.txt`)**: Raised `snd_sword_swing` (`0x000320` -> `0x000c90`, `pri=9, vol=12`), `snd_sword_clash_1/2/3` (`pri=0 -> 10, vol=11`), weapon/shield/flesh impacts (`pri=9–10, vol=11–13`), `snd_man_hit` (`pri=2 -> 8`), `snd_man_grunt/grunt_long/yell/warcry/retreat/woman_yell` (`pri=7, vol=10–11`), and death/victory/chant vocals (`pri=8–10, vol=11–12`). Added missing `voice_grunt` (`2`), `voice_grunt_long` (`3`), and `voice_stun` (`7`) voice hooks on `woman`, `fallback_woman`, and `shastavi_woman` in `mod/skins.txt` (full 7-slot parity with `man`) so female characters have audible melee attack effort vocals instead of total silence.
+   - **Audio Log Cleanup (`mod/sounds.txt`)**: Fixed malformed filename `man_mumble.wavman_yawn.wav` -> `man_yawn.wav` and appended Warband 1.132+ hardcoded `snd_mp_arrow_hit_target` at index `232` (reusing `missile_flesh_01..08.wav`, zero shifts to IDs `0..231`), eliminating `WARNING: UNABLE TO MAP SOUND CODE: snd_mp_arrow_hit_target`.
+2. **Endless Freelancer Routing / Pursuit Loop (`mod/scripts.txt`, `mod/menus.txt`)**:
+   - **In-Battle Fleeing Count (`script_count_mission_casualties_from_agents`)**: Counted alive enemies actively fleeing on the field (`slot 15 == 1`) as routed in `$num_routed_enemies` / `p_routed_enemies` whenever `$g_battle_won == 1` (not only after they physically crossed the map border), while guarding dead-casualty counting with `(eq, :l14, 0)`. Previously, pressing `Tab` after `"The battle is over."` left fleeing enemies uncounted (`$num_routed_enemies == 0`), forcing repeated `10 -> 6 -> 3 -> 1` rematch rounds.
+   - **Joined Battle Victory Check (`menu_join_battle`)**: Added `(this_or_next|le, $g_enemy_fit_for_battle, 0)` + `(le, $g_enemy_fit_for_battle, $num_routed_enemies)` (matching `menu_simple_encounter`) and set `$g_engaged_enemy = 1` in `mno_join_attack`.
+   - **World-Map Routed Remnants (`script_add_routed_party`)**: Blocked defeated `pt_routed_warriors` parties (checked on both `$g_encountered_party_template` and `$g_enemy_party` for direct and Freelancer/joined battles) from recursively spawning new routed bands, counted actual non-hero troop headcount requiring `>= 5` survivors, and increased scatter spawn radius from `2` to `5` so survivors disperse clear of an enlisted Freelancer commander's immediate aggro bubble.
+3. **Wilderness & Dungeon Captivity Fast-Forward Bug (`mod/scripts.txt`)**:
+   - Fixed `script_stay_captive_for_hours` passing `time_speed = 0` to `(rest_for_hours, :l0, 0, 0)` -> `(rest_for_hours, :l0, 5, 0)` (matching Native Warband and every other active `rest_for_hours` call in the mod) so looter/wilderness captivity properly fast-forwards 18–30 hours before escape.
 
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 

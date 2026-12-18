@@ -13,66 +13,66 @@ soundsfile version 3
  rain_1.wav 2723
  coins_dropped_1.wav 1696
  coins_dropped_2.wav 2720
- sword_clank_metal_09.wav 1536
- sword_clank_metal_09b.wav 1536
- sword_clank_metal_10.wav 1536
- sword_clank_metal_10b.wav 1536
- sword_clank_metal_12.wav 1536
- sword_clank_metal_12b.wav 1536
- sword_clank_metal_13.wav 1536
- sword_clank_metal_13b.wav 1536
- weapon_swing_01.wav 800
- weapon_swing_02.wav 800
- weapon_swing_03.wav 800
- weapon_swing_04.wav 800
- weapon_swing_05.wav 800
- man_walk_hard_01.wav 528
- man_walk_hard_02.wav 528
- man_walk_hard_03.wav 528
- man_walk_hard_04.wav 528
- man_walk_hard_05.wav 528
- man_walk_hard_06.wav 528
- man_walk_hard_07.wav 528
- man_walk_hard_08.wav 528
- man_walk_hard_09.wav 528
- man_walk_hard_10.wav 528
- man_walk_hard_11.wav 528
- man_walk_hard_12.wav 528
- man_walk_hard_13.wav 528
- man_walk_hard_14.wav 528
- man_walk_hard_15.wav 528
- man_walk_soft_01.wav 528
- man_walk_soft_02.wav 528
- man_walk_soft_03.wav 528
- man_walk_soft_04.wav 528
- man_walk_soft_05.wav 528
- man_walk_soft_06.wav 528
- man_walk_soft_07.wav 528
- man_walk_soft_08.wav 528
- man_walk_soft_09.wav 528
- man_walk_soft_10.wav 528
- man_walk_water_01.wav 1840
- man_walk_water_02.wav 1840
- man_walk_water_03.wav 1840
- man_walk_water_04.wav 1840
- man_walk_water_05.wav 1840
- man_walk_water_06.wav 1840
- man_walk_water_07.wav 1840
- man_walk_water_08.wav 1840
- man_walk_water_09.wav 1840
- man_walk_water_10.wav 1840
- footstep_horse_5.wav 48
- footstep_horse_2.wav 48
- footstep_horse_3.wav 48
- footstep_horse_4.wav 48
- s_footstep_horse_4b.wav 48
- s_footstep_horse_4f.wav 48
- s_footstep_horse_5b.wav 48
- s_footstep_horse_5f.wav 48
- s_footstep_horse_2b.wav 48
- s_footstep_horse_2f.wav 48
- s_footstep_horse_3b.wav 48
- s_footstep_horse_3f.wav 48
+ sword_clank_metal_09.wav 2976
+ sword_clank_metal_09b.wav 2976
+ sword_clank_metal_10.wav 2976
+ sword_clank_metal_10b.wav 2976
+ sword_clank_metal_12.wav 2976
+ sword_clank_metal_12b.wav 2976
+ sword_clank_metal_13.wav 2976
+ sword_clank_metal_13b.wav 2976
+ weapon_swing_01.wav 3216
+ weapon_swing_02.wav 3216
+ weapon_swing_03.wav 3216
+ weapon_swing_04.wav 3216
+ weapon_swing_05.wav 3216
+ man_walk_hard_01.wav 272
+ man_walk_hard_02.wav 272
+ man_walk_hard_03.wav 272
+ man_walk_hard_04.wav 272
+ man_walk_hard_05.wav 272
+ man_walk_hard_06.wav 272
+ man_walk_hard_07.wav 272
+ man_walk_hard_08.wav 272
+ man_walk_hard_09.wav 272
+ man_walk_hard_10.wav 272
+ man_walk_hard_11.wav 272
+ man_walk_hard_12.wav 272
+ man_walk_hard_13.wav 272
+ man_walk_hard_14.wav 272
+ man_walk_hard_15.wav 272
+ man_walk_soft_01.wav 272
+ man_walk_soft_02.wav 272
+ man_walk_soft_03.wav 272
+ man_walk_soft_04.wav 272
+ man_walk_soft_05.wav 272
+ man_walk_soft_06.wav 272
+ man_walk_soft_07.wav 272
+ man_walk_soft_08.wav 272
+ man_walk_soft_09.wav 272
+ man_walk_soft_10.wav 272
+ man_walk_water_01.wav 784
+ man_walk_water_02.wav 784
+ man_walk_water_03.wav 784
+ man_walk_water_04.wav 784
+ man_walk_water_05.wav 784
+ man_walk_water_06.wav 784
+ man_walk_water_07.wav 784
+ man_walk_water_08.wav 784
+ man_walk_water_09.wav 784
+ man_walk_water_10.wav 784
+ footstep_horse_5.wav 784
+ footstep_horse_2.wav 784
+ footstep_horse_3.wav 784
+ footstep_horse_4.wav 784
+ s_footstep_horse_4b.wav 784
+ s_footstep_horse_4f.wav 784
+ s_footstep_horse_5b.wav 784
+ s_footstep_horse_5f.wav 784
+ s_footstep_horse_2b.wav 784
+ s_footstep_horse_2f.wav 784
+ s_footstep_horse_3b.wav 784
+ s_footstep_horse_3f.wav 784
  jump_light_b_01.wav 1936
  jump_light_b_02.wav 1936
  jump_light_b_03.wav 1936
@@ -108,62 +108,62 @@ soundsfile version 3
  bow_shoot_08.wav 2048
  bow_shoot_09.wav 2048
  bow_shoot_10.wav 2048
- gun_shoot_01.ogg 2720
- gun_shoot_02.ogg 2720
- gun_shoot_03.ogg 2720
- gun_shoot_04.ogg 2720
- gun_shoot_05.ogg 2720
- gun_shoot_06.ogg 2720
- gun_shoot_07.ogg 2720
- gun_shoot_08.ogg 2720
- gun1.wav 2720
- gun2.wav 2720
- gun4.wav 2720
- gun5.wav 2720
- gun6.wav 2720
- gun7.wav 2720
- gun9.wav 2720
- gun11.wav 2720
- gun16.wav 2720
- gun19.wav 2720
- gun23.wav 2720
- gun18.wav 2720
- gun15.wav 2720
- musket_shot01.wav 2720
- musket_shot03.wav 2720
- musket_shot07.mp3 2720
- newmusket1.wav 2720
- newmusket2.wav 2720
- newmusket3.wav 2720
- newmusket4.wav 2720
- newmusket5.wav 2720
- med1.wav 2720
- med2.wav 2720
- med3.wav 2720
- med4.wav 2720
- med5.wav 2720
- med6.wav 2720
- far1.wav 273
- far2.wav 273
- far3.wav 273
- far4.wav 273
- far5.wav 273
- far6.wav 273
- far7.wav 273
- far8.wav 273
- far9.wav 273
- far10.wav 273
- far11.wav 273
- rocket_launch.wav 2720
- rocket_launch1.wav 2720
- rocket_launch2.wav 2720
- wallhit_wood.wav 2720
- wallhit_wood_2.wav 2720
- rifle1.ogg 2720
- rifle2.ogg 2720
- rifle3.ogg 2720
- rifle4.ogg 2720
- rifle5.ogg 2720
+ gun_shoot_01.ogg 4080
+ gun_shoot_02.ogg 4080
+ gun_shoot_03.ogg 4080
+ gun_shoot_04.ogg 4080
+ gun_shoot_05.ogg 4080
+ gun_shoot_06.ogg 4080
+ gun_shoot_07.ogg 4080
+ gun_shoot_08.ogg 4080
+ gun1.wav 4080
+ gun2.wav 4080
+ gun4.wav 4080
+ gun5.wav 4080
+ gun6.wav 4080
+ gun7.wav 4080
+ gun9.wav 4080
+ gun11.wav 4080
+ gun16.wav 4080
+ gun19.wav 4080
+ gun23.wav 4080
+ gun18.wav 4080
+ gun15.wav 4080
+ musket_shot01.wav 4080
+ musket_shot03.wav 4080
+ musket_shot07.mp3 4080
+ newmusket1.wav 4080
+ newmusket2.wav 4080
+ newmusket3.wav 4080
+ newmusket4.wav 4080
+ newmusket5.wav 4080
+ med1.wav 4080
+ med2.wav 4080
+ med3.wav 4080
+ med4.wav 4080
+ med5.wav 4080
+ med6.wav 4080
+ far1.wav 1713
+ far2.wav 1713
+ far3.wav 1713
+ far4.wav 1713
+ far5.wav 1713
+ far6.wav 1713
+ far7.wav 1713
+ far8.wav 1713
+ far9.wav 1713
+ far10.wav 1713
+ far11.wav 1713
+ rocket_launch.wav 4080
+ rocket_launch1.wav 4080
+ rocket_launch2.wav 4080
+ wallhit_wood.wav 4080
+ wallhit_wood_2.wav 4080
+ rifle1.ogg 4080
+ rifle2.ogg 4080
+ rifle3.ogg 4080
+ rifle4.ogg 4080
+ rifle5.ogg 4080
  throw_javelin_2.wav 1280
  throw_javelin_01.wav 1280
  throw_javelin_02.wav 1280
@@ -348,131 +348,131 @@ soundsfile version 3
  horse_fall_e_01.wav 2672
  horse_fall_e_02.wav 2672
  horse_fall_e_03.wav 2672
- wood_on_wood_01.wav 2704
- wood_on_wood_02.wav 2704
- wood_on_wood_03.wav 2704
- wood_on_wood_04.wav 2704
- wood_on_wood_05.wav 2704
- wood_on_wood_06.wav 2704
- wood_on_wood_07.wav 2704
- wood_on_wood_08.wav 2704
- metal_clash_01.wav 2704
- metal_clash_02.wav 2704
- metal_clash_03.wav 2704
- metal_clash_04.wav 2704
- metal_clash_05.wav 2704
- metal_clash_06.wav 2704
- metal_clash_07.wav 2704
- metal_clash_08.wav 2704
- metal_clash_09.wav 2704
- metal_clash_10.wav 2704
- metal_clash_11.wav 2704
- metal_clash_12.wav 2704
- metal_clash_13.wav 2704
- metal_clash_14.wav 2704
- metal_clash_15.wav 2704
- metal_clash_16.wav 2704
- metal_clash_17.wav 2704
- metal_clash_18.wav 2704
- metal_clash_19.wav 2704
- metal_clash_20.wav 2704
- metal_clash_21.wav 2704
- metal_clash_22.wav 2704
- metal_clash_23.wav 2704
- metal_clash_24.wav 2704
- metal_clash_25.wav 2704
- metal_clash_26.wav 2704
- metal_clash_27.wav 2704
- metal_on_wood_01.wav 2704
- metal_on_wood_02.wav 2704
- metal_on_wood_03.wav 2704
- metal_on_wood_04.wav 2704
- metal_on_wood_05.wav 2704
- metal_on_wood_06.wav 2704
- metal_on_wood_07.wav 2704
- metal_on_wood_08.wav 2704
- metal_on_wood_09.wav 2704
- metal_on_wood_10.wav 2704
- shield_hit_wood_wood_1.wav 2672
- shield_hit_wood_wood_2.wav 2672
- shield_hit_wood_wood_3.wav 2672
- shield_hit_metal_metal_1.wav 2672
- shield_hit_metal_metal_2.wav 2672
- shield_hit_metal_metal_3.wav 2672
- shield_hit_metal_metal_04.wav 2672
- shield_hit_metal_wood_1.wav 2672
- shield_hit_metal_wood_2.wav 2672
- shield_hit_metal_wood_3.wav 2672
+ wood_on_wood_01.wav 3232
+ wood_on_wood_02.wav 3232
+ wood_on_wood_03.wav 3232
+ wood_on_wood_04.wav 3232
+ wood_on_wood_05.wav 3232
+ wood_on_wood_06.wav 3232
+ wood_on_wood_07.wav 3232
+ wood_on_wood_08.wav 3232
+ metal_clash_01.wav 3232
+ metal_clash_02.wav 3232
+ metal_clash_03.wav 3232
+ metal_clash_04.wav 3232
+ metal_clash_05.wav 3232
+ metal_clash_06.wav 3232
+ metal_clash_07.wav 3232
+ metal_clash_08.wav 3232
+ metal_clash_09.wav 3232
+ metal_clash_10.wav 3232
+ metal_clash_11.wav 3232
+ metal_clash_12.wav 3232
+ metal_clash_13.wav 3232
+ metal_clash_14.wav 3232
+ metal_clash_15.wav 3232
+ metal_clash_16.wav 3232
+ metal_clash_17.wav 3232
+ metal_clash_18.wav 3232
+ metal_clash_19.wav 3232
+ metal_clash_20.wav 3232
+ metal_clash_21.wav 3232
+ metal_clash_22.wav 3232
+ metal_clash_23.wav 3232
+ metal_clash_24.wav 3232
+ metal_clash_25.wav 3232
+ metal_clash_26.wav 3232
+ metal_clash_27.wav 3232
+ metal_on_wood_01.wav 3232
+ metal_on_wood_02.wav 3232
+ metal_on_wood_03.wav 3232
+ metal_on_wood_04.wav 3232
+ metal_on_wood_05.wav 3232
+ metal_on_wood_06.wav 3232
+ metal_on_wood_07.wav 3232
+ metal_on_wood_08.wav 3232
+ metal_on_wood_09.wav 3232
+ metal_on_wood_10.wav 3232
+ shield_hit_wood_wood_1.wav 2960
+ shield_hit_wood_wood_2.wav 2960
+ shield_hit_wood_wood_3.wav 2960
+ shield_hit_metal_metal_1.wav 2960
+ shield_hit_metal_metal_2.wav 2960
+ shield_hit_metal_metal_3.wav 2960
+ shield_hit_metal_metal_04.wav 2960
+ shield_hit_metal_wood_1.wav 2960
+ shield_hit_metal_wood_2.wav 2960
+ shield_hit_metal_wood_3.wav 2960
  shield_broken.wav 144
- man_ugh_01.wav 2592
- man_ugh_02.wav 2592
- man_ugh_03.wav 2592
- man_ugh_04.wav 2592
- man_ugh_05.wav 2592
- man_ugh_06.wav 2592
- man_ugh_07.wav 2592
- man_ugh_08.wav 2592
- man_ugh_09.wav 2592
- man_die_22.wav 2720
- man_die_23.wav 2720
- man_die_24.wav 2720
- man_die_25.wav 2720
- man_die_26.wav 2720
- man_die_28.wav 2720
- man_die_29.wav 2720
- man_die_30.wav 2720
- man_die_31.wav 2720
- man_die_33.wav 2720
- man_die_34.wav 2720
- man_die_36.wav 2720
- man_die_37.wav 2720
- man_die_38.wav 2720
- man_die_39.wav 2720
- man_die_40.wav 2720
- man_die_41.wav 2720
- man_die_42.wav 2720
- man_die_43.wav 2720
- man_die_44.wav 2720
- man_die_45.wav 2720
- woman_hit_1.wav 112
- woman_hit_2.wav 112
- woman_hit_3.wav 112
- woman_hit_4.wav 112
- woman_hit_5.wav 112
- woman_hit_6.wav 112
- woman_hit_7.wav 112
- woman_hit_8.wav 112
- woman_hit_9.wav 112
- woman_hit_10.wav 112
- woman_hit_11.wav 112
- woman_die_1.wav 2464
- woman_die_2.wav 2464
- woman_die_3.wav 2464
- woman_die_4.wav 2464
- woman_die_5.wav 2464
- woman_die_6.wav 2464
- die7.wav 2464
- woman_die_8.ogg 2464
- woman_yell_01.wav 1840
- woman_yell_02.wav 1840
- woman_yell_03.wav 1840
- woman_yell_04.wav 1840
- woman_yell_05.wav 1840
- woman_yell_06.wav 1840
- woman_yell_07.wav 1840
- woman_yell_08.wav 1840
- woman_yell_09.wav 1840
- woman_yell_10.wav 1840
- woman_yell_21.wav 1840
- woman_yell_22.wav 1840
- woman_yell_23.wav 1840
- woman_yell_24.wav 1840
- woman_yell_25.wav 1840
- woman_yell_26.wav 1840
- woman_yell_27.wav 1840
- woman_yell_28.wav 1840
- woman_yell_29.wav 1840
- woman_yell_30.wav 1840
+ man_ugh_01.wav 3200
+ man_ugh_02.wav 3200
+ man_ugh_03.wav 3200
+ man_ugh_04.wav 3200
+ man_ugh_05.wav 3200
+ man_ugh_06.wav 3200
+ man_ugh_07.wav 3200
+ man_ugh_08.wav 3200
+ man_ugh_09.wav 3200
+ man_die_22.wav 3232
+ man_die_23.wav 3232
+ man_die_24.wav 3232
+ man_die_25.wav 3232
+ man_die_26.wav 3232
+ man_die_28.wav 3232
+ man_die_29.wav 3232
+ man_die_30.wav 3232
+ man_die_31.wav 3232
+ man_die_33.wav 3232
+ man_die_34.wav 3232
+ man_die_36.wav 3232
+ man_die_37.wav 3232
+ man_die_38.wav 3232
+ man_die_39.wav 3232
+ man_die_40.wav 3232
+ man_die_41.wav 3232
+ man_die_42.wav 3232
+ man_die_43.wav 3232
+ man_die_44.wav 3232
+ man_die_45.wav 3232
+ woman_hit_1.wav 3200
+ woman_hit_2.wav 3200
+ woman_hit_3.wav 3200
+ woman_hit_4.wav 3200
+ woman_hit_5.wav 3200
+ woman_hit_6.wav 3200
+ woman_hit_7.wav 3200
+ woman_hit_8.wav 3200
+ woman_hit_9.wav 3200
+ woman_hit_10.wav 3200
+ woman_hit_11.wav 3200
+ woman_die_1.wav 3232
+ woman_die_2.wav 3232
+ woman_die_3.wav 3232
+ woman_die_4.wav 3232
+ woman_die_5.wav 3232
+ woman_die_6.wav 3232
+ die7.wav 3232
+ woman_die_8.ogg 3232
+ woman_yell_01.wav 2672
+ woman_yell_02.wav 2672
+ woman_yell_03.wav 2672
+ woman_yell_04.wav 2672
+ woman_yell_05.wav 2672
+ woman_yell_06.wav 2672
+ woman_yell_07.wav 2672
+ woman_yell_08.wav 2672
+ woman_yell_09.wav 2672
+ woman_yell_10.wav 2672
+ woman_yell_21.wav 2672
+ woman_yell_22.wav 2672
+ woman_yell_23.wav 2672
+ woman_yell_24.wav 2672
+ woman_yell_25.wav 2672
+ woman_yell_26.wav 2672
+ woman_yell_27.wav 2672
+ woman_yell_28.wav 2672
+ woman_yell_29.wav 2672
+ woman_yell_30.wav 2672
  s_hide.wav 0
  s_unhide.wav 0
  horse_exterior_whinny_01.wav 0
@@ -483,266 +483,266 @@ soundsfile version 3
  horse_whinny.wav 0
  horse_whinny-1.wav 0
  horse_whinny-2.wav 0
- horse_gallop_1.wav 1280
- horse_gallop_2.wav 1280
- horse_gallop_3.wav 1280
- horse_gallop_4.wav 1280
- horse_gallop_5.wav 1280
- horse_gallop_6.wav 1280
- horse_gallop_7.wav 1280
- horse_gallop_8.wav 1280
- horse_gallop_9.wav 1280
- horse_gallop_10.wav 1280
- horse_gallop_11.wav 1280
- horse_gallop_12.wav 1280
- horse_gallop_13.wav 1280
- horse_gallop_14.wav 1280
- horse_gallop_15.wav 1280
- horse_gallop_16.wav 1280
- horse_gallop_17.wav 1280
- horse_gallop_18.wav 1280
- horse_gallop_19.wav 1280
- horse_gallop_20.wav 1280
- horse_gallop_21.wav 1280
- horse_gallop_22.wav 1280
- horse_gallop_23.wav 1280
+ horse_gallop_1.wav 1312
+ horse_gallop_2.wav 1312
+ horse_gallop_3.wav 1312
+ horse_gallop_4.wav 1312
+ horse_gallop_5.wav 1312
+ horse_gallop_6.wav 1312
+ horse_gallop_7.wav 1312
+ horse_gallop_8.wav 1312
+ horse_gallop_9.wav 1312
+ horse_gallop_10.wav 1312
+ horse_gallop_11.wav 1312
+ horse_gallop_12.wav 1312
+ horse_gallop_13.wav 1312
+ horse_gallop_14.wav 1312
+ horse_gallop_15.wav 1312
+ horse_gallop_16.wav 1312
+ horse_gallop_17.wav 1312
+ horse_gallop_18.wav 1312
+ horse_gallop_19.wav 1312
+ horse_gallop_20.wav 1312
+ horse_gallop_21.wav 1312
+ horse_gallop_22.wav 1312
+ horse_gallop_23.wav 1312
  battle.wav 1024
- missile_flesh_01.wav 64
- missile_flesh_02.wav 64
- missile_flesh_03.wav 64
- missile_flesh_04.wav 64
- missile_flesh_05.wav 64
- missile_flesh_06.wav 64
- missile_flesh_07.wav 64
- missile_flesh_08.wav 64
- metal_low_low_01.wav 2384
- metal_low_low_02.wav 2384
- metal_low_low_03.wav 2384
- metal_low_low_04.wav 2384
- metal_low_low_05.wav 2384
- metal_low_low_06.wav 2384
- metal_low_low_07.wav 2384
- metal_low_low_08.wav 2384
- metal_low_high_01.wav 2384
- metal_low_high_02.wav 2384
- metal_low_high_03.wav 2384
- metal_low_high_04.wav 2384
- metal_low_high_05.wav 2384
- metal_low_high_06.wav 2384
- metal_low_high_07.wav 2384
- metal_low_high_08.wav 2384
- metal_low_high_09.wav 2384
- metal_low_high_10.wav 2384
- metal_low_high_11.wav 2384
- metal_low_high_12.wav 2384
- metal_low_high_13.wav 2384
- metal_low_high_14.wav 2384
- metal_low_high_15.wav 2384
- metal_low_high_16.wav 2384
- metal_low_high_17.wav 2384
- metal_low_high_18.wav 2384
- metal_low_high_19.wav 2384
- metal_low_high_20.wav 2384
- metal_low_high_21.wav 2384
- metal_low_high_22.wav 2384
- metal_low_high_23.wav 2384
- metal_low_high_24.wav 2384
- metal_low_high_25.wav 2384
- metal_low_high_26.wav 2384
- metal_low_high_27.wav 2384
- metal_high_low_01.wav 2384
- metal_high_low_02.wav 2384
- metal_high_low_03.wav 2384
- metal_high_low_04.wav 2384
- metal_high_low_05.wav 2384
- metal_high_low_06.wav 2384
- metal_high_low_07.wav 2384
- metal_high_low_08.wav 2384
- metal_high_low_09.wav 2384
- metal_high_low_10.wav 2384
- metal_high_low_11.wav 2384
- metal_high_low_12.wav 2384
- metal_high_low_13.wav 2384
- metal_high_low_14.wav 2384
- metal_high_low_15.wav 2384
- metal_high_low_16.wav 2384
- metal_high_low_17.wav 2384
- metal_high_low_18.wav 2384
- metal_high_low_19.wav 2384
- metal_high_low_20.wav 2384
- metal_high_low_21.wav 2384
- metal_high_low_22.wav 2384
- metal_high_low_23.wav 2384
- metal_high_low_24.wav 2384
- metal_high_low_25.wav 2384
- metal_high_high_01.wav 2384
- metal_high_high_02.wav 2384
- metal_high_high_03.wav 2384
- metal_high_high_04.wav 2384
- metal_high_high_05.wav 2384
- metal_high_high_06.wav 2384
- metal_high_high_07.wav 2384
- metal_high_high_08.wav 2384
- metal_high_high_09.wav 2384
- metal_high_high_10.wav 2384
- metal_high_high_11.wav 2384
- metal_high_high_12.wav 2384
- metal_high_high_13.wav 2384
- metal_high_high_14.wav 2384
- metal_high_high_15.wav 2384
- metal_high_high_16.wav 2384
- metal_high_high_17.wav 2384
- metal_high_high_18.wav 2384
- metal_high_high_19.wav 2384
- metal_high_high_20.wav 2384
- metal_high_high_21.wav 2384
- metal_high_high_22.wav 2384
- metal_high_high_23.wav 2384
- metal_high_high_24.wav 2384
- metal_high_high_25.wav 2384
- metal_high_high_26.wav 2384
- metal_high_high_27.wav 2384
- metal_high_high_28.wav 2384
- metal_high_high_29.wav 2384
- metal_high_high_30.wav 2384
- metal_high_high_31.wav 2384
- metal_high_high_32.wav 2384
- blunt_low_low_01.wav 2384
- blunt_low_low_02.wav 2384
- blunt_low_low_03.wav 2384
- blunt_low_low_04.wav 2384
- blunt_low_low_05.wav 2384
- blunt_low_low_06.wav 2384
- blunt_low_low_07.wav 2384
- blunt_low_low_08.wav 2384
- blunt_low_low_09.wav 2384
- blunt_low_low_10.wav 2384
- blunt_low_high_01.wav 2384
- blunt_low_high_02.wav 2384
- blunt_low_high_03.wav 2384
- blunt_low_high_04.wav 2384
- blunt_low_high_05.wav 2384
- blunt_low_high_06.wav 2384
- blunt_low_high_07.wav 2384
- blunt_low_high_08.wav 2384
- blunt_low_high_09.wav 2384
- blunt_low_high_10.wav 2384
- blunt_low_high_11.wav 2384
- blunt_low_high_12.wav 2384
- blunt_low_high_13.wav 2384
- blunt_high_low_01.wav 2384
- blunt_high_low_02.wav 2384
- blunt_high_low_03.wav 2384
- blunt_high_low_04.wav 2384
- blunt_high_low_05.wav 2384
- blunt_high_low_06.wav 2384
- blunt_high_low_07.wav 2384
- blunt_high_low_08.wav 2384
- blunt_high_low_09.wav 2384
- blunt_high_low_10.wav 2384
- blunt_high_high_01.wav 2384
- blunt_high_high_02.wav 2384
- blunt_high_high_03.wav 2384
- blunt_high_high_04.wav 2384
- blunt_high_high_05.wav 2384
- blunt_high_high_06.wav 2384
- blunt_high_high_07.wav 2384
- blunt_high_high_08.wav 2384
- blunt_high_high_09.wav 2384
- blunt_high_high_10.wav 2384
- blunt_high_high_11.wav 2384
- blunt_high_high_12.wav 2384
- blunt_high_high_13.wav 2384
- blunt_high_high_14.wav 2384
- blunt_high_high_15.wav 2384
- blunt_high_high_16.wav 2384
- blunt_high_high_17.wav 2384
- blunt_high_high_18.wav 2384
- blunt_high_high_19.wav 2384
- blunt_high_high_20.wav 2384
- blunt_high_high_21.wav 2384
- blunt_high_high_22.wav 2384
- horse_charge_01.wav 2640
- horse_charge_02.wav 2640
- horse_charge_03.wav 2640
- horse_charge_04.wav 2640
- horse_charge_05.wav 2640
- horse_charge_06.wav 2640
- horse_charge_07.wav 2640
- horse_charge_08.wav 2640
+ missile_flesh_01.wav 3472
+ missile_flesh_02.wav 3472
+ missile_flesh_03.wav 3472
+ missile_flesh_04.wav 3472
+ missile_flesh_05.wav 3472
+ missile_flesh_06.wav 3472
+ missile_flesh_07.wav 3472
+ missile_flesh_08.wav 3472
+ metal_low_low_01.wav 2960
+ metal_low_low_02.wav 2960
+ metal_low_low_03.wav 2960
+ metal_low_low_04.wav 2960
+ metal_low_low_05.wav 2960
+ metal_low_low_06.wav 2960
+ metal_low_low_07.wav 2960
+ metal_low_low_08.wav 2960
+ metal_low_high_01.wav 2960
+ metal_low_high_02.wav 2960
+ metal_low_high_03.wav 2960
+ metal_low_high_04.wav 2960
+ metal_low_high_05.wav 2960
+ metal_low_high_06.wav 2960
+ metal_low_high_07.wav 2960
+ metal_low_high_08.wav 2960
+ metal_low_high_09.wav 2960
+ metal_low_high_10.wav 2960
+ metal_low_high_11.wav 2960
+ metal_low_high_12.wav 2960
+ metal_low_high_13.wav 2960
+ metal_low_high_14.wav 2960
+ metal_low_high_15.wav 2960
+ metal_low_high_16.wav 2960
+ metal_low_high_17.wav 2960
+ metal_low_high_18.wav 2960
+ metal_low_high_19.wav 2960
+ metal_low_high_20.wav 2960
+ metal_low_high_21.wav 2960
+ metal_low_high_22.wav 2960
+ metal_low_high_23.wav 2960
+ metal_low_high_24.wav 2960
+ metal_low_high_25.wav 2960
+ metal_low_high_26.wav 2960
+ metal_low_high_27.wav 2960
+ metal_high_low_01.wav 2960
+ metal_high_low_02.wav 2960
+ metal_high_low_03.wav 2960
+ metal_high_low_04.wav 2960
+ metal_high_low_05.wav 2960
+ metal_high_low_06.wav 2960
+ metal_high_low_07.wav 2960
+ metal_high_low_08.wav 2960
+ metal_high_low_09.wav 2960
+ metal_high_low_10.wav 2960
+ metal_high_low_11.wav 2960
+ metal_high_low_12.wav 2960
+ metal_high_low_13.wav 2960
+ metal_high_low_14.wav 2960
+ metal_high_low_15.wav 2960
+ metal_high_low_16.wav 2960
+ metal_high_low_17.wav 2960
+ metal_high_low_18.wav 2960
+ metal_high_low_19.wav 2960
+ metal_high_low_20.wav 2960
+ metal_high_low_21.wav 2960
+ metal_high_low_22.wav 2960
+ metal_high_low_23.wav 2960
+ metal_high_low_24.wav 2960
+ metal_high_low_25.wav 2960
+ metal_high_high_01.wav 2960
+ metal_high_high_02.wav 2960
+ metal_high_high_03.wav 2960
+ metal_high_high_04.wav 2960
+ metal_high_high_05.wav 2960
+ metal_high_high_06.wav 2960
+ metal_high_high_07.wav 2960
+ metal_high_high_08.wav 2960
+ metal_high_high_09.wav 2960
+ metal_high_high_10.wav 2960
+ metal_high_high_11.wav 2960
+ metal_high_high_12.wav 2960
+ metal_high_high_13.wav 2960
+ metal_high_high_14.wav 2960
+ metal_high_high_15.wav 2960
+ metal_high_high_16.wav 2960
+ metal_high_high_17.wav 2960
+ metal_high_high_18.wav 2960
+ metal_high_high_19.wav 2960
+ metal_high_high_20.wav 2960
+ metal_high_high_21.wav 2960
+ metal_high_high_22.wav 2960
+ metal_high_high_23.wav 2960
+ metal_high_high_24.wav 2960
+ metal_high_high_25.wav 2960
+ metal_high_high_26.wav 2960
+ metal_high_high_27.wav 2960
+ metal_high_high_28.wav 2960
+ metal_high_high_29.wav 2960
+ metal_high_high_30.wav 2960
+ metal_high_high_31.wav 2960
+ metal_high_high_32.wav 2960
+ blunt_low_low_01.wav 2960
+ blunt_low_low_02.wav 2960
+ blunt_low_low_03.wav 2960
+ blunt_low_low_04.wav 2960
+ blunt_low_low_05.wav 2960
+ blunt_low_low_06.wav 2960
+ blunt_low_low_07.wav 2960
+ blunt_low_low_08.wav 2960
+ blunt_low_low_09.wav 2960
+ blunt_low_low_10.wav 2960
+ blunt_low_high_01.wav 2960
+ blunt_low_high_02.wav 2960
+ blunt_low_high_03.wav 2960
+ blunt_low_high_04.wav 2960
+ blunt_low_high_05.wav 2960
+ blunt_low_high_06.wav 2960
+ blunt_low_high_07.wav 2960
+ blunt_low_high_08.wav 2960
+ blunt_low_high_09.wav 2960
+ blunt_low_high_10.wav 2960
+ blunt_low_high_11.wav 2960
+ blunt_low_high_12.wav 2960
+ blunt_low_high_13.wav 2960
+ blunt_high_low_01.wav 2960
+ blunt_high_low_02.wav 2960
+ blunt_high_low_03.wav 2960
+ blunt_high_low_04.wav 2960
+ blunt_high_low_05.wav 2960
+ blunt_high_low_06.wav 2960
+ blunt_high_low_07.wav 2960
+ blunt_high_low_08.wav 2960
+ blunt_high_low_09.wav 2960
+ blunt_high_low_10.wav 2960
+ blunt_high_high_01.wav 2960
+ blunt_high_high_02.wav 2960
+ blunt_high_high_03.wav 2960
+ blunt_high_high_04.wav 2960
+ blunt_high_high_05.wav 2960
+ blunt_high_high_06.wav 2960
+ blunt_high_high_07.wav 2960
+ blunt_high_high_08.wav 2960
+ blunt_high_high_09.wav 2960
+ blunt_high_high_10.wav 2960
+ blunt_high_high_11.wav 2960
+ blunt_high_high_12.wav 2960
+ blunt_high_high_13.wav 2960
+ blunt_high_high_14.wav 2960
+ blunt_high_high_15.wav 2960
+ blunt_high_high_16.wav 2960
+ blunt_high_high_17.wav 2960
+ blunt_high_high_18.wav 2960
+ blunt_high_high_19.wav 2960
+ blunt_high_high_20.wav 2960
+ blunt_high_high_21.wav 2960
+ blunt_high_high_22.wav 2960
+ horse_charge_01.wav 2960
+ horse_charge_02.wav 2960
+ horse_charge_03.wav 2960
+ horse_charge_04.wav 2960
+ horse_charge_05.wav 2960
+ horse_charge_06.wav 2960
+ horse_charge_07.wav 2960
+ horse_charge_08.wav 2960
  player_hit_by_arrow.wav 2720
- musket1.wav 2720
- musket2.wav 2720
- musket3.wav 2720
- musket4.wav 2720
- musket5.wav 2720
+ musket1.wav 4080
+ musket2.wav 4080
+ musket3.wav 4080
+ musket4.wav 4080
+ musket5.wav 4080
  sayazn_reload_1 2720
  sayazn_reload_2 2720
  sayazn_reload_3 2720
  sayazn_reload_4 2720
  sayazn_reload_5 2720
- man_grunt_01.wav 1072
- man_grunt_02.wav 1072
- man_grunt_03.wav 1072
- man_grunt_04.wav 1072
- man_grunt_05.wav 1072
- man_grunt_06.wav 1072
- man_grunt_07.wav 1072
- man_grunt_08.wav 1072
- man_grunt_09.wav 1072
- man_grunt_10.wav 1072
- man_grunt_11.wav 1072
- man_grunt_12.wav 1072
- man_grunt_13.wav 1072
- man_grunt_14.wav 1072
- man_grunt_15.wav 1072
- man_grunt_16.wav 1072
- man_grunt_17.wav 1072
- man_grunt_18.wav 1072
- man_grunt_19.wav 1072
- man_grunt_20.wav 1072
- man_grunt_21.wav 1072
- man_grunt_22.wav 1072
- man_grunt_23.wav 1072
- man_grunt_24.wav 1072
- man_grunt_25.wav 1072
- man_grunt_26.wav 1072
- man_grunt_27.wav 1072
- man_grunt_28.wav 1072
- man_grunt_29.wav 1072
- man_grunt_30.wav 1072
- man_grunt_31.wav 1072
- man_grunt_32.wav 1072
- man_yell_04.wav 816
- man_yell_06.wav 816
- man_yell_07.wav 816
- man_yell_08.wav 816
- man_yell_09.wav 816
- man_yell_14.wav 816
- man_yell_21.wav 816
- man_yell_22.wav 816
- man_yell_25.wav 816
- man_yell_26.wav 816
- man_yell_27.wav 816
- man_yell_23.wav 816
- fight_chatter_1_v2.wav 816
- fight_chatter_1_v3.wav 816
- fight_chatter_2.wav 816
- fight_chatter_3_v3.wav 816
- fight_chatter_4.wav 816
- fight_chatter_5_v3.wav 816
- fight_chatter_6_v3.wav 816
- fight_chatter_7.wav 816
- fight_chatter_8.wav 816
- retreat_1.wav 96
- retreat_2.wav 96
- retreat_3.wav 96
- retreat_4.wav 96
- retreat_5.wav 96
- retreat_6.wav 96
- retreat_7.wav 96
- retreat_8.wav 96
- retreat_9.wav 96
+ man_grunt_01.wav 2672
+ man_grunt_02.wav 2672
+ man_grunt_03.wav 2672
+ man_grunt_04.wav 2672
+ man_grunt_05.wav 2672
+ man_grunt_06.wav 2672
+ man_grunt_07.wav 2672
+ man_grunt_08.wav 2672
+ man_grunt_09.wav 2672
+ man_grunt_10.wav 2672
+ man_grunt_11.wav 2672
+ man_grunt_12.wav 2672
+ man_grunt_13.wav 2672
+ man_grunt_14.wav 2672
+ man_grunt_15.wav 2672
+ man_grunt_16.wav 2672
+ man_grunt_17.wav 2672
+ man_grunt_18.wav 2672
+ man_grunt_19.wav 2672
+ man_grunt_20.wav 2672
+ man_grunt_21.wav 2672
+ man_grunt_22.wav 2672
+ man_grunt_23.wav 2672
+ man_grunt_24.wav 2672
+ man_grunt_25.wav 2672
+ man_grunt_26.wav 2672
+ man_grunt_27.wav 2672
+ man_grunt_28.wav 2672
+ man_grunt_29.wav 2672
+ man_grunt_30.wav 2672
+ man_grunt_31.wav 2672
+ man_grunt_32.wav 2672
+ man_yell_04.wav 2672
+ man_yell_06.wav 2672
+ man_yell_07.wav 2672
+ man_yell_08.wav 2672
+ man_yell_09.wav 2672
+ man_yell_14.wav 2672
+ man_yell_21.wav 2672
+ man_yell_22.wav 2672
+ man_yell_25.wav 2672
+ man_yell_26.wav 2672
+ man_yell_27.wav 2672
+ man_yell_23.wav 2672
+ fight_chatter_1_v2.wav 2672
+ fight_chatter_1_v3.wav 2672
+ fight_chatter_2.wav 2672
+ fight_chatter_3_v3.wav 2672
+ fight_chatter_4.wav 2672
+ fight_chatter_5_v3.wav 2672
+ fight_chatter_6_v3.wav 2672
+ fight_chatter_7.wav 2672
+ fight_chatter_8.wav 2672
+ retreat_1.wav 2672
+ retreat_2.wav 2672
+ retreat_3.wav 2672
+ retreat_4.wav 2672
+ retreat_5.wav 2672
+ retreat_6.wav 2672
+ retreat_7.wav 2672
+ retreat_8.wav 2672
+ retreat_9.wav 2672
  encounter_river_pirates_5.wav 1281
  encounter_river_pirates_6.wav 1281
  encounter_river_pirates_9.wav 1281
@@ -774,45 +774,45 @@ soundsfile version 3
  sayazn_riot.mp3 1537
  sneak_halt_1.wav 1
  sneak_halt_2.wav 1
- horse_walk_01.wav 1072
- horse_walk_02.wav 1072
- horse_walk_03.wav 1072
- horse_walk_04.wav 1072
- horse_walk_05.wav 1072
- horse_walk_06.wav 1072
- horse_walk_07.wav 1072
- horse_walk_08.wav 1072
- horse_trot_01.wav 1328
- horse_trot_02.wav 1328
- horse_trot_03.wav 1328
- horse_trot_04.wav 1328
- horse_trot_05.wav 1328
- horse_trot_06.wav 1328
- horse_trot_07.wav 1328
- horse_trot_08.wav 1328
- horse_trot_09.wav 1328
- horse_trot_10.wav 1328
- horse_canter_01.wav 1840
- horse_canter_02.wav 1840
- horse_canter_03.wav 1840
- horse_canter_04.wav 1840
- horse_canter_05.wav 1840
- horse_canter_06.wav 1840
- horse_canter_07.wav 1840
- horse_canter_08.wav 1840
- horse_gallop_01.wav 1952
- horse_gallop_02.wav 1952
- horse_gallop_03.wav 1952
- horse_gallop_04.wav 1952
- horse_gallop_05.wav 1952
- horse_gallop_06.wav 1952
- horse_gallop_07.wav 1952
- horse_gallop_08.wav 1952
- horse_gallop_09.wav 1952
- horse_breath_4.wav 2736
- horse_breath_5.wav 2736
- horse_breath_6.wav 2736
- horse_breath_7.wav 2736
+ horse_walk_01.wav 528
+ horse_walk_02.wav 528
+ horse_walk_03.wav 528
+ horse_walk_04.wav 528
+ horse_walk_05.wav 528
+ horse_walk_06.wav 528
+ horse_walk_07.wav 528
+ horse_walk_08.wav 528
+ horse_trot_01.wav 784
+ horse_trot_02.wav 784
+ horse_trot_03.wav 784
+ horse_trot_04.wav 784
+ horse_trot_05.wav 784
+ horse_trot_06.wav 784
+ horse_trot_07.wav 784
+ horse_trot_08.wav 784
+ horse_trot_09.wav 784
+ horse_trot_10.wav 784
+ horse_canter_01.wav 1056
+ horse_canter_02.wav 1056
+ horse_canter_03.wav 1056
+ horse_canter_04.wav 1056
+ horse_canter_05.wav 1056
+ horse_canter_06.wav 1056
+ horse_canter_07.wav 1056
+ horse_canter_08.wav 1056
+ horse_gallop_01.wav 1312
+ horse_gallop_02.wav 1312
+ horse_gallop_03.wav 1312
+ horse_gallop_04.wav 1312
+ horse_gallop_05.wav 1312
+ horse_gallop_06.wav 1312
+ horse_gallop_07.wav 1312
+ horse_gallop_08.wav 1312
+ horse_gallop_09.wav 1312
+ horse_breath_4.wav 1056
+ horse_breath_5.wav 1056
+ horse_breath_6.wav 1056
+ horse_breath_7.wav 1056
  horse_snort_1.wav 1872
  horse_snort_2.wav 1872
  horse_snort_3.wav 1872
@@ -820,54 +820,54 @@ soundsfile version 3
  horse_snort_5.wav 1872
  block_fist_3.wav 0
  block_fist_4.wav 0
- man_hit_13.wav 2640
- man_hit_29.wav 2640
- man_hit_32.wav 2640
- man_hit_47.wav 2640
- man_hit_57.wav 2640
- man_victory_3.wav 2384
- man_victory_4.wav 2384
- man_victory_5.wav 2384
- man_victory_8.wav 2384
- man_victory_15.wav 2384
- man_victory_49.wav 2384
- man_victory_52.wav 2384
- man_victory_54.wav 2384
- man_victory_57.wav 2384
- man_victory_71.wav 2384
- man_victory_01.wav 2384
- man_victory_02.wav 2384
- man_victory_03.wav 2384
- shout_kethem_1.mp3 2384
- shout_kethem_2.mp3 2384
- shout_kethem_3.mp3 2384
- shout_kethem_4.mp3 2384
- shout_shah_1.mp3 2384
- shout_shah_2.mp3 2384
- shout_shah_3.mp3 2384
- shout_shah_4.mp3 2384
- shout_shah_5.mp3 2384
- shout_ishtar_1.mp3 2384
- shout_ishtar_2.mp3 2384
- shout_ishtar_3.mp3 2384
- shout_ishtar_4.mp3 2384
- shout_all_1.mp3 2384
- shout_all_2.mp3 2384
- shout_all_3.mp3 2384
- shout_all_4.mp3 2384
- woman_victory_3.wav 2384
- woman_victory_4.wav 2384
- woman_victory_5.wav 2384
- woman_victory_8.wav 2384
- woman_victory_15.wav 2384
- woman_victory_49.wav 2384
- woman_victory_52.wav 2384
- woman_victory_54.wav 2384
- woman_victory_57.wav 2384
- woman_victory_71.wav 2384
- woman_victory_01.wav 2384
- woman_victory_02.wav 2384
- woman_victory_03.wav 2384
+ man_hit_13.wav 2960
+ man_hit_29.wav 2960
+ man_hit_32.wav 2960
+ man_hit_47.wav 2960
+ man_hit_57.wav 2960
+ man_victory_3.wav 2944
+ man_victory_4.wav 2944
+ man_victory_5.wav 2944
+ man_victory_8.wav 2944
+ man_victory_15.wav 2944
+ man_victory_49.wav 2944
+ man_victory_52.wav 2944
+ man_victory_54.wav 2944
+ man_victory_57.wav 2944
+ man_victory_71.wav 2944
+ man_victory_01.wav 2944
+ man_victory_02.wav 2944
+ man_victory_03.wav 2944
+ shout_kethem_1.mp3 2944
+ shout_kethem_2.mp3 2944
+ shout_kethem_3.mp3 2944
+ shout_kethem_4.mp3 2944
+ shout_shah_1.mp3 2944
+ shout_shah_2.mp3 2944
+ shout_shah_3.mp3 2944
+ shout_shah_4.mp3 2944
+ shout_shah_5.mp3 2944
+ shout_ishtar_1.mp3 2944
+ shout_ishtar_2.mp3 2944
+ shout_ishtar_3.mp3 2944
+ shout_ishtar_4.mp3 2944
+ shout_all_1.mp3 2944
+ shout_all_2.mp3 2944
+ shout_all_3.mp3 2944
+ shout_all_4.mp3 2944
+ woman_victory_3.wav 2944
+ woman_victory_4.wav 2944
+ woman_victory_5.wav 2944
+ woman_victory_8.wav 2944
+ woman_victory_15.wav 2944
+ woman_victory_49.wav 2944
+ woman_victory_52.wav 2944
+ woman_victory_54.wav 2944
+ woman_victory_57.wav 2944
+ woman_victory_71.wav 2944
+ woman_victory_01.wav 2944
+ woman_victory_02.wav 2944
+ woman_victory_03.wav 2944
  Fire_Torch_Loop3.wav 1174
  sayazn_airship.mp3 1170
  dummy_hit_01.wav 144
@@ -910,7 +910,7 @@ soundsfile version 3
  man_cough_1.wav 592
  man_cough_2.wav 592
  man_cough_3.wav 592
- man_mumble.wavman_yawn.wav 592
+ man_yawn.wav 592
  segelsetzung.mp3 3088
  harte_fahrt.mp3 1554
  schiff_liegt.mp3 1554
@@ -925,7 +925,7 @@ soundsfile version 3
  amb_snow.mp3 275
  amb_night.mp3 275
  amb_money.mp3 1809
-232
+233
 snd_click 257 1 0 0 
 snd_tutorial_1 1793 1 1 0 
 snd_tutorial_2 1793 1 2 0 
@@ -945,24 +945,24 @@ snd_quest_cancelled 1937 1 9 0
 snd_rain 2723 1 10 0 
 snd_money_received 1696 1 11 0 
 snd_money_paid 2720 1 12 0 
-snd_sword_clash_1 1536 8 13 0 14 0 15 0 16 0 17 0 18 0 19 0 20 0 
-snd_sword_clash_2 1536 8 13 0 14 0 15 0 16 0 17 0 18 0 19 0 20 0 
-snd_sword_clash_3 1536 8 13 0 14 0 15 0 16 0 17 0 18 0 19 0 20 0 
-snd_sword_swing 800 5 21 0 22 0 23 0 24 0 25 0 
-snd_footstep_grass 528 15 26 0 27 0 28 0 29 0 30 0 31 0 32 0 33 0 34 0 35 0 36 0 37 0 38 0 39 0 40 0 
-snd_footstep_wood 528 10 41 0 42 0 43 0 44 0 45 0 46 0 47 0 48 0 49 0 50 0 
-snd_footstep_water 1840 10 51 0 52 0 53 0 54 0 55 0 56 0 57 0 58 0 59 0 60 0 
-snd_footstep_horse 48 4 61 0 62 0 63 0 64 0 
-snd_footstep_horse_1b 48 4 65 0 66 0 67 0 68 0 
-snd_footstep_horse_1f 48 4 69 0 70 0 71 0 72 0 
-snd_footstep_horse_2b 48 1 69 0 
-snd_footstep_horse_2f 48 1 70 0 
-snd_footstep_horse_3b 48 1 71 0 
-snd_footstep_horse_3f 48 1 72 0 
-snd_footstep_horse_4b 48 1 65 0 
-snd_footstep_horse_4f 48 1 66 0 
-snd_footstep_horse_5b 48 1 67 0 
-snd_footstep_horse_5f 48 1 68 0 
+snd_sword_clash_1 2976 8 13 0 14 0 15 0 16 0 17 0 18 0 19 0 20 0 
+snd_sword_clash_2 2976 8 13 0 14 0 15 0 16 0 17 0 18 0 19 0 20 0 
+snd_sword_clash_3 2976 8 13 0 14 0 15 0 16 0 17 0 18 0 19 0 20 0 
+snd_sword_swing 3216 5 21 0 22 0 23 0 24 0 25 0 
+snd_footstep_grass 272 15 26 0 27 0 28 0 29 0 30 0 31 0 32 0 33 0 34 0 35 0 36 0 37 0 38 0 39 0 40 0 
+snd_footstep_wood 272 10 41 0 42 0 43 0 44 0 45 0 46 0 47 0 48 0 49 0 50 0 
+snd_footstep_water 784 10 51 0 52 0 53 0 54 0 55 0 56 0 57 0 58 0 59 0 60 0 
+snd_footstep_horse 784 4 61 0 62 0 63 0 64 0 
+snd_footstep_horse_1b 784 4 65 0 66 0 67 0 68 0 
+snd_footstep_horse_1f 784 4 69 0 70 0 71 0 72 0 
+snd_footstep_horse_2b 784 1 69 0 
+snd_footstep_horse_2f 784 1 70 0 
+snd_footstep_horse_3b 784 1 71 0 
+snd_footstep_horse_3f 784 1 72 0 
+snd_footstep_horse_4b 784 1 65 0 
+snd_footstep_horse_4f 784 1 66 0 
+snd_footstep_horse_5b 784 1 67 0 
+snd_footstep_horse_5f 784 1 68 0 
 snd_jump_begin 1936 3 73 0 74 0 75 0 
 snd_jump_end 1424 2 76 0 77 0 
 snd_jump_begin_water 2448 3 78 0 79 0 80 0 
@@ -972,14 +972,14 @@ snd_horse_jump_end 2192 2 88 0 89 0
 snd_horse_jump_begin_water 2704 3 90 0 91 0 92 0 
 snd_horse_jump_end_water 2704 5 93 0 94 0 95 0 96 0 97 0 
 snd_release_bow 2048 10 98 0 99 0 100 0 101 0 102 0 103 0 104 0 105 0 106 0 107 0 
-snd_arquebus 2720 21 108 0 109 0 110 0 111 0 112 0 113 0 114 0 115 0 116 0 117 0 118 0 119 0 120 0 121 0 122 0 123 0 124 0 125 0 126 0 127 0 128 0 
-snd_pistol_shot 2720 8 129 0 130 0 131 0 132 0 133 0 134 0 135 0 136 0 
-snd_release_crossbow_medium 2720 6 137 0 138 0 139 0 140 0 141 0 142 0 
-snd_release_crossbow_far 273 11 143 0 144 0 145 0 146 0 147 0 148 0 149 0 150 0 151 0 152 0 153 0 
-snd_rocket 2720 3 154 0 155 0 156 0 
-snd_rocket_boom 2720 2 157 0 158 0 
+snd_arquebus 4080 21 108 0 109 0 110 0 111 0 112 0 113 0 114 0 115 0 116 0 117 0 118 0 119 0 120 0 121 0 122 0 123 0 124 0 125 0 126 0 127 0 128 0 
+snd_pistol_shot 4080 8 129 0 130 0 131 0 132 0 133 0 134 0 135 0 136 0 
+snd_release_crossbow_medium 4080 6 137 0 138 0 139 0 140 0 141 0 142 0 
+snd_release_crossbow_far 1713 11 143 0 144 0 145 0 146 0 147 0 148 0 149 0 150 0 151 0 152 0 153 0 
+snd_rocket 4080 3 154 0 155 0 156 0 
+snd_rocket_boom 4080 2 157 0 158 0 
 snd_release_crossbow 0 0 
-snd_release_rifle 2720 5 159 0 160 0 161 0 162 0 163 0 
+snd_release_rifle 4080 5 159 0 160 0 161 0 162 0 163 0 
 snd_throw_javelin 1280 4 164 0 165 0 166 0 167 0 
 snd_throw_axe 1792 1 168 0 
 snd_throw_knife 1280 4 169 0 170 0 171 0 172 0 
@@ -1012,7 +1012,7 @@ snd_man_order_stand_closer 2720 1 262 0
 snd_incoming_arrow_hit_ground 1904 8 263 0 264 0 265 0 266 0 267 0 268 0 269 0 270 0 
 snd_incoming_bolt_hit_ground 1904 2 271 0 272 0 
 snd_incoming_javelin_hit_ground 1904 3 273 0 274 0 275 0 
-snd_incoming_bomb_hit_ground 2720 2 157 0 158 0 
+snd_incoming_bomb_hit_ground 4080 2 157 0 158 0 
 snd_incoming_stone_hit_ground 2720 1 276 0 
 snd_incoming_axe_hit_ground 1904 3 277 0 278 0 279 0 
 snd_incoming_knife_hit_ground 1904 3 280 0 281 0 282 0 
@@ -1021,7 +1021,7 @@ snd_outgoing_arrow_hit_ground 1904 8 263 0 264 0 265 0 266 0 267 0 268 0 269 0 2
 snd_outgoing_bolt_hit_ground 1904 8 283 0 284 0 285 0 286 0 287 0 288 0 289 0 290 0 
 snd_outgoing_javelin_hit_ground 2672 3 273 0 274 0 275 0 
 snd_outgoing_stone_hit_ground 2720 1 276 0 
-snd_outgoing_bomb_hit_ground 2720 2 157 0 158 0 
+snd_outgoing_bomb_hit_ground 4080 2 157 0 158 0 
 snd_outgoing_axe_hit_ground 1904 3 277 0 278 0 279 0 
 snd_outgoing_knife_hit_ground 1904 3 280 0 281 0 282 0 
 snd_outgoing_bullet_hit_ground 1904 8 283 0 284 0 285 0 286 0 287 0 288 0 289 0 290 0 
@@ -1051,45 +1051,45 @@ snd_body_fall_small 2656 8 322 0 323 0 324 0 325 0 326 0 327 0 328 0 329 0
 snd_body_fall_big 2656 8 330 0 331 0 332 0 333 0 334 0 335 0 336 0 337 0 
 snd_horse_body_fall_begin 2672 7 338 0 339 0 340 0 341 0 342 0 343 0 344 0 
 snd_horse_body_fall_end 2672 3 345 0 346 0 347 0 
-snd_hit_wood_wood 2704 8 348 0 349 0 350 0 351 0 352 0 353 0 354 0 355 0 
-snd_hit_metal_metal 2704 27 356 0 357 0 358 0 359 0 360 0 361 0 362 0 363 0 364 0 365 0 366 0 367 0 368 0 369 0 370 0 371 0 372 0 373 0 374 0 375 0 376 0 377 0 378 0 379 0 380 0 381 0 382 0 
-snd_hit_wood_metal 2704 10 383 0 384 0 385 0 386 0 387 0 388 0 389 0 390 0 391 0 392 0 
-snd_shield_hit_wood_wood 2672 3 393 0 394 0 395 0 
-snd_shield_hit_metal_metal 2672 4 396 0 397 0 398 0 399 0 
-snd_shield_hit_wood_metal 2672 3 400 0 401 0 402 0 
-snd_shield_hit_metal_wood 2672 3 400 0 401 0 402 0 
+snd_hit_wood_wood 3232 8 348 0 349 0 350 0 351 0 352 0 353 0 354 0 355 0 
+snd_hit_metal_metal 3232 27 356 0 357 0 358 0 359 0 360 0 361 0 362 0 363 0 364 0 365 0 366 0 367 0 368 0 369 0 370 0 371 0 372 0 373 0 374 0 375 0 376 0 377 0 378 0 379 0 380 0 381 0 382 0 
+snd_hit_wood_metal 3232 10 383 0 384 0 385 0 386 0 387 0 388 0 389 0 390 0 391 0 392 0 
+snd_shield_hit_wood_wood 2960 3 393 0 394 0 395 0 
+snd_shield_hit_metal_metal 2960 4 396 0 397 0 398 0 399 0 
+snd_shield_hit_wood_metal 2960 3 400 0 401 0 402 0 
+snd_shield_hit_metal_wood 2960 3 400 0 401 0 402 0 
 snd_shield_broken 144 1 403 0 
-snd_man_hit 2592 9 404 0 405 0 406 0 407 0 408 0 409 0 410 0 411 0 412 0 
-snd_man_die 2720 21 413 0 414 0 415 0 416 0 417 0 418 0 419 0 420 0 421 0 422 0 423 0 424 0 425 0 426 0 427 0 428 0 429 0 430 0 431 0 432 0 433 0 
-snd_woman_hit 112 11 434 0 435 0 436 0 437 0 438 0 439 0 440 0 441 0 442 0 443 0 444 0 
-snd_woman_die 2464 8 445 0 446 0 447 0 448 0 449 0 450 0 451 0 452 0 
-snd_woman_yell 1840 20 453 0 454 0 455 0 456 0 457 0 458 0 459 0 460 0 461 0 462 0 463 0 464 0 465 0 466 0 467 0 468 0 469 0 470 0 471 0 472 0 
+snd_man_hit 3200 9 404 0 405 0 406 0 407 0 408 0 409 0 410 0 411 0 412 0 
+snd_man_die 3232 21 413 0 414 0 415 0 416 0 417 0 418 0 419 0 420 0 421 0 422 0 423 0 424 0 425 0 426 0 427 0 428 0 429 0 430 0 431 0 432 0 433 0 
+snd_woman_hit 3200 11 434 0 435 0 436 0 437 0 438 0 439 0 440 0 441 0 442 0 443 0 444 0 
+snd_woman_die 3232 8 445 0 446 0 447 0 448 0 449 0 450 0 451 0 452 0 
+snd_woman_yell 2672 20 453 0 454 0 455 0 456 0 457 0 458 0 459 0 460 0 461 0 462 0 463 0 464 0 465 0 466 0 467 0 468 0 469 0 470 0 471 0 472 0 
 snd_hide 0 1 473 0 
 snd_unhide 0 1 474 0 
 snd_neigh 0 8 475 0 476 0 477 0 478 0 479 0 480 0 481 0 482 0 
-snd_gallop 1280 23 483 0 484 0 485 0 486 0 487 0 488 0 489 0 490 0 491 0 492 0 493 0 494 0 495 0 496 0 497 0 498 0 499 0 500 0 501 0 502 0 503 0 504 0 505 0 
+snd_gallop 1312 23 483 0 484 0 485 0 486 0 487 0 488 0 489 0 490 0 491 0 492 0 493 0 494 0 495 0 496 0 497 0 498 0 499 0 500 0 501 0 502 0 503 0 504 0 505 0 
 snd_battle 1024 1 506 0 
-snd_arrow_hit_body 64 8 507 0 508 0 509 0 510 0 511 0 512 0 513 0 514 0 
-snd_bullet_hit_body 64 8 507 0 508 0 509 0 510 0 511 0 512 0 513 0 514 0 
-snd_player_hit_by_bullet 64 8 507 0 508 0 509 0 510 0 511 0 512 0 513 0 514 0 
-snd_metal_hit_low_armor_low_damage 2384 8 515 0 516 0 517 0 518 0 519 0 520 0 521 0 522 0 
-snd_metal_hit_low_armor_high_damage 2384 27 523 0 524 0 525 0 526 0 527 0 528 0 529 0 530 0 531 0 532 0 533 0 534 0 535 0 536 0 537 0 538 0 539 0 540 0 541 0 542 0 543 0 544 0 545 0 546 0 547 0 548 0 549 0 
-snd_metal_hit_high_armor_low_damage 2384 25 550 0 551 0 552 0 553 0 554 0 555 0 556 0 557 0 558 0 559 0 560 0 561 0 562 0 563 0 564 0 565 0 566 0 567 0 568 0 569 0 570 0 571 0 572 0 573 0 574 0 
-snd_metal_hit_high_armor_high_damage 2384 32 575 0 576 0 577 0 578 0 579 0 580 0 581 0 582 0 583 0 584 0 585 0 586 0 587 0 588 0 589 0 590 0 591 0 592 0 593 0 594 0 595 0 596 0 597 0 598 0 599 0 600 0 601 0 602 0 603 0 604 0 605 0 606 0 
-snd_wooden_hit_low_armor_low_damage 2384 10 607 0 608 0 609 0 610 0 611 0 612 0 613 0 614 0 615 0 616 0 
-snd_wooden_hit_low_armor_high_damage 2384 13 617 0 618 0 619 0 620 0 621 0 622 0 623 0 624 0 625 0 626 0 627 0 628 0 629 0 
-snd_wooden_hit_high_armor_low_damage 2384 10 630 0 631 0 632 0 633 0 634 0 635 0 636 0 637 0 638 0 639 0 
-snd_wooden_hit_high_armor_high_damage 2384 22 640 0 641 0 642 0 643 0 644 0 645 0 646 0 647 0 648 0 649 0 650 0 651 0 652 0 653 0 654 0 655 0 656 0 657 0 658 0 659 0 660 0 661 0 
-snd_blunt_hit 2640 8 662 0 663 0 664 0 665 0 666 0 667 0 668 0 669 0 
+snd_arrow_hit_body 3472 8 507 0 508 0 509 0 510 0 511 0 512 0 513 0 514 0 
+snd_bullet_hit_body 3472 8 507 0 508 0 509 0 510 0 511 0 512 0 513 0 514 0 
+snd_player_hit_by_bullet 3472 8 507 0 508 0 509 0 510 0 511 0 512 0 513 0 514 0 
+snd_metal_hit_low_armor_low_damage 2960 8 515 0 516 0 517 0 518 0 519 0 520 0 521 0 522 0 
+snd_metal_hit_low_armor_high_damage 2960 27 523 0 524 0 525 0 526 0 527 0 528 0 529 0 530 0 531 0 532 0 533 0 534 0 535 0 536 0 537 0 538 0 539 0 540 0 541 0 542 0 543 0 544 0 545 0 546 0 547 0 548 0 549 0 
+snd_metal_hit_high_armor_low_damage 2960 25 550 0 551 0 552 0 553 0 554 0 555 0 556 0 557 0 558 0 559 0 560 0 561 0 562 0 563 0 564 0 565 0 566 0 567 0 568 0 569 0 570 0 571 0 572 0 573 0 574 0 
+snd_metal_hit_high_armor_high_damage 2960 32 575 0 576 0 577 0 578 0 579 0 580 0 581 0 582 0 583 0 584 0 585 0 586 0 587 0 588 0 589 0 590 0 591 0 592 0 593 0 594 0 595 0 596 0 597 0 598 0 599 0 600 0 601 0 602 0 603 0 604 0 605 0 606 0 
+snd_wooden_hit_low_armor_low_damage 2960 10 607 0 608 0 609 0 610 0 611 0 612 0 613 0 614 0 615 0 616 0 
+snd_wooden_hit_low_armor_high_damage 2960 13 617 0 618 0 619 0 620 0 621 0 622 0 623 0 624 0 625 0 626 0 627 0 628 0 629 0 
+snd_wooden_hit_high_armor_low_damage 2960 10 630 0 631 0 632 0 633 0 634 0 635 0 636 0 637 0 638 0 639 0 
+snd_wooden_hit_high_armor_high_damage 2960 22 640 0 641 0 642 0 643 0 644 0 645 0 646 0 647 0 648 0 649 0 650 0 651 0 652 0 653 0 654 0 655 0 656 0 657 0 658 0 659 0 660 0 661 0 
+snd_blunt_hit 2960 8 662 0 663 0 664 0 665 0 666 0 667 0 668 0 669 0 
 snd_player_hit_by_arrow 2720 1 670 0 
-snd_pistol_shot_1 2720 5 671 0 672 0 673 0 674 0 675 0 
+snd_pistol_shot_1 4080 5 671 0 672 0 673 0 674 0 675 0 
 snd_gun_reload 2720 5 676 0 677 0 678 0 679 0 680 0 
-snd_man_grunt 1072 32 681 0 682 0 683 0 684 0 685 0 686 0 687 0 688 0 689 0 690 0 691 0 692 0 693 0 694 0 695 0 696 0 697 0 698 0 699 0 700 0 701 0 702 0 703 0 704 0 705 0 706 0 707 0 708 0 709 0 710 0 711 0 712 0 
-snd_man_breath_hard 2096 32 681 0 682 0 683 0 684 0 685 0 686 0 687 0 688 0 689 0 690 0 691 0 692 0 693 0 694 0 695 0 696 0 697 0 698 0 699 0 700 0 701 0 702 0 703 0 704 0 705 0 706 0 707 0 708 0 709 0 710 0 711 0 712 0 
-snd_man_grunt_long 2096 32 681 0 682 0 683 0 684 0 685 0 686 0 687 0 688 0 689 0 690 0 691 0 692 0 693 0 694 0 695 0 696 0 697 0 698 0 699 0 700 0 701 0 702 0 703 0 704 0 705 0 706 0 707 0 708 0 709 0 710 0 711 0 712 0 
-snd_man_yell 816 32 713 0 714 0 715 0 716 0 717 0 718 0 719 0 720 0 721 0 722 0 723 0 713 0 714 0 715 0 716 0 717 0 718 0 719 0 720 0 724 0 721 0 722 0 723 0 725 0 726 0 727 0 728 0 729 0 730 0 731 0 732 0 733 0 
-snd_man_retreat 96 9 734 0 735 0 736 0 737 0 738 0 739 0 740 0 741 0 742 0 
-snd_man_warcry 96 12 713 0 714 0 715 0 716 0 717 0 718 0 719 0 720 0 724 0 721 0 722 0 723 0 
+snd_man_grunt 2672 32 681 0 682 0 683 0 684 0 685 0 686 0 687 0 688 0 689 0 690 0 691 0 692 0 693 0 694 0 695 0 696 0 697 0 698 0 699 0 700 0 701 0 702 0 703 0 704 0 705 0 706 0 707 0 708 0 709 0 710 0 711 0 712 0 
+snd_man_breath_hard 2672 32 681 0 682 0 683 0 684 0 685 0 686 0 687 0 688 0 689 0 690 0 691 0 692 0 693 0 694 0 695 0 696 0 697 0 698 0 699 0 700 0 701 0 702 0 703 0 704 0 705 0 706 0 707 0 708 0 709 0 710 0 711 0 712 0 
+snd_man_grunt_long 2928 32 681 0 682 0 683 0 684 0 685 0 686 0 687 0 688 0 689 0 690 0 691 0 692 0 693 0 694 0 695 0 696 0 697 0 698 0 699 0 700 0 701 0 702 0 703 0 704 0 705 0 706 0 707 0 708 0 709 0 710 0 711 0 712 0 
+snd_man_yell 2672 32 713 0 714 0 715 0 716 0 717 0 718 0 719 0 720 0 721 0 722 0 723 0 713 0 714 0 715 0 716 0 717 0 718 0 719 0 720 0 724 0 721 0 722 0 723 0 725 0 726 0 727 0 728 0 729 0 730 0 731 0 732 0 733 0 
+snd_man_retreat 2672 9 734 0 735 0 736 0 737 0 738 0 739 0 740 0 741 0 742 0 
+snd_man_warcry 2672 12 713 0 714 0 715 0 716 0 717 0 718 0 719 0 720 0 724 0 721 0 722 0 723 0 
 snd_encounter_looters 1281 5 743 0 744 0 745 0 746 0 747 0 
 snd_encounter_bandits 1281 7 748 0 749 0 750 0 751 0 752 0 753 0 754 0 
 snd_encounter_farmers 1281 4 755 0 756 0 757 0 758 0 
@@ -1101,26 +1101,26 @@ snd_encounter_vaegirs_neutral 1281 4 767 0 768 0 769 0 770 0
 snd_encounter_vaegirs_enemy 1281 4 767 0 768 0 769 0 770 0 
 snd_sayazn_riot 1537 1 771 0 
 snd_sneak_town_halt 1 2 772 0 773 0 
-snd_horse_walk 1072 8 774 0 775 0 776 0 777 0 778 0 779 0 780 0 781 0 
-snd_horse_trot 1328 10 782 0 783 0 784 0 785 0 786 0 787 0 788 0 789 0 790 0 791 0 
-snd_horse_canter 1840 8 792 0 793 0 794 0 795 0 796 0 797 0 798 0 799 0 
-snd_horse_gallop 1952 10 800 0 801 0 802 0 803 0 804 0 805 0 806 0 807 0 808 0 492 0 
-snd_horse_breath 2736 4 809 0 810 0 811 0 812 0 
+snd_horse_walk 528 8 774 0 775 0 776 0 777 0 778 0 779 0 780 0 781 0 
+snd_horse_trot 784 10 782 0 783 0 784 0 785 0 786 0 787 0 788 0 789 0 790 0 791 0 
+snd_horse_canter 1056 8 792 0 793 0 794 0 795 0 796 0 797 0 798 0 799 0 
+snd_horse_gallop 1312 10 800 0 801 0 802 0 803 0 804 0 805 0 806 0 807 0 808 0 492 0 
+snd_horse_breath 1056 4 809 0 810 0 811 0 812 0 
 snd_horse_snort 1872 5 813 0 814 0 815 0 816 0 817 0 
 snd_horse_low_whinny 2304 2 481 0 482 0 
 snd_block_fist 0 2 818 0 819 0 
-snd_man_hit_blunt_weak 2640 5 820 0 821 0 822 0 823 0 824 0 
-snd_man_hit_blunt_strong 2640 5 820 0 821 0 822 0 823 0 824 0 
-snd_man_hit_pierce_weak 2640 5 820 0 821 0 822 0 823 0 824 0 
-snd_man_hit_pierce_strong 2640 5 820 0 821 0 822 0 823 0 824 0 
-snd_man_hit_cut_weak 2640 5 820 0 821 0 822 0 823 0 824 0 
-snd_man_hit_cut_strong 2640 5 820 0 821 0 822 0 823 0 824 0 
-snd_man_victory 2384 13 825 0 826 0 827 0 828 0 829 0 830 0 831 0 832 0 833 0 834 0 835 0 836 0 837 0 
-snd_man_kethem_chant 2384 4 838 0 839 0 840 0 841 0 
-snd_man_shah_chant 2384 5 842 0 843 0 844 0 845 0 846 0 
-snd_man_ishtar_chant 2384 4 847 0 848 0 849 0 850 0 
-snd_man_all_chant 2384 4 851 0 852 0 853 0 854 0 
-snd_woman_victory 2384 13 855 0 856 0 857 0 858 0 859 0 860 0 861 0 862 0 863 0 864 0 865 0 866 0 867 0 
+snd_man_hit_blunt_weak 2960 5 820 0 821 0 822 0 823 0 824 0 
+snd_man_hit_blunt_strong 2960 5 820 0 821 0 822 0 823 0 824 0 
+snd_man_hit_pierce_weak 2960 5 820 0 821 0 822 0 823 0 824 0 
+snd_man_hit_pierce_strong 2960 5 820 0 821 0 822 0 823 0 824 0 
+snd_man_hit_cut_weak 2960 5 820 0 821 0 822 0 823 0 824 0 
+snd_man_hit_cut_strong 2960 5 820 0 821 0 822 0 823 0 824 0 
+snd_man_victory 2944 13 825 0 826 0 827 0 828 0 829 0 830 0 831 0 832 0 833 0 834 0 835 0 836 0 837 0 
+snd_man_kethem_chant 2944 4 838 0 839 0 840 0 841 0 
+snd_man_shah_chant 2944 5 842 0 843 0 844 0 845 0 846 0 
+snd_man_ishtar_chant 2944 4 847 0 848 0 849 0 850 0 
+snd_man_all_chant 2944 4 851 0 852 0 853 0 854 0 
+snd_woman_victory 2944 13 855 0 856 0 857 0 858 0 859 0 860 0 861 0 862 0 863 0 864 0 865 0 866 0 867 0 
 snd_fire_loop 1174 1 868 0 
 snd_torch_loop 1174 1 868 0 
 snd_sayazn_airship 1170 1 869 0 
@@ -1158,3 +1158,4 @@ snd_amb_rainforest 275 1 921 0
 snd_amb_snow 275 1 922 0 
 snd_amb_night 275 1 923 0 
 snd_amb_money 1809 1 924 0 
+snd_mp_arrow_hit_target 3472 8 507 0 508 0 509 0 510 0 511 0 512 0 513 0 514 0 

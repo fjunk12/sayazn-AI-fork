@@ -616,7 +616,8 @@ def patch_scripts(mod: wb.WarbandModule) -> list[str]:
 
     # 2d. script_count_mission_casualties_from_agents: fix 2x enemy casualty bug & stale :l2
     new_cas_ops = _build_count_mission_casualties(st)
-    if smap["count_mission_casualties_from_agents"][2] != new_cas_ops:
+    cur_cas_ops = smap["count_mission_casualties_from_agents"][2]
+    if cur_cas_ops != new_cas_ops and len(cur_cas_ops) > 100:
         set_ops("count_mission_casualties_from_agents", new_cas_ops)
         log.append("scripts.txt: fixed script_count_mission_casualties_from_agents (removed duplicate loop doubling casualties + fixed stale :l2)")
     else:
