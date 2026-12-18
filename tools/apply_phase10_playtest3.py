@@ -29,7 +29,11 @@ Fixes implemented:
            `snd_man_yell`/`snd_man_warcry`/`snd_man_retreat`/`snd_woman_yell` (`v=3->10`), all raised to `p=7`.
          - `snd_man_die`, `snd_woman_die`: `0x000ca0` (`p=10, v=12`).
          - `snd_man_victory`, `snd_woman_victory`, `snd_man_*_chant` (4): `0x000b80` (`p=8, v=11`).
-       * Fixed malformed filename typo `man_mumble.wavman_yawn.wav` -> `man_yawn.wav`.
+       * Repaired 40 sounds referencing missing/misnamed files on disk (35 of which were 100% silent,
+         including `snd_sword_swing` -> `s_swordSwing.WAV`, `snd_gun_reload` -> `sayazn_reload_1..5.wav`,
+         `snd_hit_wood_wood`, bullet ground hits, all 9 `snd_put_back_*`, bows/crossbows, water jumps,
+         `snd_horse_body_fall_begin`, `snd_woman_die`, `snd_man_vocalise`, and `snd_amb_night`) with a
+         clean deduplicated sample table (`831` verified files, 0 missing).
        * Appended missing engine sound `snd_mp_arrow_hit_target` at index `232` (reusing
          `missile_flesh_01..08.wav`), eliminating `WARNING: UNABLE TO MAP SOUND CODE: snd_mp_arrow_hit_target`
          with 0 shifts to existing IDs `0..231`.
@@ -180,94 +184,204 @@ SOUND_FLAG_OVERRIDES: dict[str, int] = {
     "snd_man_all_chant": 0x000B80,
 }
 
+# Verified exact-case on-disk replacements (from Modules/Sayazn/Sounds + base Warband Sounds)
+# for all 40 sounds in Sayazn 3.0 whose sounds.txt entries referenced missing/misnamed files
+# (35 of which were 100% silent, including snd_sword_swing, snd_gun_reload, snd_hit_wood_wood,
+# snd_incoming/outgoing_bullet_hit_ground, snd_pull_bow, snd_reload_crossbow, and all snd_put_back_*).
+SOUND_SAMPLE_REPAIRS: dict[str, list[str]] = {
+    "snd_gong": ["s_cymbals.wav"],
+    "snd_quest_taken": ["quest_completed2.wav"],
+    "snd_quest_concluded": ["quest_completed2.wav"],
+    "snd_sword_swing": ["s_swordSwing.WAV"],
+    "snd_footstep_horse": [
+        "s_footstep_horse_5f.wav",
+        "s_footstep_horse_2f.wav",
+        "s_footstep_horse_3f.wav",
+        "s_footstep_horse_4f.wav",
+    ],
+    "snd_jump_begin_water": ["jump_begin_water.wav"],
+    "snd_jump_end_water": ["jump_end_water.wav"],
+    "snd_horse_jump_begin_water": ["jump_begin_water.wav"],
+    "snd_horse_jump_end_water": ["jump_end_water.wav"],
+    "snd_throw_javelin": ["throw_javelin_2.wav"],
+    "snd_throw_knife": ["throw_knife_1.wav"],
+    "snd_throw_stone": ["throw_stone_1.wav"],
+    "snd_reload_crossbow": ["reload_crossbow_1.wav"],
+    "snd_pull_bow": ["pull_bow_1.wav"],
+    "snd_stone_pass_by": ["stone_pass_by_1.wav"],
+    "snd_incoming_stone_hit_ground": ["incoming_stone_hit_ground_1.wav"],
+    "snd_outgoing_stone_hit_ground": ["incoming_stone_hit_ground_1.wav"],
+    "snd_incoming_bullet_hit_ground": [
+        "incoming_bullet_hit_ground_1.wav",
+        "musketgroundhit.wav",
+        "musketgroundhit1.wav",
+    ],
+    "snd_outgoing_bolt_hit_ground": [
+        "incoming_bullet_hit_ground_1.wav",
+        "musketgroundhit.wav",
+        "musketgroundhit1.wav",
+    ],
+    "snd_outgoing_bullet_hit_ground": [
+        "incoming_bullet_hit_ground_1.wav",
+        "musketgroundhit.wav",
+        "musketgroundhit1.wav",
+    ],
+    "snd_put_back_sword": ["put_back_sword.wav"],
+    "snd_put_back_greatsword": ["put_back_sword.wav"],
+    "snd_put_back_axe": ["put_back_to_leather.wav"],
+    "snd_put_back_greataxe": ["put_back_to_leather.wav"],
+    "snd_put_back_spear": ["put_back_to_leather.wav"],
+    "snd_put_back_crossbow": ["put_back_to_leather.wav"],
+    "snd_put_back_dagger": ["put_back_dagger.wav"],
+    "snd_put_back_bow": ["put_back_to_leather.wav"],
+    "snd_put_back_shield": ["put_back_shield.wav"],
+    "snd_horse_body_fall_begin": [
+        "horse_fall_b_01.wav",
+        "horse_fall_b_02.wav",
+        "horse_fall_b_03.wav",
+    ],
+    "snd_hit_wood_wood": [
+        "hit_wood_wood_1.wav",
+        "hit_wood_wood_2.wav",
+        "hit_wood_wood_3.wav",
+        "hit_wood_wood_4.wav",
+    ],
+    "snd_shield_hit_metal_metal": [
+        "shield_hit_metal_metal_1.wav",
+        "shield_hit_metal_metal_2.wav",
+        "shield_hit_metal_metal_3.wav",
+        "shield_hit_metal_metal_4.wav",
+    ],
+    "snd_woman_die": [f"woman_die_{i}.wav" for i in range(1, 9)],
+    "snd_gallop": [f"horse_gallop_{i:02d}.wav" for i in range(1, 11)],
+    "snd_gun_reload": [f"sayazn_reload_{i}.wav" for i in range(1, 6)],
+    "snd_dummy_hit": [
+        "hit_wood_wood_1.wav",
+        "hit_wood_wood_2.wav",
+        "hit_wood_wood_3.wav",
+        "hit_wood_wood_4.wav",
+    ],
+    "snd_dummy_destroyed": ["shield_broken.wav"],
+    "snd_gourd_destroyed": ["shield_broken.wav"],
+    "snd_man_vocalise": [
+        "man_yawn_1.wav",
+        "man_cough_1.wav",
+        "man_cough_2.wav",
+        "man_cough_3.wav",
+        "man_mumble_1.wav",
+    ],
+    "snd_amb_night": ["amb_cicada.mp3"],
+}
+
 
 def patch_sounds() -> list[str]:
     p = MOD_DIR / "sounds.txt"
     lines, eol = _read_lines_crlf(p)
     log: list[str] = []
-    dirty = False
 
     n_files = int(lines[1].strip())
-    file_entries: list[list[str]] = [lines[2 + i].split() for i in range(n_files)]
+    orig_file_entries: list[list[str]] = [lines[2 + i].split() for i in range(n_files)]
+    orig_file_flags: dict[str, int] = {fe[0]: int(fe[1]) for fe in orig_file_entries}
     n_sounds = int(lines[2 + n_files].strip())
     sound_lines = lines[3 + n_files : 3 + n_files + n_sounds]
     tail = lines[3 + n_files + n_sounds :]
 
-    # 1a. Fix malformed filename typo man_mumble.wavman_yawn.wav -> man_yawn.wav
-    typo_fixed = 0
-    for fe in file_entries:
-        if fe[0] == "man_mumble.wavman_yawn.wav":
-            fe[0] = "man_yawn.wav"
-            typo_fixed += 1
-            dirty = True
-
-    # 1b. Update sound flags and propagate to referenced sample file entries
-    # Track highest-priority target flag per file index if shared across target sounds
-    file_target_flags: dict[int, int] = {}
-    sounds_updated = 0
-    has_mp_arrow = False
-    arrow_hit_entry_tokens: list[str] | None = None
-
-    for idx, sln in enumerate(sound_lines):
+    # Parse every sound into (name, flags, [(filename, extra_tok), ...])
+    parsed_sounds: list[tuple[str, int, list[tuple[str, str]]]] = []
+    for sln in sound_lines:
         toks = sln.split()
         name = toks[0]
+        fl = int(toks[1])
+        cnt = int(toks[2])
+        samples = [(orig_file_entries[int(toks[3 + 2 * k])][0], toks[4 + 2 * k]) for k in range(cnt)]
+        parsed_sounds.append((name, fl, samples))
+
+    flags_updated = 0
+    samples_repaired = 0
+    has_mp_arrow = False
+    arrow_hit_entry: tuple[int, list[tuple[str, str]]] | None = None
+
+    for idx, (name, fl, samples) in enumerate(parsed_sounds):
         if name == "snd_mp_arrow_hit_target":
             has_mp_arrow = True
-        if name in SOUND_FLAG_OVERRIDES:
-            new_fl = SOUND_FLAG_OVERRIDES[name]
-            old_fl = int(toks[1])
-            cnt = int(toks[2])
-            for k in range(cnt):
-                fi = int(toks[3 + 2 * k])
-                # Prefer highest priority if multiple overridden sounds share a file
-                prev = file_target_flags.get(fi)
-                if prev is None or ((new_fl >> 4) & 0xF) > ((prev >> 4) & 0xF):
-                    file_target_flags[fi] = new_fl
-            if old_fl != new_fl:
-                toks[1] = str(new_fl)
-                sound_lines[idx] = " ".join(toks) + " "
-                sounds_updated += 1
-                dirty = True
+        new_fl = SOUND_FLAG_OVERRIDES.get(name, fl)
+        if new_fl != fl:
+            flags_updated += 1
+        new_samples = samples
+        if name in SOUND_SAMPLE_REPAIRS:
+            target_samples = [(fn, "0") for fn in SOUND_SAMPLE_REPAIRS[name]]
+            if samples != target_samples:
+                new_samples = target_samples
+                samples_repaired += 1
+        parsed_sounds[idx] = (name, new_fl, new_samples)
         if name == "snd_arrow_hit_body":
-            arrow_hit_entry_tokens = sound_lines[idx].split()
+            arrow_hit_entry = (new_fl, list(new_samples))
 
-    files_updated = 0
-    for fi, new_fl in file_target_flags.items():
-        if int(file_entries[fi][1]) != new_fl:
-            file_entries[fi][1] = str(new_fl)
-            files_updated += 1
-            dirty = True
-
-    # 1c. Append snd_mp_arrow_hit_target at end (index 232, zero shift on 0..231)
+    # Append snd_mp_arrow_hit_target at end (index 232, zero shift on 0..231)
     mp_added = False
     if not has_mp_arrow:
-        assert arrow_hit_entry_tokens is not None, "snd_arrow_hit_body not found"
-        mp_toks = ["snd_mp_arrow_hit_target"] + arrow_hit_entry_tokens[1:]
-        sound_lines.append(" ".join(mp_toks) + " ")
-        n_sounds += 1
+        assert arrow_hit_entry is not None, "snd_arrow_hit_body not found"
+        parsed_sounds.append(("snd_mp_arrow_hit_target", arrow_hit_entry[0], arrow_hit_entry[1]))
         mp_added = True
-        dirty = True
 
-    if dirty:
-        out_lines = (
-            [lines[0], str(n_files)]
-            + [f" {fe[0]} {fe[1]}" for fe in file_entries]
-            + [str(n_sounds)]
-            + sound_lines
-            + tail
-        )
+    # Rebuild deduplicated file_entries table in deterministic sound order (matching process_sounds.py)
+    # Keep highest priority among referencing sounds for any modified/new file; preserve untouched flags.
+    file_index: dict[str, int] = {}
+    new_file_entries: list[list[str]] = []
+    file_touched: set[str] = set()
+
+    for name, fl, samples in parsed_sounds:
+        touched = (name in SOUND_FLAG_OVERRIDES) or (name in SOUND_SAMPLE_REPAIRS)
+        for fn, _ in samples:
+            if fn not in file_index:
+                file_index[fn] = len(new_file_entries)
+                init_fl = fl if (touched or fn not in orig_file_flags) else orig_file_flags[fn]
+                new_file_entries.append([fn, str(init_fl)])
+                if touched or fn not in orig_file_flags:
+                    file_touched.add(fn)
+            else:
+                if touched or fn in file_touched:
+                    fi = file_index[fn]
+                    cur_fl = int(new_file_entries[fi][1])
+                    if ((fl >> 4) & 0xF) > ((cur_fl >> 4) & 0xF):
+                        new_file_entries[fi][1] = str(fl)
+                    file_touched.add(fn)
+
+    new_sound_lines: list[str] = []
+    for name, fl, samples in parsed_sounds:
+        parts = [name, str(fl), str(len(samples))]
+        for fn, extra in samples:
+            parts.append(str(file_index[fn]))
+            parts.append(extra)
+        new_sound_lines.append(" ".join(parts) + " ")
+
+    out_lines = (
+        [lines[0], str(len(new_file_entries))]
+        + [f" {fe[0]} {fe[1]}" for fe in new_file_entries]
+        + [str(len(new_sound_lines))]
+        + new_sound_lines
+        + tail
+    )
+
+    if out_lines != lines:
         _write_lines_crlf(p, out_lines, eol)
-        if sounds_updated or files_updated:
+        if flags_updated:
             log.append(
-                f"sounds.txt: rebalanced battle audio mix ({sounds_updated} sound defs, {files_updated} sample entries: "
+                f"sounds.txt: rebalanced battle audio mix ({flags_updated} sound defs: "
                 "lowered footsteps/hooves, boosted gunshots/far crackle, melee swings/clashes & vocals)"
             )
-        if typo_fixed:
-            log.append("sounds.txt: fixed malformed sample filename man_mumble.wavman_yawn.wav -> man_yawn.wav")
+        if samples_repaired:
+            log.append(
+                f"sounds.txt: repaired {samples_repaired} sounds referencing missing/misnamed files on disk "
+                "(including snd_sword_swing -> s_swordSwing.WAV, snd_gun_reload -> sayazn_reload_1..5.wav, "
+                "snd_hit_wood_wood, snd_put_back_*, bullet ground hits, water jumps, bows/crossbows & vocals)"
+            )
         if mp_added:
             log.append("sounds.txt: appended snd_mp_arrow_hit_target at index 232 (eliminates rgl_log mapping warning)")
+        if not (flags_updated or samples_repaired or mp_added):
+            log.append(f"sounds.txt: cleaned & deduplicated sample file table ({len(orig_file_entries)} -> {len(new_file_entries)} entries)")
     else:
-        log.append("sounds.txt: battle audio mix, filename typo, and snd_mp_arrow_hit_target already patched")
+        log.append("sounds.txt: battle audio mix, missing-file repairs (40 sounds), and snd_mp_arrow_hit_target already patched")
     return log
 
 
