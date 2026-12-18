@@ -422,7 +422,8 @@ def patch_scripts(mod: wb.WarbandModule) -> list[str]:
     ops = list(smap["call_election"][2])
     # Find call_script, script_election_depose_player
     dep_idx = next((i for i, x in enumerate(ops) if "script_election_depose_player" in mod.format_block([x])), None)
-    if dep_idx is not None and "faction_set_slot, :l0, 11, :l1" not in mod.format_block([ops[dep_idx + 1]]):
+    nxt_txt = mod.format_block([ops[dep_idx + 1]]) if dep_idx is not None and dep_idx + 1 < len(ops) else ""
+    if dep_idx is not None and "faction_set_slot, :l0, 11, :l1" not in nxt_txt and "faction_set_slot, fac_kingdom_6, 11, :l1" not in nxt_txt:
         ops.insert(dep_idx + 1, st("faction_set_slot", ":l0", 11, ":l1"))
         set_ops("call_election", ops)
         log.append("scripts.txt: fixed call_election to assign new Kasthind leader when player is deposed")

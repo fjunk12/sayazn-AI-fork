@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–7 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree and starting-banner initialization.
+4. All fixes across Phases 1–8 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -32,6 +32,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase5_deep_audit.py` — Reproducible, idempotent Phase 5 deep-audit patcher (86 troops, 7 party templates, 51 items/shops, scripts, triggers, menus, dialogs, presentations, mission templates, strings).
 - `tools/apply_phase6_polish.py` — Reproducible, idempotent Phase 6 deep-audit & polish patcher (animations, weapon swings, town walkers, aristocracy/family trees, Shastavi/Kasthind campaigns, Banditry, arenas, prisons, naval props, logic-bug sweep, lore & in-game guides).
 - `tools/apply_phase7_playtest.py` — Reproducible, idempotent Phase 7 playtest bugfix & performance patcher (microstutters, `simulate_battle:534`, Faction Notes white box, Queen Shastavi/monarch/lord banners, Freelancer Banditry, missing music & anim warnings).
+- `tools/apply_phase8_reddit_audit.py` — Reproducible, idempotent Phase 8 Reddit deep-audit patcher (garrison caps, inverted revolution trigger, Kasthind elections, tournament menus, sitting NPC dialogue camera, vassal/sea map icon, shotgun effects, troop proficiencies, skins).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -188,9 +189,31 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Replaced missing `victory_ishtar_1.mp3` in `music.txt` with `victory_desert_1.mp3`.
    - Fixed 10 missing skeleton-animation references on 7 unused actions in `actions.txt` and aligned `str_kingdom_10/11_adjective` with `game_start`.
 
+## Phase 8 Changelog (Reddit Deep-Audit — Revolutions, Garrison Caps, Elections, Sitting NPCs & Polish)
+
+1. **Revolution System & Garrison Cap Overhaul (`mod/scripts.txt`, `mod/simple_triggers.txt`, `mod/menus.txt`, `mod/conversation.txt`)**:
+   - Fixed `script_cf_max_garrison_size` lines 4 & 7 checking `(is_between, :l2, ...)` (where `:l2 == 0`) instead of `:l0`, which capped every town and castle garrison at ~50–100 troops instead of `200/100 + 50*fort + prosperity`.
+   - Fixed `ST#92` inverted garrison revolutionary sentiment (`actual - ideal`, daily!), which added `+4..+6` unrest/day to well-garrisoned cities while empty 0-man towns *lost* unrest (`-2/day`). Flipped to `ideal - actual`, `/25`, clamped `[-4, +4]`, weekly (`168.35h`) alongside `ST#88`/`89`/`90`/`94` so strong garrisons suppress rebellion while depleted/conquered centers and Great Ishtar still revolt naturally.
+   - Fixed `ST#93` dead lines 24–27 that aborted whenever `$rebel_town == $current_town` (making `menu_rebellion_in_cur_town` unreachable); now fires `menu_rebellion_in_cur_town` only when visiting inside that town (`neg|map_free` or `$rebellion_here == 1`) and added `fac_kingdom_4c` (Qara-Kethem) to Ishtari rebel checks (`ST#93` and `menu_rebellion_in_cur_town:mno_defeat_rebel`).
+   - Removed the bogus `party slot 300` (+50..250 revolutionary sentiment) bump in `dlg#3658` (`dlga_ishtar_settlers_accept`) when welcoming peaceful settlers into your town.
+   - Scaled bound-center unrest in `script_refresh_village_defenders` (`/6`, floor `10`) so town unrest >= 50 no longer wipes village militia to `0`, and fixed copy-paste `val_sub` -> `val_add` for debauched/sadistic lords in `script_troop_does_business_in_center`.
+2. **Kasthind Republic Elections Complete Repair (`mod/scripts.txt`, `mod/simple_triggers.txt`, `mod/menus.txt`)**:
+   - Included `trp_player` in both the winner-tallying and `$total_vote` loops of `script_call_election` (previously skipped because `store_troop_faction(trp_player)` is `fac_player_faction`, never `fac_kingdom_6`, making it impossible for the player to win an election).
+   - Added renown tie-breaking (`relation * 10 + candidate_renown / 50`) so 0-relation ties go to respected high-renown senators instead of always picking troop ID #1 (`trp_knight_6_1`).
+   - Fixed `ST#2`, `script_call_election`, `script_set_player_kingdom_6`, `script_election_depose_player`, `script_create_election_string_s0_and_s2`, and `menu_previous_election_results` so incumbent player re-elections trigger cleanly, transfer remaining fiefs (including player-owned centers) without losing ownership, avoid division-by-zero (`$total_vote >= 1`), display votes cast for `trp_player` (ID `0`), and show the voter's own renown weight (`:l3`) instead of the candidate's (`:l5`).
+3. **Tournament Menu Fixes (`mod/menus.txt`)**:
+   - Fixed `menu_tournament_participants` and `menu_town_tournament_won_by_another` calling Native `script_sort_tournament_participant_troops` / `script_get_num_tournament_participants` instead of `script_jacobhinds_*` (fixes blank "View participants" screen).
+4. **Sitting NPC Dialogue Camera Fix (`mod/mission_templates.txt`)**:
+   - Added a `0.25s` proximity trigger to `mst_town_default` (taverns) and `mst_castle_visit` (`scn_acastle_interior_generic`): seated patrons, musicians, lords, and ladies stand up when the player approaches within `3.0m` so the dialogue camera frames their face instead of empty air above their head, and sit back down once the player moves `>4.0m` away.
+5. **Player Map Icon, Shotgun Effects, Troop Proficiencies & Skins (`mod/simple_triggers.txt`, `mod/scripts.txt`, `mod/troops.txt`, `mod/skins.txt`)**:
+   - Fixed `ST#76` so vassals at sea show ship/airship icons and land vassal icons set by `script_cf_init_party_icons` are no longer overwritten back to `icon_player`.
+   - Fixed `script_effects_shotgun` and `script_effects_nun_gun` (`store_trigger_param` -> `store_script_param_1`, moved ammo deduction outside the 8x/10x pellet loop) and fixed `script_cf_party_add_ammunition` clamp bound (`:l2` -> `:l3`).
+   - Populated missing Throwing proficiencies on 5 combat troops (`trp_mercenary_kutt_cavalry`, `trp_swadian_special_gren_2`, `trp_khergit_skirmisher`, `trp_nun_recruit`, `trp_nun_musketeer`) and Firearms proficiencies on 3 pistol-armed troops (`trp_swadian_messenger`, `trp_sarranid_officer`, `trp_ishtar_bandit_female`).
+   - Set `shastavi_woman 1` in `skins.txt` (`skf_use_morph_key_10`, fixing Queen Shastavi's feminine armor morphs) and fixed 39 36-bit overflowed hair color entries (`68451502092` -> `4278650892` black hair).
+
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 
 These live inside compiled binary `.brf` meshes, `.sco` scene geometry, or the Warband engine itself and cannot be fixed purely in `.txt` module files:
-- **Custom Female Body & Beard `.brf` Geometry**: `Resource/body_meshes.brf` and `Resource/beards.brf` (skinny/angled female posture, floating facial hair, and cross-culture armor clipping).
+- **Custom Female Body, Beard & Missing BRF Material/Texture Geometry**: `Resource/body_meshes.brf`, `Resource/beards.brf`, and compiled `.brf` archives (skinny/angled female posture, floating facial hair, cross-culture armor clipping, and missing BRF-internal material/texture entries).
 - **Scene `.sco` Geometry**: Physical entry-point coordinates inside custom `.sco` files (e.g., village elder placement — mitigated in Phase 1 by direct Guild Master & Village Elder menu access; star fort prison doors & city defense stall spawn geometry).
-- **Sitting NPC Camera Angle & Hardcoded Reload Animations**: Engine-level Warband behaviors.
+- **Hardcoded Reload Animations**: Engine-level Warband behaviors.
