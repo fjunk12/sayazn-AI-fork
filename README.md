@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–13 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
+4. All fixes across Phases 1–14 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -38,6 +38,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase11_polearms_and_log.py` — Reproducible, idempotent Phase 11 patcher (49 upgraded pikemen/spearmen 1H sidearms, close-quarters polearm-to-sidearm switching AI across 15 battle/siege/naval MTs, dual-deathcam conflict & fixed-point leak fix, Native texture/material fallbacks, 12 scene prop collision bodies & falling-leaf particle mesh fix).
 - `tools/apply_phase12_playtest4.py` — Reproducible, idempotent Phase 12 Playtest Round 4 patcher (looter early-escape free-victory exploit & riderless-horse defeat fix, Freelancer commander-defeat `qst_freelancer_captured` rejoin quest & XP/rank preservation, battle `O(N^2)` & world-map AI microstutter elimination).
 - `tools/apply_phase13_playtest5.py` — Reproducible, idempotent Phase 13 Playtest Round 5 patcher (unarmored `man_body` shirt-clipping fix in `module.ini`, `dlga_looter_leader_1:looter_leader_2` Invalid Troop ID error fix, and missing male face texture fallbacks in `script_cf_item_add_skin`).
+- `tools/apply_phase14_troops_and_note.py` — Reproducible, idempotent Phase 14 patcher (level/role-scaled stat & proficiency normalization for under-statted regular combat troops and `prsnt_troop_note` blank `Equipments:` grid fix).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -304,6 +305,16 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Fixed `SCRIPT ERROR ON OPCODE 2322: Invalid Troop ID: 6474864; LINE NO: 20` when encountering starting-quest Assassins/Looters after starting in a faction outside `fac_kingdom_1..6` (`fac_kingdom_3a`, `4a`, `4b`, `4c`, `7`, `8`, etc.) by replacing `DLG#295`'s `(eq, :l0, fac_kingdom_6)` check with an unconditional `(else_try)` fallback (matching the other 3 merchant lookups in the mod).
 3. **Missing Male Face Indices in Sleeveless Armor Skin Helper (`mod/scripts.txt`)**:
    - Updated `script_cf_item_add_skin` to include missing male face texture indices `16` (`manface_black2`) and `17` (`manface_black3`) and replaced its unreachable duplicate `(eq, :l5, 5)` branch with an unconditional `(else_try)` fallback (`"man body colour 1"`, covering `18: manface_white1` and any other face index) so sleeveless/short-sleeved armor never resolves an empty skin-mesh name.
+
+## Phase 14 Changelog (Under-Statted Troop Normalization & Troop Note Equipment Grid)
+
+1. **Blank `Equipments:` Grid in Troop Tree Detail Viewer (`mod/presentations.txt`)**:
+   - Fixed `prsnt_troop_note` (`T0` & `T1`) where clicking any troop in the Faction Troop Tree opened an empty 24×4 `Equipments:` grid because `prsnt_faction_troop_tree` passed `$temp` without populating `trp_temp_array_a`'s inventory.
+   - Rewrote `prsnt_troop_note:T0` to scan `$temp`'s actual inventory (`0..capacity`), deduplicate carried items, and store them in `trp_temp_array_a` slots `200..295`, and updated both `T0` item mesh rendering and `T1` hover tooltips (`show_item_details`) to read from slots `200..295`.
+2. **Under-Statted Regular Combat Troop Normalization (`mod/troops.txt`)**:
+   - Normalized strictly-below-floor combat skills (`Ironflesh`, `Power Strike`, `Athletics`, `Riding`, `Shield`, `Power Draw`, `Power Throw`, `Horse Archery`) and carried-weapon proficiencies across **185 regular faction & mercenary combat troops** (`level >= 12`, excluding heroes, multiplayer troops, guards, messengers, merchants, walkers, custom regiments, and musicians/standard bearers).
+   - Fixes copy-paste/template oversights such as `Kasthind Lancer` (L24: `PS 0, IF 0, Polearm 100` -> `PS 4, IF 3, Polearm 170`), `Citizen Guisarmer` (L15: `PS 0, IF 0, wp 100` -> `PS 2, IF 1, 1H/Polearm 120`), Zeldansir L25 elites (`PS 0, IF 1` -> `PS 4, IF 3`), Gashajin/Qormat cavalry (`PS 0, IF 0`), Qara-Shajan L30 elites (`PS 0, IF 0`), Qara-Kethem troops (`IF 0`), `Sayaznid`/`Provincial Heavy Infantry` (`PS 0`), and Revolutionary `New Model` L25–L40 troops (`PS 0, IF 0, wp 50–100`).
+   - Strictly monotonic (`max(existing, floor)`): never lowers any existing stat and respects each troop's actual carried weapons, shields, and mount status.
 
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 
