@@ -202,6 +202,108 @@ def patch_horseback_weapons() -> int:
     return patched
 
 
+# ---------------------------------------------------------------------------
+# 4. item_kinds1.txt: normalize armor & equipment market prices
+# ---------------------------------------------------------------------------
+
+ITP_MERCHANDISE = 0x0000000000010000
+
+NON_ARMOR_PRICE_FIXES: dict[str, int] = {
+    # Horses
+    "itm_saddle_horse": 240,            # Black Horse (2 arm, 60 HP, 37 spd; was 1250)
+    "itm_courser": 950,                 # White Courser (12 arm, 90 HP, 45 spd; was 600)
+    "itm_sayazn_courser": 1050,         # Cavalry Horse (12 arm, 100 HP, 40 spd; was 1600)
+    "itm_sayazn_ishtar_horse": 1150,    # Igrend Horse (10 arm, 100 HP, 40 spd, 16 chg; was 1600)
+    # Muskets / Rifles
+    "itm_light_crossbow": 220,          # Arquebus (was 67 — cheaper than cartridges)
+    "itm_hunting_crossbow": 320,        # Hunting Musket (was 170)
+    "itm_wheellock_rifle": 260,         # Wheellock (was 200)
+    "itm_matchlock_1": 480,             # Sayaznid Matchlock (68 dmg, 89 acc; was 230)
+    "itm_sniper_crossbow": 950,         # Rifled Matchlock (56 dmg, 22 spd; was 2045)
+    "itm_heavy_crossbow": 2400,         # Double-Barrelled Musket (mag 2; was 3600)
+    # Shields & Swords
+    "itm_sayazn_mirror_shield": 720,    # Identical stats to Steel Shield (697; was 1200)
+    "itm_sashud": 420,                  # Short/slow 1H sword (was 920)
+    "itm_sayazn_mid_sashud": 780,       # Bastard sword (was 1060)
+    "itm_strange_great_sword": 1150,    # Weaker than 1123-kora Great Sword (was 1920)
+}
+
+
+def _armor_target_price(itype: int, ha: int, ba: int, la: int) -> int:
+    if itype == 12:  # Helmet
+        eff = ha + ba * 0.5
+        if eff <= 0:
+            return 25
+        if eff <= 10:
+            return max(25, int(round(eff * 10)))
+        if eff <= 25:
+            return int(round(100 + ((eff - 10) ** 1.55) * 4.5))
+        return min(9000, int(round(400 + ((eff - 25) ** 1.78) * 6.5)))
+    if itype == 13:  # Body Armor
+        eff = ba + la * 0.45 + ha * 0.45
+        if eff <= 0:
+            return 40
+        if eff <= 15:
+            return max(40, int(round(eff * 12)))
+        if eff <= 35:
+            return int(round(180 + ((eff - 15) ** 1.65) * 5.8))
+        return min(14000, int(round(993 + ((eff - 35) ** 1.85) * 8.2)))
+    if itype == 14:  # Boots
+        eff = la + ba * 0.5
+        if eff <= 0:
+            return 30
+        if eff <= 12:
+            return max(30, int(round(eff * 10)))
+        return min(3000, int(round(120 + ((eff - 12) ** 1.75) * 7.5)))
+    if itype == 15:  # Gloves
+        eff = ba
+        if eff <= 0:
+            return 50
+        return min(2500, max(60, int(round((eff ** 2.2) * 18))))
+    return 0
+
+
+def patch_market_prices() -> int:
+    path = MOD_DIR / "item_kinds1.txt"
+    lines, eol = _read_lines_crlf(path)
+    armor_patched = 0
+    other_patched = 0
+    for idx, ln in enumerate(lines):
+        s = ln.strip()
+        if not s.startswith("itm_"):
+            continue
+        toks = s.split()
+        tid = toks[0]
+        nm = int(toks[3])
+        b = 4 + 2 * nm
+        props = int(toks[b])
+        itype = props & 0xFF
+        cur_price = int(toks[b + 2])
+        new_price = cur_price
+
+        if tid in NON_ARMOR_PRICE_FIXES:
+            new_price = NON_ARMOR_PRICE_FIXES[tid]
+        elif itype in (12, 13, 14, 15) and (props & ITP_MERCHANDISE):
+            ha, ba, la = int(toks[b + 6]), int(toks[b + 7]), int(toks[b + 8])
+            if ha + ba + la > 0:
+                new_price = _armor_target_price(itype, ha, ba, la)
+
+        if new_price != cur_price:
+            toks[b + 2] = str(new_price)
+            lead = ln[: len(ln) - len(ln.lstrip(" "))]
+            trail = " " if ln.endswith(" ") else ""
+            lines[idx] = lead + " ".join(toks) + trail
+            if tid in NON_ARMOR_PRICE_FIXES:
+                other_patched += 1
+            else:
+                armor_patched += 1
+
+    if armor_patched or other_patched:
+        _write_lines_crlf(path, lines, eol)
+        print(f"  [item_kinds1.txt] Normalized market prices: {armor_patched} armors + {other_patched} horses/muskets/shields/swords")
+    return armor_patched + other_patched
+
+
 def main() -> int:
     print("=== Applying Phase 16 (Playtest 6 Fixes) ===")
     m = wb.WarbandModule(MOD_DIR, HEADER_OPS)
@@ -210,6 +312,7 @@ def main() -> int:
     total += patch_bannermen_troops(m)
     total += patch_bannermen_switcher(m)
     total += patch_horseback_weapons()
+    total += patch_market_prices()
     print(f"=== Phase 16 complete: {total} change(s) applied ===")
     return 0
 
