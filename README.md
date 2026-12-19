@@ -40,7 +40,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase13_playtest5.py` — Reproducible, idempotent Phase 13 Playtest Round 5 patcher (unarmored `man_body` shirt-clipping fix in `module.ini`, `dlga_looter_leader_1:looter_leader_2` Invalid Troop ID error fix, and missing male face texture fallbacks in `script_cf_item_add_skin`).
 - `tools/apply_phase14_troops_and_note.py` — Reproducible, idempotent Phase 14 patcher (level/role-scaled stat & proficiency normalization for under-statted regular combat troops and `prsnt_troop_note` blank `Equipments:` grid fix).
 - `tools/apply_phase15_horses_and_battle_perf.py` — Reproducible, idempotent Phase 15 patcher (Native Warband `anim_human_02` horse riding animations for males & females, battle `field_tactics`/`T41`/order-panel throttling, 1-pass `form_infantry` shield-wall & `get_first_formation_member` early exits, and musket volley particle overdraw trim).
-- `tools/apply_phase16_playtest6.py` — Reproducible, idempotent Phase 16 Playtest Round 6 patcher (town street exit `RGL ERROR: Unable to position party {!}enemies killed` CTD fix in `script_cf_center_is_port`).
+- `tools/apply_phase16_playtest6.py` — Reproducible, idempotent Phase 16 Playtest Round 6 patcher (town street exit RGL CTD, bannermen sidearms, horseback weapon flags, market price normalization, distance-tiered gunfire audio).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -326,10 +326,14 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Throttled PBOD/AI `script_field_tactics` triggers (`lead_charge:T68`, `village_raid:T65`, `quick_battle_battle:T67`) from `1.0s` -> `1.5s`, throttled the 10 musket close-quarters morale triggers (`T41`) from `1.0s` -> `1.5s` while hoisting `(store_mission_timer_a, :l1)` outside the agent loop, and throttled all 24 `script_update_order_panel_statistics_and_map` triggers from `0.1s` -> `0.25s`.
    - Collapsed the 3 full `try_for_agents` sweeps in `script_form_infantry`'s shield-wall branch (`eq :l3, 3`) into 1 single cached pass via `trp_temp_array_a`/`b`, guarded fallback sweeps 2 & 3 in `script_get_first_formation_member` (`eq :l2, 3`) on `(eq, :l4, -1)`, and trimmed per-shot musket/arquebus volley particle bursts (`6/5/5` -> `4/3/3`) to cut DX9 overdraw spikes during massed volleys.
 
-## Phase 16 Changelog (Playtest Round 6 — Town Street Exit RGL Crash & Polish)
+## Phase 16 Changelog (Playtest Round 6 — RGL Crash, Bannermen, Horseback Weapons, Market Prices & Gunfire Audio)
 
 1. **Town Street Exit RGL Crash (`mod/scripts.txt` — `script_cf_center_is_port`)**:
    - Fixed the `RGL ERROR: Unable to position party {!}enemies killed at (x, y)` CTD when pressing `Tab` to leave a town street scene: line 4 of `script_cf_center_is_port` had swapped arguments `(party_set_position, 8, p_temp_party)` instead of `(party_set_position, p_temp_party, 8)`, causing Warband to try to move party `#8` (`p_temp_killed` = `{!}enemies killed`) to leftover 3D town street coordinates in `pos1` (outside world-map bounds) upon returning to `menu_town`.
+2. **Bannermen Close-Quarters Sidearms (`mod/troops.txt`, `mod/mission_templates.txt`)**: All 7 banner-only standard bearers now carry a culturally matched 1H sword, and the `itm_banner_yari*` exclusions were removed from the close-quarters sidearm switcher in all 15 battle MTs, so bannermen draw swords when enemies close within 2.6m (like pikemen).
+3. **Horseback Weapon Flags (`mod/item_kinds1.txt`)**: Added missing horseback attack capabilities to 9 weapons (Battle Fork, Pitch Fork, Shortened Spear, melee javelins/jarids, Long Dagger, Infantry Sword, Hatchet, Hand Axe); added the `Can't use on horseback` stat-page tag to Long Axe & Long Awlpike, which have no mounted attacks.
+4. **Market Price Normalization (`mod/item_kinds1.txt`)**: Re-priced 411 merchandise armors on smooth monotonic armor-value curves (helmets, body armor, boots, gloves) and fixed 14 horse/musket/shield/sword outliers.
+5. **Gunfire Audio (`mod/sounds.txt`, `mod/scripts.txt`)**: Unmuted `snd_bullet_pass_by` (was volume 0), activated the unused 6-sample `med1..6.wav` mid-range crack (`snd_release_crossbow_medium`, 2D) and boosted the distant `far1..11.wav` roll (`snd_release_crossbow_far`, 2D). All 6 firearm effect scripts (`effects_musket/arquebus/rifle/pistol/shotgun/nun_gun`) now choose sound by camera distance: <30m close 3D shot (+50% mid crack on long guns), 30–85m mid crack on every long-gun shot, ≥85m distant roll on every long-gun shot (pistols at reduced odds), so whole firing lines are audible across the field.
 
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 

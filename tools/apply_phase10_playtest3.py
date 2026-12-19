@@ -126,8 +126,8 @@ SOUND_FLAG_OVERRIDES: dict[str, int] = {
     "snd_pistol_shot": 0x000FF0,         # pri=15, vol=15 (was p=10, v=10)
     "snd_pistol_shot_1": 0x000FF0,       # pri=15, vol=15 (was p=10, v=10)
     "snd_release_rifle": 0x000FF0,       # pri=15, vol=15 (was p=10, v=10)
-    "snd_release_crossbow_medium": 0x000FF0,
-    "snd_release_crossbow_far": 0x0006B1,  # sf_2d | pri=11 | vol=6 (was p=1, v=1 = 6%!)
+    "snd_release_crossbow_medium": 0x000CE1,  # sf_2d | vol=12 (Phase 16e value)
+    "snd_release_crossbow_far": 0x0009D1,  # sf_2d | vol=9 (Phase 16e value; was p=1, v=1 = 6%!)
     "snd_rocket": 0x000FF0,
     "snd_rocket_boom": 0x000FF0,
     "snd_incoming_bomb_hit_ground": 0x000FF0,

@@ -304,6 +304,96 @@ def patch_market_prices() -> int:
     return armor_patched + other_patched
 
 
+# ---------------------------------------------------------------------------
+# 5. Gunfire audio: sounds.txt flags + distance-tiered firing sounds
+# ---------------------------------------------------------------------------
+
+GUNFIRE_SOUND_FLAGS: dict[str, int] = {
+    "snd_bullet_pass_by": 0x000DA0,           # 3D, pri=10, vol=13 (was 0 = fully muted)
+    "snd_release_crossbow_medium": 0x000CE1,  # sf_2d | pri=12 | vol=12 (med1..6.wav, was unused)
+    "snd_release_crossbow_far": 0x0009D1,     # sf_2d | pri=13 | vol=9 (was vol=6)
+}
+
+
+def patch_gunfire_audio_sounds() -> int:
+    path = MOD_DIR / "sounds.txt"
+    lines, eol = _read_lines_crlf(path)
+    patched = 0
+    for idx, ln in enumerate(lines):
+        toks = ln.split(" ")
+        if toks and toks[0] in GUNFIRE_SOUND_FLAGS:
+            want = str(GUNFIRE_SOUND_FLAGS[toks[0]])
+            if toks[1] != want:
+                toks[1] = want
+                lines[idx] = " ".join(toks)
+                patched += 1
+    if patched:
+        _write_lines_crlf(path, lines, eol)
+        print(f"  [sounds.txt] Retuned {patched} gunfire sound flags (bullet whiz unmuted, mid/far cracks boosted)")
+    return patched
+
+
+# script -> (close-range sound block kind, distance var, random var, is_long_gun)
+GUNFIRE_SCRIPTS: dict[str, tuple[str, str, str, bool]] = {
+    "effects_musket": ("musket", ":l3", ":l0", True),
+    "effects_arquebus": ("snd_arquebus", ":l3", ":l0", True),
+    "effects_rifle": ("snd_release_rifle", ":l3", ":l0", True),
+    "effects_pistol": ("snd_pistol_shot_1", ":l3", ":l2", False),
+    "effects_shotgun": ("snd_arquebus", ":l9", ":l1", True),
+    "effects_nun_gun": ("snd_arquebus", ":l9", ":l1", True),
+}
+
+
+def _gunfire_block(m: wb.WarbandModule, close: str, d: str, r: str, long_gun: bool) -> list:
+    S = m.stmt
+
+    def chance(n: int, snd: str) -> list:
+        return [S("try_begin"), S("store_random_in_range", r, 0, n), S("eq", r, 0),
+                S("play_sound", snd), S("try_end")]
+
+    blk = [S("mission_cam_get_position", 2),
+           S("get_distance_between_positions_in_meters", d, 1, 2),
+           S("try_begin"), S("lt", d, 30)]
+    if close == "musket":
+        blk += [S("try_begin"), S("store_random_in_range", r, 0, 5), S("eq", r, 0),
+                S("play_sound", "snd_arquebus"), S("else_try"),
+                S("play_sound", "snd_pistol_shot"), S("try_end")]
+    else:
+        blk += [S("play_sound", close)]
+    if long_gun:
+        blk += chance(2, "snd_release_crossbow_medium")
+    blk += [S("else_try"), S("lt", d, 85)]
+    blk += [S("play_sound", "snd_release_crossbow_medium")] if long_gun else chance(2, "snd_release_crossbow_medium")
+    blk += [S("else_try")]
+    blk += [S("play_sound", "snd_release_crossbow_far")] if long_gun else chance(3, "snd_release_crossbow_far")
+    blk += [S("try_end")]
+    return blk
+
+
+def patch_gunfire_audio_scripts(m: wb.WarbandModule) -> int:
+    scripts = m.parse_scripts()
+    by_name = {name: i for i, (name, _, _) in enumerate(scripts)}
+    op_cam = m.op_ids["mission_cam_get_position"]
+    op_play = m.op_ids["play_sound"]
+    op_movex = m.op_ids["position_move_x"]
+    patched = 0
+    for sname, (close, d, r, long_gun) in GUNFIRE_SCRIPTS.items():
+        idx = by_name[sname]
+        name, flag, stmts = scripts[idx]
+        if any((st.raw_op & 0xFFFF) == op_cam for st in stmts):
+            continue
+        op_try = m.op_ids["try_begin"]
+        start = next(i for i, st in enumerate(stmts) if (st.raw_op & 0xFFFF) in (op_play, op_try))
+        end = next(i for i, st in enumerate(stmts) if (st.raw_op & 0xFFFF) == op_movex)
+        new_stmts = stmts[:start] + _gunfire_block(m, close, d, r, long_gun) + stmts[end:]
+        scripts[idx] = (name, flag, new_stmts)
+        patched += 1
+    if patched:
+        m.write_scripts(scripts)
+        print(f"  [scripts.txt] Distance-tiered gunfire audio in {patched} firearm effect scripts")
+    return patched
+
+
 def main() -> int:
     print("=== Applying Phase 16 (Playtest 6 Fixes) ===")
     m = wb.WarbandModule(MOD_DIR, HEADER_OPS)
@@ -313,6 +403,9 @@ def main() -> int:
     total += patch_bannermen_switcher(m)
     total += patch_horseback_weapons()
     total += patch_market_prices()
+    total += patch_gunfire_audio_sounds()
+    m = wb.WarbandModule(MOD_DIR, HEADER_OPS)
+    total += patch_gunfire_audio_scripts(m)
     print(f"=== Phase 16 complete: {total} change(s) applied ===")
     return 0
 

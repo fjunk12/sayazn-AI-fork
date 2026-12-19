@@ -114,23 +114,23 @@ soundsfile version 3
  newmusket3.wav 4080
  newmusket4.wav 4080
  newmusket5.wav 4080
- med1.wav 4080
- med2.wav 4080
- med3.wav 4080
- med4.wav 4080
- med5.wav 4080
- med6.wav 4080
- far1.wav 1713
- far2.wav 1713
- far3.wav 1713
- far4.wav 1713
- far5.wav 1713
- far6.wav 1713
- far7.wav 1713
- far8.wav 1713
- far9.wav 1713
- far10.wav 1713
- far11.wav 1713
+ med1.wav 3297
+ med2.wav 3297
+ med3.wav 3297
+ med4.wav 3297
+ med5.wav 3297
+ med6.wav 3297
+ far1.wav 2513
+ far2.wav 2513
+ far3.wav 2513
+ far4.wav 2513
+ far5.wav 2513
+ far6.wav 2513
+ far7.wav 2513
+ far8.wav 2513
+ far9.wav 2513
+ far10.wav 2513
+ far11.wav 2513
  rocket_launch.wav 4080
  rocket_launch1.wav 4080
  rocket_launch2.wav 4080
@@ -880,8 +880,8 @@ snd_horse_jump_end_water 2704 1 70 0
 snd_release_bow 2048 10 75 0 76 0 77 0 78 0 79 0 80 0 81 0 82 0 83 0 84 0 
 snd_arquebus 4080 21 85 0 86 0 87 0 88 0 89 0 90 0 91 0 92 0 93 0 94 0 95 0 96 0 97 0 98 0 99 0 100 0 101 0 102 0 103 0 104 0 105 0 
 snd_pistol_shot 4080 8 106 0 107 0 108 0 109 0 110 0 111 0 112 0 113 0 
-snd_release_crossbow_medium 4080 6 114 0 115 0 116 0 117 0 118 0 119 0 
-snd_release_crossbow_far 1713 11 120 0 121 0 122 0 123 0 124 0 125 0 126 0 127 0 128 0 129 0 130 0 
+snd_release_crossbow_medium 3297 6 114 0 115 0 116 0 117 0 118 0 119 0 
+snd_release_crossbow_far 2513 11 120 0 121 0 122 0 123 0 124 0 125 0 126 0 127 0 128 0 129 0 130 0 
 snd_rocket 4080 3 131 0 132 0 133 0 
 snd_rocket_boom 4080 2 134 0 135 0 
 snd_release_crossbow 0 0 
@@ -901,7 +901,7 @@ snd_javelin_pass_by 0 2 199 0 200 0
 snd_stone_pass_by 2304 1 201 0 
 snd_axe_pass_by 0 1 202 0 
 snd_knife_pass_by 0 4 203 0 204 0 205 0 206 0 
-snd_bullet_pass_by 0 4 183 0 184 0 185 0 186 0 
+snd_bullet_pass_by 3488 4 183 0 184 0 185 0 186 0 
 snd_order_default 2720 1 207 0 
 snd_order_charge 2720 1 208 0 
 snd_order_hold_fire 2720 1 209 0 
