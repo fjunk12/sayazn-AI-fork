@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–12 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
+4. All fixes across Phases 1–13 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -37,6 +37,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase10_playtest3.py` — Reproducible, idempotent Phase 10 Playtest Round 3 patcher (battle audio mix & distant musket fire, 40 missing/misnamed sound repairs incl. weapon swings & gun reloads, melee swings/clashes/vocals, female melee grunts, `snd_mp_arrow_hit_target` warning, endless Freelancer routing pursuit loop, captivity `rest_for_hours` speed fix).
 - `tools/apply_phase11_polearms_and_log.py` — Reproducible, idempotent Phase 11 patcher (49 upgraded pikemen/spearmen 1H sidearms, close-quarters polearm-to-sidearm switching AI across 15 battle/siege/naval MTs, dual-deathcam conflict & fixed-point leak fix, Native texture/material fallbacks, 12 scene prop collision bodies & falling-leaf particle mesh fix).
 - `tools/apply_phase12_playtest4.py` — Reproducible, idempotent Phase 12 Playtest Round 4 patcher (looter early-escape free-victory exploit & riderless-horse defeat fix, Freelancer commander-defeat `qst_freelancer_captured` rejoin quest & XP/rank preservation, battle `O(N^2)` & world-map AI microstutter elimination).
+- `tools/apply_phase13_playtest5.py` — Reproducible, idempotent Phase 13 Playtest Round 5 patcher (unarmored `man_body` shirt-clipping fix in `module.ini`, `dlga_looter_leader_1:looter_leader_2` Invalid Troop ID error fix, and missing male face texture fallbacks in `script_cf_item_add_skin`).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -293,6 +294,16 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
      - Staggered `ST#43` (which previously recalculated strengths, nearby strengths, and troop AI for all 98 walled centers + 205 lords in a single 7.0h frame) into 4 rolling slices every `1.79h` using unused `p_temp_party` slot `499`.
      - Tightened `trp_heroes_end` -> `trp_knight_1_1_wife` in `script_init_ai_calculation`, `script_party_calculate_and_set_nearby_friend_enemy_follower_strengths`, and `ST#43` (skips 181 non-lord wives/ladies on every scan).
      - Expanded `script_process_alarms` from 3 to 12 center buckets with `(party_is_active, :l5)` guard; hoisted lord strength out of the 170-village raid loop in `script_process_hero_ai` with cheap filters before village strength calls; applied coprime throttling on `ST#47/49/50/69/137/139/140` and `T#2`.
+
+## Phase 13 Changelog (Playtest Round 5 — Unarmored Body Clipping, Looter Dialog Error & Skin Fallback)
+
+1. **Unarmored Male Body Clipping Through Shirt (`mod/module.ini`)**:
+   - Removed the conflicting Native `load_resource = body_meshes` line before `load_mod_resource = body_meshes` (and updated `apply_phase9_playtest2.py` to match).
+   - Sayazn's `body_meshes.brf` uses a two-part multimesh (`man_body` skin + `man_body.1` light-blue shirt & trousers), whereas Native `CommonRes/body_meshes.brf` has only a wider single bare `man_body` mesh. Loading Native `body_meshes` first caused Warband to combine Native's muscular bare back with Sayazn's narrower `man_body.1` shirt, poking through unarmored characters' backs (and logging 40 `attempt to reregister mesh` warnings). Female armor proportions & clipping remain fixed via Phase 9's `mod/skins.txt` (`skf_use_morph_key_10 -> 0`).
+2. **`dlga_looter_leader_1:looter_leader_2` Invalid Troop ID Error (`mod/conversation.txt`)**:
+   - Fixed `SCRIPT ERROR ON OPCODE 2322: Invalid Troop ID: 6474864; LINE NO: 20` when encountering starting-quest Assassins/Looters after starting in a faction outside `fac_kingdom_1..6` (`fac_kingdom_3a`, `4a`, `4b`, `4c`, `7`, `8`, etc.) by replacing `DLG#295`'s `(eq, :l0, fac_kingdom_6)` check with an unconditional `(else_try)` fallback (matching the other 3 merchant lookups in the mod).
+3. **Missing Male Face Indices in Sleeveless Armor Skin Helper (`mod/scripts.txt`)**:
+   - Updated `script_cf_item_add_skin` to include missing male face texture indices `16` (`manface_black2`) and `17` (`manface_black3`) and replaced its unreachable duplicate `(eq, :l5, 5)` branch with an unconditional `(else_try)` fallback (`"man body colour 1"`, covering `18: manface_white1` and any other face index) so sleeveless/short-sleeved armor never resolves an empty skin-mesh name.
 
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 

@@ -910,28 +910,21 @@ def patch_module_ini() -> list[str]:
     log: list[str] = []
     dirty = False
 
-    # 6a. Ensure Native `load_resource = body_meshes` loads BEFORE mod `body_meshes` and `sayazn_body_meshes_colour`
-    has_native_body = any(ln.strip() == "load_resource = body_meshes" for ln in lines)
+    # 6a. Ensure `sayazn_body_meshes_colour` loads right after mod `body_meshes`
+    # (Do NOT load Native `load_resource = body_meshes` before mod `body_meshes`: Sayazn's
+    # `man_body` is a multimesh with `man_body.1` shirt/trousers, so Native `man_body` clips
+    # through Sayazn's unarmored shirt. Female proportions/clipping are fixed in `skins.txt`.)
     mod_body_idx = next(i for i, ln in enumerate(lines) if ln.strip().startswith("load_mod_resource = body_meshes"))
     colour_idx = next((i for i, ln in enumerate(lines) if ln.strip() == "load_mod_resource = sayazn_body_meshes_colour"), None)
 
-    if not has_native_body or (colour_idx is not None and colour_idx < mod_body_idx):
-        # Remove earlier sayazn_body_meshes_colour so it moves cleanly right after mod body_meshes
-        if colour_idx is not None and colour_idx < mod_body_idx:
-            lines.pop(colour_idx)
-            mod_body_idx -= 1
-            dirty = True
-        if not has_native_body:
-            lines.insert(mod_body_idx, "load_resource = body_meshes")
-            mod_body_idx += 1
-            dirty = True
-        # Ensure sayazn_body_meshes_colour is present right after load_mod_resource = body_meshes
-        if not any(ln.strip() == "load_mod_resource = sayazn_body_meshes_colour" for ln in lines):
-            lines.insert(mod_body_idx + 1, "load_mod_resource = sayazn_body_meshes_colour")
-            dirty = True
-        log.append("module.ini: loaded Native CommonRes/body_meshes before mod body_meshes & sayazn_body_meshes_colour")
+    if colour_idx is not None and colour_idx < mod_body_idx:
+        lines.pop(colour_idx)
+        mod_body_idx -= 1
+        lines.insert(mod_body_idx + 1, "load_mod_resource = sayazn_body_meshes_colour")
+        dirty = True
+        log.append("module.ini: placed sayazn_body_meshes_colour after mod body_meshes")
     else:
-        log.append("module.ini: Native body_meshes load order already fixed")
+        log.append("module.ini: body_meshes load order already clean")
 
     # 6b. Move `load_mod_resource = sayazn_ani_human_mounted` AFTER `load_resource = ani_stand_onhorse`
     sayazn_ani_idx = next((i for i, ln in enumerate(lines) if ln.strip() == "load_mod_resource = sayazn_ani_human_mounted"), None)
