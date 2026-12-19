@@ -481,7 +481,7 @@ def patch_triggers(mod: wb.WarbandModule) -> list[str]:
     # T#2: throttle 1.0h -> 4.0h, add party_is_active guard, delegate land icons to script_cf_init_party_icons
     ci, di, ri, c2, q2 = trigs[2]
     t2_changed = False
-    if abs(ci - 4.0) > 1e-6:
+    if ci < 4.0 - 1e-6:
         ci = 4.0
         t2_changed = True
 
