@@ -10,7 +10,7 @@ Personal bugfix and tooling fork for Mount & Blade: Warband mod **Sayazn 3.0** (
 1. Install base **Sayazn 3.0** into your Warband `Modules/Sayazn/` folder as usual (textures, meshes, sounds, music, scenes).
 2. Back up your existing `Modules/Sayazn/*.txt` and `Modules/Sayazn/module.ini`.
 3. Copy all files from `mod/` in this repository into `Modules/Sayazn/`, overwriting the `.txt` files and `module.ini`.
-4. All fixes across Phases 1–14 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
+4. All fixes across Phases 1–15 preserve every existing symbol ID (scripts, troops, items, parties, menus, variables, strings, scenes, actions, tableaus, skins, sounds `0..231`) for maximum save-game compatibility, though a new campaign is still recommended for clean aristocracy/family-tree, garrison-cap, and starting-banner initialization.
 
 ## Optional: 2.0-Style Lite Mode Toggle
 
@@ -39,6 +39,7 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
 - `tools/apply_phase12_playtest4.py` — Reproducible, idempotent Phase 12 Playtest Round 4 patcher (looter early-escape free-victory exploit & riderless-horse defeat fix, Freelancer commander-defeat `qst_freelancer_captured` rejoin quest & XP/rank preservation, battle `O(N^2)` & world-map AI microstutter elimination).
 - `tools/apply_phase13_playtest5.py` — Reproducible, idempotent Phase 13 Playtest Round 5 patcher (unarmored `man_body` shirt-clipping fix in `module.ini`, `dlga_looter_leader_1:looter_leader_2` Invalid Troop ID error fix, and missing male face texture fallbacks in `script_cf_item_add_skin`).
 - `tools/apply_phase14_troops_and_note.py` — Reproducible, idempotent Phase 14 patcher (level/role-scaled stat & proficiency normalization for under-statted regular combat troops and `prsnt_troop_note` blank `Equipments:` grid fix).
+- `tools/apply_phase15_horses_and_battle_perf.py` — Reproducible, idempotent Phase 15 patcher (Native Warband `anim_human_02` horse riding animations for males & females, battle `field_tactics`/`T41`/order-panel throttling, 1-pass `form_infantry` shield-wall & `get_first_formation_member` early exits, and musket volley particle overdraw trim).
 - `tools/toggle_lite_mode.py` — Cleanly toggles Population/Migrating Tribes/Ferry Rent without shifting any IDs.
 - `tools/header_operations.py` — Canonical Warband opcode definitions.
 
@@ -315,6 +316,14 @@ python3 tools/toggle_lite_mode.py --enable    # Re-enable fixed 3.0 systems (def
    - Normalized strictly-below-floor combat skills (`Ironflesh`, `Power Strike`, `Athletics`, `Riding`, `Shield`, `Power Draw`, `Power Throw`, `Horse Archery`) and carried-weapon proficiencies across **185 regular faction & mercenary combat troops** (`level >= 12`, excluding heroes, multiplayer troops, guards, messengers, merchants, walkers, custom regiments, and musicians/standard bearers).
    - Fixes copy-paste/template oversights such as `Kasthind Lancer` (L24: `PS 0, IF 0, Polearm 100` -> `PS 4, IF 3, Polearm 170`), `Citizen Guisarmer` (L15: `PS 0, IF 0, wp 100` -> `PS 2, IF 1, 1H/Polearm 120`), Zeldansir L25 elites (`PS 0, IF 1` -> `PS 4, IF 3`), Gashajin/Qormat cavalry (`PS 0, IF 0`), Qara-Shajan L30 elites (`PS 0, IF 0`), Qara-Kethem troops (`IF 0`), `Sayaznid`/`Provincial Heavy Infantry` (`PS 0`), and Revolutionary `New Model` L25–L40 troops (`PS 0, IF 0, wp 50–100`).
    - Strictly monotonic (`max(existing, floor)`): never lowers any existing stat and respects each troop's actual carried weapons, shields, and mount status.
+
+## Phase 15 Changelog (Native Horse Riding Animations & Remaining Battle Performance)
+
+1. **Bugged Horse Riding Animations for Males & Females (`mod/actions.txt`)**:
+   - Replaced broken legacy Mount & Blade 1.011 `anim_human 10600..10815` entries on `ride_1`, `ride_2`, `ride_3`, `ride_4`, and `unused_human_anim_44` with verified Native Warband `anim_human_02` (`CommonRes/ani_human_mounted.brf`) frame ranges (`0..31`, `50..69`, `100..116`, `150..165`), fixing both the stiff full-gallop bug (`ride_4`) and broken riding poses across all paces for male and female riders.
+2. **Remaining Battle Microstutter Optimizations (`mod/mission_templates.txt`, `mod/scripts.txt`)**:
+   - Throttled PBOD/AI `script_field_tactics` triggers (`lead_charge:T68`, `village_raid:T65`, `quick_battle_battle:T67`) from `1.0s` -> `1.5s`, throttled the 10 musket close-quarters morale triggers (`T41`) from `1.0s` -> `1.5s` while hoisting `(store_mission_timer_a, :l1)` outside the agent loop, and throttled all 24 `script_update_order_panel_statistics_and_map` triggers from `0.1s` -> `0.25s`.
+   - Collapsed the 3 full `try_for_agents` sweeps in `script_form_infantry`'s shield-wall branch (`eq :l3, 3`) into 1 single cached pass via `trp_temp_array_a`/`b`, guarded fallback sweeps 2 & 3 in `script_get_first_formation_member` (`eq :l2, 3`) on `(eq, :l4, -1)`, and trimmed per-shot musket/arquebus volley particle bursts (`6/5/5` -> `4/3/3`) to cut DX9 overdraw spikes during massed volleys.
 
 ## Known Binary-Asset / Engine Limitations (Untouched by `.txt` Patches)
 

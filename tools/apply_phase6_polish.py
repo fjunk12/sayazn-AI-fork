@@ -70,7 +70,7 @@ def patch_actions(mod_dir: Path) -> list[str]:
                 ]
                 ride_fixed = True
                 log.append("actions.txt: restored smooth Native gallop on ride_4 (0.5s anim_human 10800..10815)")
-            elif n_seq == 1 and "anim_human 10800 10815" in seqs[0]:
+            elif n_seq == 1 and ("anim_human 10800 10815" in seqs[0] or "anim_human_02 150 165" in seqs[0]):
                 log.append("actions.txt: ride_4 already fixed")
             break
     if not ride_fixed and not any("ride_4" in x for x in log):
