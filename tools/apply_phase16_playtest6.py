@@ -140,6 +140,68 @@ def patch_bannermen_switcher(m: wb.WarbandModule) -> int:
     return patched
 
 
+# ---------------------------------------------------------------------------
+# 3. item_kinds1.txt: horseback weapon capability & flag consistency
+# ---------------------------------------------------------------------------
+
+ITP_CANT_USE_ON_HORSEBACK = 0x0000000010000000
+ITCF_HORSE_1H_ALL = 0x0000000001F00000     # thrust + overswing L/R + slash L/R on horseback
+ITCF_HORSE_1H_SWING = 0x0000000001E00000   # overswing L/R + slash L/R on horseback
+ITCF_POLE_THRUST_PAIR = 0x0000000004000100  # itcf_thrust_polearm | itcf_thrust_onehanded_lance
+
+HORSEBACK_CAPS_ADD: dict[str, int] = {
+    # 1H weapons missing all horseback attack bits
+    "itm_sayazn_long_dagger": ITCF_HORSE_1H_ALL,
+    "itm_infantry_sword": ITCF_HORSE_1H_ALL,
+    "itm_hatchet": ITCF_HORSE_1H_SWING,
+    "itm_hand_axe": ITCF_HORSE_1H_SWING,
+    # Polearms/forks missing itcf_thrust_polearm & itcf_thrust_onehanded_lance
+    "itm_battle_fork": ITCF_POLE_THRUST_PAIR,
+    "itm_pitch_fork": ITCF_POLE_THRUST_PAIR,
+    "itm_shortened_spear": ITCF_POLE_THRUST_PAIR,
+    "itm_javelin_melee": ITCF_POLE_THRUST_PAIR,
+    "itm_jarid_melee": ITCF_POLE_THRUST_PAIR,
+}
+
+CANT_HORSE_PROPS_ADD: set[str] = {
+    # Heavy foot-only polearms with zero horseback attacks missing the stat-page tag
+    "itm_long_axe",
+    "itm_awlpike_long",
+}
+
+
+def patch_horseback_weapons() -> int:
+    path = MOD_DIR / "item_kinds1.txt"
+    lines, eol = _read_lines_crlf(path)
+    patched = 0
+    for idx, ln in enumerate(lines):
+        s = ln.strip()
+        if not s.startswith("itm_"):
+            continue
+        toks = s.split()
+        tid = toks[0]
+        if tid not in HORSEBACK_CAPS_ADD and tid not in CANT_HORSE_PROPS_ADD:
+            continue
+        nm = int(toks[3])
+        b = 4 + 2 * nm
+        props = int(toks[b])
+        caps = int(toks[b + 1])
+        new_props = props | ITP_CANT_USE_ON_HORSEBACK if tid in CANT_HORSE_PROPS_ADD else props
+        new_caps = caps | HORSEBACK_CAPS_ADD.get(tid, 0)
+        if new_props != props or new_caps != caps:
+            toks[b] = str(new_props)
+            toks[b + 1] = str(new_caps)
+            # Preserve leading/trailing spaces on item header line
+            lead = ln[: len(ln) - len(ln.lstrip(" "))]
+            trail = " " if ln.endswith(" ") else ""
+            lines[idx] = lead + " ".join(toks) + trail
+            patched += 1
+    if patched:
+        _write_lines_crlf(path, lines, eol)
+        print(f"  [item_kinds1.txt] Fixed horseback capabilities/flags on {patched} melee weapons")
+    return patched
+
+
 def main() -> int:
     print("=== Applying Phase 16 (Playtest 6 Fixes) ===")
     m = wb.WarbandModule(MOD_DIR, HEADER_OPS)
@@ -147,6 +209,7 @@ def main() -> int:
     total += patch_scripts(m)
     total += patch_bannermen_troops(m)
     total += patch_bannermen_switcher(m)
+    total += patch_horseback_weapons()
     print(f"=== Phase 16 complete: {total} change(s) applied ===")
     return 0
 

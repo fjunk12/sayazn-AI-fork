@@ -2413,7 +2413,7 @@ itemsfile version 3
  0
 0
 
- itm_sayazn_long_dagger Long_Dagger Long_Dagger 2  sayazn_dagger 0  sayazn_scab_dagger 3458764513820540928  4276226 35165044739 37 155668 0.750000 100 0 0 0 0 0 120 0 57 0 280 22
+ itm_sayazn_long_dagger Long_Dagger Long_Dagger 2 sayazn_dagger 0 sayazn_scab_dagger 3458764513820540928 4276226 35197550595 37 155668 0.750000 100 0 0 0 0 0 120 0 57 0 280 22
  0
 0
 
@@ -2437,7 +2437,7 @@ itemsfile version 3
  0
 0
 
- itm_infantry_sword Rapier Rapier 1  infantry_sword 0  4194306 16492942852111 290 155668 1.500000 100 0 0 0 0 0 100 0 92 0 271 15
+ itm_infantry_sword Rapier Rapier 1 infantry_sword 0 4194306 16492975357967 290 155668 1.500000 100 0 0 0 0 0 100 0 92 0 271 15
  0
 0
 
@@ -2473,11 +2473,11 @@ itemsfile version 3
  0
 0
 
- itm_hatchet Hatchet Hatchet 1 hatchet 0 80019458 16493211287566 13 262164 2.000000 100 0 0 0 0 0 97 0 60 0 522 23 
+ itm_hatchet Hatchet Hatchet 1 hatchet 0 80019458 16493242744846 13 262164 2.000000 100 0 0 0 0 0 97 0 60 0 522 23 
  0
 0
 
- itm_hand_axe Hand_Axe Hand_Axe 1 hatchet 0 80019458 16493211287566 24 262164 2.000000 100 0 0 0 0 0 95 0 75 0 522 27 
+ itm_hand_axe Hand_Axe Hand_Axe 1 hatchet 0 80019458 16493242744846 24 262164 2.000000 100 0 0 0 0 0 95 0 75 0 522 27 
  0
 0
 
@@ -2581,7 +2581,7 @@ itemsfile version 3
  0
 0
 
- itm_long_axe Long_Guisarme Long_Guisarme 1 luc_bill_guisarme_long 0 140836868 844431104151296 390 262164 3.750000 100 0 0 0 0 0 93 0 270 0 277 30 
+ itm_long_axe Long_Guisarme Long_Guisarme 1 luc_bill_guisarme_long 0 409272324 844431104151296 390 262164 3.750000 100 0 0 0 0 0 93 0 270 0 277 30 
  0
 0
 
@@ -2795,7 +2795,7 @@ itemsfile version 3
  0
 0
 
- itm_pitch_fork Pitch_Fork Pitch_Fork 1  trident 0  1212481540 58265320313323520 19 8202 1.500000 100 0 0 0 0 0 87 0 154 0 278 528
+ itm_pitch_fork Pitch_Fork Pitch_Fork 1 trident 0 1212481540 58265320380432640 19 8202 1.500000 100 0 0 0 0 0 87 0 154 0 278 528
  0
 0
 
@@ -2803,7 +2803,7 @@ itemsfile version 3
  0
 0
 
- itm_battle_fork Battle_Fork Battle_Fork 1  battle_fork 0  1078263812 58265320313323520 282 8202 2.000000 100 0 0 0 0 0 90 0 144 0 291 527
+ itm_battle_fork Battle_Fork Battle_Fork 1 battle_fork 0 1078263812 58265320380432640 282 8202 2.000000 100 0 0 0 0 0 90 0 144 0 291 527
  0
 0
 
@@ -2848,7 +2848,7 @@ itemsfile version 3
  30 31 32
 0
 
- itm_shortened_spear Shortened_Spear Shortened_Spear 1  spear_g_1-9m 0  4521988 58265326487339008 53 8202 2.000000 100 0 0 0 0 0 132 0 120 0 281 281
+ itm_shortened_spear Shortened_Spear Shortened_Spear 1 spear_g_1-9m 0 4521988 58265326554448128 53 8202 2.000000 100 0 0 0 0 0 132 0 120 0 281 281
  0
 0
 
@@ -2908,7 +2908,7 @@ itemsfile version 3
  0
 0
 
- itm_awlpike_long Long_Awlpike Long_Awlpike 1  awl_pike_a 0  1212481540 844431104148224 385 8202 2.250000 100 0 0 0 0 0 89 0 185 0 279 276
+ itm_awlpike_long Long_Awlpike Long_Awlpike 1 awl_pike_a 0 1480916996 844431104148224 385 8202 2.250000 100 0 0 0 0 0 89 0 185 0 279 276
  0
 0
 
@@ -3271,7 +3271,7 @@ itemsfile version 3
  0
 0
 
- itm_javelin_melee Javelin Javelin 1  javelin 0  4456452 58265326487339008 300 8202 1.000000 100 0 0 0 0 0 95 0 75 0 270 12
+ itm_javelin_melee Javelin Javelin 1 javelin 0 4456452 58265326554448128 300 8202 1.000000 100 0 0 0 0 0 95 0 75 0 270 12
  0
 0
 
@@ -3287,7 +3287,7 @@ itemsfile version 3
  0
 0
 
- itm_jarid_melee Jarid Jarid 2  jarid_new 0  jarid_quiver 3458764513820540928  4456452 58265326487339008 560 4398046781448 1.000000 100 0 0 0 2 0 93 0 65 0 276 16
+ itm_jarid_melee Jarid Jarid 2 jarid_new 0 jarid_quiver 3458764513820540928 4456452 58265326554448128 560 4398046781448 1.000000 100 0 0 0 2 0 93 0 65 0 276 16
  0
 0
 
